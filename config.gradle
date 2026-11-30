@@ -12,17 +12,17 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.zhangningjiang1.top/agreement/bbyzsm/privacy",
-            "userUrl"   : "https://api.zhangningjiang1.top/agreement/bbyzsm/user",
+            "privacyUrl": "https://api.zhangningjiang1.top/agreement/bbhyxzj/privacy",
+            "userUrl"   : "https://api.zhangningjiang1.top/agreement/bbhyxzj/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2026-12-01 16:00:00",
-            "GDT_ID":"1226013490",
-            "GDT_SECRET_KEY":"7e072c2dd441174b4b476a43098459c4",
+            "GDT_ID":"1226037856",
+            "GDT_SECRET_KEY":"972efa77fcd0c5b65d26729df382f128",
 
 
-            "strImg":"cae379d8f69717109cb5784b1aa874dd",
-            "strNat":"eecbf3159c31280825a24ed72991410a562844f39c6aaeb142c69775918c2dfb",
+            "strImg":"97120745f4f485a4325e35b1d79c59e1",
+            "strNat":"6bb9d1bff59d2f974b892af4f3296b2cc513f866a22d7f91ed7f53a5649c3695",
 
 
 
