@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 24,
-            versionName      : "2.0.4",
+            versionCode      : 23,
+            versionName      : "2.0.3",
     ]
     dependencies = [
 
@@ -12,8 +12,8 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.fumanban.cn/agreement/wlcyhh/privacy",
-            "userUrl"   : "https://api.fumanban.cn/agreement/wlcyhh/user",
+            "privacyUrl": "https://api.fumanban.cn/agreement/wllgdgxj/privacy",
+            "userUrl"   : "https://api.fumanban.cn/agreement/wllgdgxj/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2026-10-26 18:00:00",
