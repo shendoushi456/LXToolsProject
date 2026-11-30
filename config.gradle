@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 25,
-            versionName      : "2.0.5",
+            versionCode      : 23,
+            versionName      : "2.0.3",
     ]
     dependencies = [
 
@@ -12,18 +12,18 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.zhangshenhan1.top/agreement/bbyjxtb/privacy",
-            "userUrl"   : "https://api.zhangshenhan1.top/agreement/bbyjxtb/user",
+            "privacyUrl": "https://api.longqinrui.cn/agreement/wlcxtq/privacy",
+            "userUrl"   : "https://api.longqinrui.cn/agreement/wlcxtq/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2026-10-25 18:00:00",
-            "GDT_ID":"1226013505",
-            "GDT_SECRET_KEY":"87ff2ad57fc318d0a7c32edfa3dcdab0",
-            "TAKU_APPID"  : "a6b07f144e9cb5", //topOne Id
-            "TAKU_APPKEY" : "a6389189e927ec38bd9dcb8a8cf920c52", //topOne ke
+            "GDT_ID":"1226037835",
+            "GDT_SECRET_KEY":"3fc4c4ebbaf04458cf2216035ee7324a",
+            "TAKU_APPID"  : "a6b0ce70923a8e", //topOne Id
+            "TAKU_APPKEY" : "a616f00dcfd98c26993c83e0325df7246", //topOne ke
 
-            "strImg":"cae379d8f69717109cb5784b1aa874dd",
-            "strNat":"eecbf3159c31280825a24ed72991410a562844f39c6aaeb142c69775918c2dfb",
+            "strImg":"97120745f4f485a4325e35b1d79c59e1",
+            "strNat":"6bb9d1bff59d2f974b892af4f3296b2cc513f866a22d7f91ed7f53a5649c3695",
 
 
 
