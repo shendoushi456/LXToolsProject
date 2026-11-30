@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 21,
-            versionName      : "2.0.1",
+            versionCode      : 23,
+            versionName      : "2.0.3",
     ]
     dependencies = [
 
@@ -12,15 +12,15 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.hqsr.cn/agreement/wljytq/privacy",
-            "userUrl"   : "https://api.hqsr.cn/agreement/wljytq/user",
+            "privacyUrl": "https://api.hqsr.cn/agreement/wlxbshh/privacy",
+            "userUrl"   : "https://api.hqsr.cn/agreement/wlxbshh/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2023-11-26 18:00:00",
 
 
-            "strImg":"0273a5a5b2032980408bd8bfcb336e1f",
-            "strNat":"f25038189ef23359010f87d2843cef3e5f4e94477fb5c9334c63a8deb03d351a",
+            "strImg":"ce93d4b2fb9901027db55e3e13993b3e",
+            "strNat":"79c964adf69b4960a8d4b394417a5d7119fdd1eafec57eefb05cee519270365e",
 
 
 
