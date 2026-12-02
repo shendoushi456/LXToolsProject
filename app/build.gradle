@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.hnxhzx.nanxingtongjiansaomiao"
+        applicationId "com.cdtrhy.xubaifanyi"
         minSdk 26
         targetSdk 33
         versionCode rootProject.ext.android["versionCode"]
@@ -110,15 +110,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'nanxingtongjiansaomiao'
+            keyAlias 'xubaifanyi'
             keyPassword '123456'
-            storeFile file('nanxingtongjiansaomiao.jks')
+            storeFile file('xubaifanyi.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'nanxingtongjiansaomiao'
+            keyAlias 'xubaifanyi'
             keyPassword '123456'
-            storeFile file('nanxingtongjiansaomiao.jks')
+            storeFile file('xubaifanyi.jks')
             storePassword '123456'
         }
     }
@@ -182,7 +182,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '南新通鉴扫描-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '叙白翻译-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -190,7 +190,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "南新通鉴扫描-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "叙白翻译-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
 
@@ -199,10 +199,12 @@ android {
 
 dependencies {
     implementation platform(libs.androidx.compose.bom)
-//    implementation project(':custom_honor_library')
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation files('libs/'+rootProject.ext.appConfig["ability_name"])
 //    implementation project(':c_interface_library')
     implementation project(':toolsbox')
     implementation project(':image_file_stego')
+
 //    implementation files('libs/'+rootProject.ext.appConfig["lx_tools_pt"])
 //    implementation files('libs/'+rootProject.ext.appConfig["lx_tools_pt2"])
 //    implementation files('libs/'+rootProject.ext.appConfig["ad_aar"])
@@ -283,7 +285,9 @@ dependencies {
     api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease')
     api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease_adapter')
     api project(':modules:custom_honor_ad_library:aarlibrary:open_ad_sdk')
-    api project(':modules:custom_honor_ad_library:aarlibrary:appupdate')
+    api project(':modules:custom_honor_ad_library:aarlibrary:sigmob_common')
+    api project(':modules:custom_honor_ad_library:aarlibrary:wind_ad')
+    api project(':modules:custom_honor_ad_library:aarlibrary:wind_ad_common')
 
 
 

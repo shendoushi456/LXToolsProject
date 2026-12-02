@@ -14,4 +14,5 @@ public class AdControlCUtils {
         NativeEntry.getDexClassLoader();
         NativeEntry.initDef(application);
     }
+
 }
