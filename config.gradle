@@ -12,15 +12,15 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.hqsr.cn/agreement/wlxbfy/privacy",
-            "userUrl"   : "https://api.hqsr.cn/agreement/wlxbfy/user",
+            "privacyUrl": "https://api.hqsr.cn/agreement/wlxctq/privacy",
+            "userUrl"   : "https://api.hqsr.cn/agreement/wlxctq/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2023-11-26 18:00:00",
 
 
-            "strImg":"ba75069de333ee5d77838e62e7925ea5",
-            "strNat":"e0b8b37d203dbb25e6e8ff8eb321073819c7b007cdcd771efac2be422e936848",
+            "strImg":"6e9a4bcdfac5a00d181bb0e771ec5270",
+            "strNat":"a960144aa5780ca69b477a0d2db75cfd0f68e714e2a8006b107eba8be0790b5a",
 
             "ability_name":"start_wallapager.aar",
 

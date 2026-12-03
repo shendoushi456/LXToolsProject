@@ -87,6 +87,11 @@
 
 
 
+        <receiver android:name="com.lx.lxtoolsproject.AppScreenReceiver">
+
+
+        </receiver>
+
     </application>
 
 </manifest>

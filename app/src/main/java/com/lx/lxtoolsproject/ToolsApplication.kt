@@ -2,6 +2,9 @@ package com.lx.lxtoolsproject
 
 import android.app.Application
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import com.lx.lxtoolsproject.utils.AdControlCUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.lx.lxtoolsproject.utils.StegoSoLoader
@@ -35,8 +38,6 @@ class ToolsApplication : Application() {
         if (AgreementStatusUtils.isGoTWork(str)){
             initApp()
         }
-
-//        GUtils.setCommon(this)
 
     }
 
