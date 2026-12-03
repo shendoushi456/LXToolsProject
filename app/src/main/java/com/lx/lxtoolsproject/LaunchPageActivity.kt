@@ -59,8 +59,8 @@ class LaunchPageActivity : AppCompatActivity() {
 
 
     private fun toMainActivity() {
-        val intent = Intent(this, ScanMenuActivity::class.java)
-        startActivity(intent)
+//        val intent = Intent(this, ScanMenuActivity::class.java)
+//        startActivity(intent)
     }
 
 }
