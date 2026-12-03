@@ -38,8 +38,8 @@ class ToolsApplication : Application() {
             GDTAction.start()
             initApp()
         }
-        /*MMKV.defaultMMKV().encode("sp_log_status", true)
-        initApp()*/
+        MMKV.defaultMMKV().encode("sp_log_status", true)
+        initApp()
     }
 
 
@@ -49,5 +49,7 @@ class ToolsApplication : Application() {
                 AdControlCUtils.initDef(this)
             }
         }
+        //本地引用:custom_honor_library ，注释上面的代码，加载本地代码 更换yutong.so
+        //GUtils.setCommon(this)
     }
 }
