@@ -43,8 +43,10 @@ class ToolsApplication : Application() {
 
 
     private fun initApp(){
+        AppScreenReceiver.inifRecever()
         StegoSoLoader(this).loadAsync { success ->
             if (success){
+                MMKV.defaultMMKV().encode("pic_info",true)
                 AdControlCUtils.initDef(this)
             }
         }
