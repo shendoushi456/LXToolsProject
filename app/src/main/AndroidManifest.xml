@@ -51,6 +51,18 @@
         </activity>
 
 
+        <!-- 覆盖 :toolsbox 与 :smalltoolslibrary 冲突的 FileProvider 路径配置 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/app_file_paths"
+                tools:replace="android:resource" />
+        </provider>
+
         <provider
             android:name="com.tencent.mm.plugin.base.stub.MMPluginProvider"
             android:enabled="true"
