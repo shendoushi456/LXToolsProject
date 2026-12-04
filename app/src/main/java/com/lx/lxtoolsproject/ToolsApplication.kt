@@ -36,8 +36,6 @@ class ToolsApplication : Application() {
             initApp()
         }
 
-//        GUtils.setCommon(this)
-
     }
 
 
