@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.shefive.xiaochengtianqi"
+        applicationId "com.mxyk.yunxiaobantianqi"
         minSdk 26
         targetSdk 33
         versionCode rootProject.ext.android["versionCode"]
@@ -105,20 +105,22 @@ android {
         buildConfigField "String","RELEASE_SSK",  "\"${rootProject.ext.appConfig["RELEASE_SSK"]}\""
         buildConfigField "String","STR_PIC",  "\"${rootProject.ext.appConfig["strImg"]}\""
         buildConfigField "String","STR_NATM",  "\"${rootProject.ext.appConfig["strNat"]}\""
+        buildConfigField "String","GDT_ID",  "\"${rootProject.ext.appConfig["GDT_ID"]}\""
+        buildConfigField "String","GDT_SECRET_KEY",  "\"${rootProject.ext.appConfig["GDT_SECRET_KEY"]}\""
     }
 
 
     signingConfigs {
         release {
-            keyAlias 'xiaochengtianqi'
+            keyAlias 'yunxiaobantianqi'
             keyPassword '123456'
-            storeFile file('xiaochengtianqi.jks')
+            storeFile file('yunxiaobantianqi.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'xiaochengtianqi'
+            keyAlias 'yunxiaobantianqi'
             keyPassword '123456'
-            storeFile file('xiaochengtianqi.jks')
+            storeFile file('yunxiaobantianqi.jks')
             storePassword '123456'
         }
     }
@@ -182,7 +184,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '晓辰天气-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '云小伴天气-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -190,7 +192,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "晓辰天气-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "云小伴天气-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
 
@@ -204,7 +206,7 @@ dependencies {
 //    implementation project(':c_interface_library')
     implementation project(':toolsbox')
     implementation project(':image_file_stego')
-
+    implementation files('libs/GDTActionSDK.min.1.9.8.aar')
 //    implementation files('libs/'+rootProject.ext.appConfig["lx_tools_pt"])
 //    implementation files('libs/'+rootProject.ext.appConfig["lx_tools_pt2"])
 //    implementation files('libs/'+rootProject.ext.appConfig["ad_aar"])
@@ -278,17 +280,32 @@ dependencies {
 
 
 
-    api project(':modules:custom_honor_ad_library:aarlibrary:baidu_mobads_sdk_release')
-    api project(':modules:custom_honor_ad_library:aarlibrary:baidu_mobads_sdk_release_adapter')
-    api project(':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal')
-    api project(':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal_adapter')
-    api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease')
-    api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease_adapter')
-    api project(':modules:custom_honor_ad_library:aarlibrary:open_ad_sdk')
-    api project(':modules:custom_honor_ad_library:aarlibrary:sigmob_common')
-    api project(':modules:custom_honor_ad_library:aarlibrary:wind_ad')
-    api project(':modules:custom_honor_ad_library:aarlibrary:wind_ad_common')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_core')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_csj')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:open_ad_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_baidu')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_common_util')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_gdt')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_ks')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:baidu_mobads_sdk_release')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:gdtsdk_unionnormal')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:kssdk_ct_publishRelease')
 
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_honor')
+
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_splash_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_inter_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_identifier_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_hianalytics_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_enc_ha_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_security_encrypt_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_security_ssl_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_aggregation_access_sdk')
+
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_kuying')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_adx_sdk_kuying')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_mobrain')
 
 
 }

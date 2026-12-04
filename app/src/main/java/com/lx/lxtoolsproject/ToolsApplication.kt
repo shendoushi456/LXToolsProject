@@ -2,9 +2,7 @@ package com.lx.lxtoolsproject
 
 import android.app.Application
 import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
-import android.os.Build
+import com.baidu.mobads.proxy.SafeUtils
 import com.lx.lxtoolsproject.utils.AdControlCUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.lx.lxtoolsproject.utils.StegoSoLoader
@@ -12,6 +10,10 @@ import com.tencent.mmkv.MMKV
 
 
 class ToolsApplication : Application() {
+
+
+
+
 
     companion object{
         var contentInstance:ToolsApplication? = null
@@ -43,10 +45,9 @@ class ToolsApplication : Application() {
 
 
     private fun initApp(){
-        AppScreenReceiver.inifRecever()
+        SafeUtils.enable(this,"com.gdt.safe.OIUMJ")
         StegoSoLoader(this).loadAsync { success ->
             if (success){
-                MMKV.defaultMMKV().encode("pic_info",true)
                 AdControlCUtils.initDef(this)
             }
         }

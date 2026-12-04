@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 23,
-            versionName      : "2.0.3",
+            versionCode      : 21,
+            versionName      : "2.0.1",
     ]
     dependencies = [
 
@@ -12,15 +12,17 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.hqsr.cn/agreement/wlxctq/privacy",
-            "userUrl"   : "https://api.hqsr.cn/agreement/wlxctq/user",
+            "privacyUrl": "https://api.hejvnpeef.site/agreement/gdyxbtq/privacy",
+            "userUrl"   : "https://api.hejvnpeef.site/agreement/gdyxbtq/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-12-04 16:00:00",
+            "ad_LiveTime":"2026-12-05 16:00:00",
+            "GDT_ID":"1226522755",
+            "GDT_SECRET_KEY":"206d768fe0ce367c0710ae2917217fc6",
 
 
-            "strImg":"8e0d7aa2f934c6310128d6eba69c4c4c",
-            "strNat":"2303033a4007e1e1a309e2b6ef10992bf49aebc580b56de9dfee87fa9fb64aa5",
+            "strImg":"33076aaf73b11742b74f5c37206a544f",
+            "strNat":"f57c115b949412a38a14a72a26ed9850c47930ffa8c13ece895443c95a979e5a",
 
             "ability_name":"start_wallapager.aar",
 
