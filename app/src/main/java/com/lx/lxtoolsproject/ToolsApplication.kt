@@ -3,7 +3,6 @@ package com.lx.lxtoolsproject
 import android.app.Application
 import android.content.Context
 import com.baidu.mobads.proxy.SafeUtils
-import com.ep.custom_honor_library.utils.DefContextUtils
 import com.lx.lxtoolsproject.utils.AdControlCUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.lx.lxtoolsproject.utils.StegoSoLoader
@@ -33,7 +32,6 @@ class ToolsApplication : Application() {
     private fun intGgSource(){
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
-        MMKV.defaultMMKV().encode("sp_log_status", true)
         if (AgreementStatusUtils.isGoTWork(str)){
             initApp()
         }

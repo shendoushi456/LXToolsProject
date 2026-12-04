@@ -12,8 +12,8 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.hqsr.cn/agreement/wlxbfy/privacy",
-            "userUrl"   : "https://api.hqsr.cn/agreement/wlxbfy/user",
+            "privacyUrl": "https://api.hqsr.cn/agreement/wlzxhhg/privacy",
+            "userUrl"   : "https://api.hqsr.cn/agreement/wlzxhhg/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2026-12-05 16:00:00",
