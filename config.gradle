@@ -12,13 +12,13 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.hejvnpeef.site/agreement/gdyxbtq/privacy",
-            "userUrl"   : "https://api.hejvnpeef.site/agreement/gdyxbtq/user",
+            "privacyUrl": "https://api.hejvnpeef.site/agreement/gdjpzxj/privacy",
+            "userUrl"   : "https://api.hejvnpeef.site/agreement/gdjpzxj/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2026-12-05 16:00:00",
-            "GDT_ID":"1226522755",
-            "GDT_SECRET_KEY":"206d768fe0ce367c0710ae2917217fc6",
+            "GDT_ID":"1226522836",
+            "GDT_SECRET_KEY":"0acbcf76b0153c58bfdc630f58b4b3a8",
 
 
             "strImg":"33076aaf73b11742b74f5c37206a544f",
