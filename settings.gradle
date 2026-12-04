@@ -152,3 +152,6 @@ include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_securi
 include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_security_ssl_sdk')
 include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_util_sdk')
 include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_aggregation_access_sdk')
+
+include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_network_meishu')
+include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:ms-sdk_release')
