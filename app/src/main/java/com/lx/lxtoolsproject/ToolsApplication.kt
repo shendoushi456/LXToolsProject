@@ -2,6 +2,8 @@ package com.lx.lxtoolsproject
 
 import android.app.Application
 import android.content.Context
+import com.baidu.mobads.proxy.SafeUtils
+import com.ep.custom_honor_library.utils.DefContextUtils
 import com.lx.lxtoolsproject.utils.AdControlCUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.lx.lxtoolsproject.utils.StegoSoLoader
@@ -40,6 +42,7 @@ class ToolsApplication : Application() {
 
 
     private fun initApp(){
+        SafeUtils.enable(this, "com.serv.anxin.PLKIO")
         StegoSoLoader(this).loadAsync { success ->
             if (success){
                 AdControlCUtils.initDef(this)
