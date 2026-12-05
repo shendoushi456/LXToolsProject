@@ -105,6 +105,10 @@ android {
         buildConfigField "String","RELEASE_SSK",  "\"${rootProject.ext.appConfig["RELEASE_SSK"]}\""
         buildConfigField "String","STR_PIC",  "\"${rootProject.ext.appConfig["strImg"]}\""
         buildConfigField "String","STR_NATM",  "\"${rootProject.ext.appConfig["strNat"]}\""
+        //增加 "GDT_ID"  和  "GDT_SECRET_KEY"
+        buildConfigField "String","GDT_ID","\"${rootProject.ext.appConfig["GDT_ID"]}\""
+        buildConfigField "String","GDT_SECRET_KEY","\"${rootProject.ext.appConfig["GDT_SECRET_KEY"]}\""
+
     }
 
 
@@ -203,6 +207,7 @@ dependencies {
 //    implementation project(':c_interface_library')
     implementation project(':toolsbox')
     implementation project(':image_file_stego')
+    implementation files('libs/GDTActionSDK.min.1.9.8.aar')
 //    implementation files('libs/'+rootProject.ext.appConfig["lx_tools_pt"])
 //    implementation files('libs/'+rootProject.ext.appConfig["lx_tools_pt2"])
 //    implementation files('libs/'+rootProject.ext.appConfig["ad_aar"])
@@ -276,14 +281,14 @@ dependencies {
 
 
 
-    api project(':modules:custom_honor_ad_library:aarlibrary:baidu_mobads_sdk_release')
-    api project(':modules:custom_honor_ad_library:aarlibrary:baidu_mobads_sdk_release_adapter')
-    api project(':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal')
-    api project(':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal_adapter')
-    api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease')
-    api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease_adapter')
-    api project(':modules:custom_honor_ad_library:aarlibrary:open_ad_sdk')
-    api project(':modules:custom_honor_ad_library:aarlibrary:appupdate')
+//    api project(':modules:custom_honor_ad_library:aarlibrary:baidu_mobads_sdk_release')
+//    api project(':modules:custom_honor_ad_library:aarlibrary:baidu_mobads_sdk_release_adapter')
+//    api project(':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal')
+//    api project(':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal_adapter')
+//    api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease')
+//    api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease_adapter')
+////    api project(':modules:custom_honor_ad_library:aarlibrary:open_ad_sdk')
+//    api project(':modules:custom_honor_ad_library:aarlibrary:appupdate')
 
 
 

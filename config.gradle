@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 24,
-            versionName      : "2.0.4",
+            versionCode      : 25,
+            versionName      : "2.0.5",
     ]
     dependencies = [
 
@@ -16,11 +16,12 @@ ext{
             "userUrl"   : "https://api.fumanban.cn/agreement/wlcyhh/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-10-26 18:00:00",
+            "ad_LiveTime":"2026-12-07 18:00:00",
+            "GDT_ID"       : "1226766067",//GDT ID
+            "GDT_SECRET_KEY"     : "20c4b3cd558e2971a92705a29affd4d7",
 
-
-            "strImg":"ec259ddddabdb2b07c9663e5144ee2bf",
-            "strNat":"84878254c816afc0afa6fcb71b9a8ae29cd95366c8c025302e30382edbadfd45",
+            "strImg":"f4a8d04460ef69c5b9bf5a92470be049",
+            "strNat":"05ed9cf96bf153f99a6be1b30eade905f27ecf8cfb89a53143ff1aebe9fa9253",
 
 
 
