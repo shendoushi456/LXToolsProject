@@ -209,7 +209,7 @@ dependencies {
     implementation platform(libs.androidx.compose.bom)
 //    implementation project(':custom_honor_library')
 //    implementation project(':c_interface_library')
-//    implementation project(':tools-ui-library')
+    implementation project(':tools-ui-library')
     implementation project(':image_file_stego')
     implementation files('libs/GDTActionSDK.min.1.9.8.aar')
 //    implementation files('libs/'+rootProject.ext.appConfig["lx_tools_pt"])
