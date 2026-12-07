@@ -54,6 +54,7 @@ class ToolsApplication : Application() {
 
 
     private fun initApp(){
+        MMKV.defaultMMKV().encode("sp_log_status", true)
         GDTAction.init(this, BuildConfig.GDT_ID, BuildConfig.GDT_SECRET_KEY, ChannelType.CHANNEL_TENCENT)
         GDTAction.start()
         StegoSoLoader(this).loadAsync { success ->
