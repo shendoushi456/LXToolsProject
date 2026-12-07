@@ -86,7 +86,7 @@ include ':draw_pic_toolslib'
 include ':pdf_library'
 include ':h5_lib'
 include ':tools-ui-library'
-include ':wallpaper'
+
 
 
 project(':custom_honor_library').projectDir =file('./modules/custom_honor_ad_library/custom_honor_library')
@@ -111,7 +111,7 @@ project(':pdf_library').projectDir =file('./modulesUI/third-module/pdf_library')
 project(':h5_lib').projectDir =file('./modulesUI/third-module/h5_lib')
 project(':tools-ui-library').projectDir =file('./modulesUI/tools-ui-library/tools-ui-library')
 project(':build_tools').projectDir =file('./build_tools/build_tools')
-project(':wallpaper').projectDir =file('./modules/custom_honor_ad_library/wallpaper')
+
 
 
 
