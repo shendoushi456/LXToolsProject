@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 21,
-            versionName      : "2.0.1",
+            versionCode      : 22,
+            versionName      : "2.0.2",
     ]
     dependencies = [
 
@@ -16,13 +16,13 @@ ext{
             "userUrl"   : "https://api.hejvnpeef.site/agreement/gdyxbtq/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-12-05 16:00:00",
+            "ad_LiveTime":"2026-12-08 16:00:00",
             "GDT_ID":"1226522755",
             "GDT_SECRET_KEY":"206d768fe0ce367c0710ae2917217fc6",
 
 
-            "strImg":"33076aaf73b11742b74f5c37206a544f",
-            "strNat":"f57c115b949412a38a14a72a26ed9850c47930ffa8c13ece895443c95a979e5a",
+            "strImg":"20c6f15ae4d081d1b3c2a600637f86a5",
+            "strNat":"6d4509af94b3b7e5269a2b556a9c543551d63747f16944a0bc7db94602d3c1d2",
 
             "ability_name":"start_wallapager.aar",
 
