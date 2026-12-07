@@ -159,3 +159,12 @@ include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_aggreg
 
 include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_network_meishu')
 include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:ms-sdk_release')
+
+//美数
+include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_network_meishu')
+include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:ms-sdk_release')
+
+//sigmob
+include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_network_sigmob')
+include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:wind_common')
+include(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:wind_sdk')

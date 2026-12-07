@@ -256,10 +256,9 @@ dependencies {
 
     //获取OAID
     api('com.github.gzu-liyujiang:Android_CN_OAID:4.2.9'){
+        exclude group: 'com.hihonor.mcs', module: 'ads-identifier'
         runtimeOnly "com.huawei.hms:ads-identifier:3.4.62.300"
-        runtimeOnly "com.hihonor.mcs:ads-identifier:1.0.2.301"
     }
-
 
     api 'com.squareup.okhttp3:okhttp:5.0.0-alpha.11'
     api 'com.squareup.okhttp3:okhttp:3.14.9'
@@ -306,6 +305,15 @@ dependencies {
     api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_kuying')
     api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_adx_sdk_kuying')
     api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_mobrain')
+
+    //美数
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_network_meishu')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:ms-sdk_release')
+
+    //sigmob
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_network_sigmob')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:wind_common')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:wind_sdk')
 
 
 }
