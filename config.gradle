@@ -12,13 +12,13 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.longqinrui.cn/agreement/wlfysx/privacy",
-            "userUrl"   : "https://api.longqinrui.cn/agreement/wlfysx/user",
+            "privacyUrl": "https://api.longqinrui.cn/agreement/wlqtcm/privacy",
+            "userUrl"   : "https://api.longqinrui.cn/agreement/wlqtcm/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-12-08 16:00:00",
-            "GDT_ID":"1222249458",
-            "GDT_SECRET_KEY":"0783d432253ac0131ae4db08aa703473",
+            "ad_LiveTime":"2026-12-09 18:00:00",
+            "GDT_ID":"1222250019",
+            "GDT_SECRET_KEY":"ed3fa777ea3a58e0517ec9c6af7f0d65",
 
 
             "strImg":"6aeae03d02a375b2155a2f4ace6819f1",
