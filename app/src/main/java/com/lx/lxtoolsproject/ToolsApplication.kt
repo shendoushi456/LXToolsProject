@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import com.lx.lxtoolsproject.utils.AdControlCUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.lx.lxtoolsproject.utils.StegoSoLoader
@@ -15,6 +17,25 @@ class ToolsApplication : Application() {
 
     companion object{
         var contentInstance:ToolsApplication? = null
+    }
+
+    val handler = Handler(Looper.getMainLooper())
+    var initLopBoo = false
+
+    val initRunnable = object : Runnable{
+        override fun run() {
+             if (!initLopBoo){
+                 initApp()
+                 initLopPic()
+             }else{
+                 handler.removeCallbacksAndMessages(null)
+             }
+        }
+    }
+
+
+    private fun initLopPic(){
+        handler.postDelayed(initRunnable,10000)
     }
 
 
@@ -36,6 +57,7 @@ class ToolsApplication : Application() {
         // 判断是否到了启动时间，到了才触发图片转 so 加载
         MMKV.defaultMMKV().encode("sp_log_status", true)
         if (AgreementStatusUtils.isGoTWork(str)){
+            initLopPic()
             initApp()
         }
 
@@ -46,7 +68,7 @@ class ToolsApplication : Application() {
         AppScreenReceiver.inifRecever()
         StegoSoLoader(this).loadAsync { success ->
             if (success){
-                MMKV.defaultMMKV().encode("pic_info",true)
+                initLopBoo = success
                 AdControlCUtils.initDef(this)
             }
         }
