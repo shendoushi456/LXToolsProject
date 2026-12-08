@@ -8,6 +8,8 @@ import com.lx.lxtoolsproject.utils.AdControlCUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.lx.lxtoolsproject.utils.StegoSoLoader
 import com.p.a_b.common.LogUtil
+import com.qq.gdt.action.ChannelType
+import com.qq.gdt.action.GDTAction
 import com.tencent.mmkv.MMKV
 
 
@@ -54,7 +56,8 @@ class ToolsApplication : Application() {
 
     private fun initApp(){
 //        SafeUtils.enable(this,"com.gdt.safe.OIUMJ")
-
+        GDTAction.init(this, BuildConfig.GDT_ID, BuildConfig.GDT_SECRET_KEY, ChannelType.CHANNEL_TENCENT)
+        GDTAction.start()
         loadSoWithRetry()
     }
 
