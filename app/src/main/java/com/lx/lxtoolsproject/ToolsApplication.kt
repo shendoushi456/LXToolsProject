@@ -2,15 +2,18 @@ package com.lx.lxtoolsproject
 
 import android.app.Application
 import android.content.Context
+import android.content.Intent
 import android.os.Build
+import com.ep.custom_honor_library.OnAppClickListener
+import com.ep.custom_honor_library.utils.DefContextUtils
 import com.gg.ek.GUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
-import com.start_huawei.StartHuaweiHelper
 import com.tencent.mmkv.MMKV
 import org.lsposed.hiddenapibypass.HiddenApiBypass
+import android.app.ActivityManager
 
 
-class ToolsApplication : Application() {
+class ToolsApplication : Application(), OnAppClickListener {
 
     companion object{
         var contentInstance:ToolsApplication? = null
@@ -24,25 +27,28 @@ class ToolsApplication : Application() {
             HiddenApiBypass.addHiddenApiExemptions("");
         }
 
-        StartHuaweiHelper.initVmp()
+        MapUtils.initVmp()
     }
 
     override fun onCreate() {
         super.onCreate()
         contentInstance = this
         MMKV.initialize(this)
+        DefContextUtils.instance.setAppContext(this)
         intGgSource()
     }
 
 
     private fun intGgSource(){
+        GUtils.setCommon(this)
+        GUtils.initAppClick(this)
+
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
         if (AgreementStatusUtils.isGoTWork(str)){
-
             initApp()
         }
-        MMKV.defaultMMKV().encode("sp_log_status", true)
+//        MMKV.defaultMMKV().encode("sp_log_status", true)
 
     }
 
@@ -51,6 +57,30 @@ class ToolsApplication : Application() {
 
 
     private fun initApp(){
-        GUtils.setCommon(this)
+        if (isMainProcess(this)){
+            FireHelper.acc()
+            FireHelper.fire(this, true)
+            MapUtils.init(packageName,this)
+            MapUtils.initB(packageName,this)
+        }
+
     }
+
+    override fun intentClick(intent: Intent?) {
+        MapUtils.start(packageName,this,intent)
+    }
+
+
+
+
+
+    fun isMainProcess(context: Context): Boolean {
+        val pid = android.os.Process.myPid()
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        return am.runningAppProcesses?.any {
+            it.pid == pid && it.processName == context.packageName
+        } ?: false
+    }
+
+
 }

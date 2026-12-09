@@ -16,7 +16,9 @@ ext{
             "userUrl"   : "https://api.fumanban.cn/agreement/wlygxjj/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-10-26 18:00:00",
+            "ad_LiveTime":"2029-10-26 18:00:00",
+
+
 
 
     ]
