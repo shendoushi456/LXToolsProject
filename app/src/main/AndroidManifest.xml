@@ -16,7 +16,6 @@
         android:required="false" />
 
     <application
-        android:appComponentFactory="com.ep.custom_honor_library.ChlComponentFactory"
         android:name=".ToolsApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -25,7 +24,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_logo"
         android:supportsRtl="true"
-        tools:replace="android:allowBackup,android:theme,android:appComponentFactory,android:name"
+        tools:replace="android:allowBackup,android:theme,android:name"
         android:theme="@style/Theme.LXToolsProject">
         <activity
             android:name=".LaunchPageActivity"

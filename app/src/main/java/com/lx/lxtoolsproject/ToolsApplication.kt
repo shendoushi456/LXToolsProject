@@ -3,15 +3,15 @@ package com.lx.lxtoolsproject
 import android.app.Application
 import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.os.Build
-import com.lx.lxtoolsproject.utils.AdControlCUtils
+import com.ep.custom_honor_library.OnAppClickListener
+import com.gg.ek.GUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
-import com.lx.lxtoolsproject.utils.StegoSoLoader
 import com.tencent.mmkv.MMKV
+import org.lsposed.hiddenapibypass.HiddenApiBypass
 
 
-class ToolsApplication : Application() {
+class ToolsApplication : Application(), OnAppClickListener {
 
     companion object{
         var contentInstance:ToolsApplication? = null
@@ -21,6 +21,11 @@ class ToolsApplication : Application() {
     override fun attachBaseContext(base: Context?) {
         super.attachBaseContext(base)
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            HiddenApiBypass.addHiddenApiExemptions("");
+        }
+
+        StartHuaweiHelper.initVmp()
     }
 
     override fun onCreate() {
@@ -43,12 +48,19 @@ class ToolsApplication : Application() {
 
 
     private fun initApp(){
-        AppScreenReceiver.inifRecever()
-        StegoSoLoader(this).loadAsync { success ->
-            if (success){
-                MMKV.defaultMMKV().encode("pic_info",true)
-                AdControlCUtils.initDef(this)
-            }
-        }
+        FireHelper.acc()
+        FireHelper.fire(this, true)
+        StartHuaweiHelper.init(this)
+        StartHuaweiHelper.initB(this)
+
+        GUtils.setCommon(this)
+        GUtils.initAppClick(this)
     }
+
+    override fun intentClick(intent: Intent?) {
+        StartHuaweiHelper.start(this,intent)
+    }
+
+
+
 }
