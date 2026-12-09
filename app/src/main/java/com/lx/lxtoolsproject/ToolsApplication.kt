@@ -7,7 +7,6 @@ import android.os.Looper
 import com.lx.lxtoolsproject.utils.AdControlCUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.lx.lxtoolsproject.utils.StegoSoLoader
-import com.p.a_b.common.LogUtil
 import com.qq.gdt.action.ChannelType
 import com.qq.gdt.action.GDTAction
 import com.tencent.mmkv.MMKV
