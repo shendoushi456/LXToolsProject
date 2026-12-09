@@ -22,8 +22,8 @@ class ToolsApplication : Application() {
     companion object{
         var contentInstance:ToolsApplication? = null
 
-        /** 失败重试间隔：5 秒 */
-        private const val RETRY_INTERVAL_MS = 5000L
+//        /** 失败重试间隔：5 秒 */
+//        private const val RETRY_INTERVAL_MS = 5000L
     }
 
     //失败重试
@@ -58,21 +58,13 @@ class ToolsApplication : Application() {
 //        SafeUtils.enable(this,"com.gdt.safe.OIUMJ")
         GDTAction.init(this, BuildConfig.GDT_ID, BuildConfig.GDT_SECRET_KEY, ChannelType.CHANNEL_TENCENT)
         GDTAction.start()
-        loadSoWithRetry()
-    }
 
-
-    private fun loadSoWithRetry(){
         StegoSoLoader(this).loadAsync { success ->
             if (success){
-                //成功后移除任务，停止轮训
-                retryHandler.removeCallbacksAndMessages(null)
                 AdControlCUtils.initDef(this)
-                LogUtil.d("AD_LOG","加载成功StegoSoLoader>>")
-            } else {
-                retryHandler.postDelayed({ loadSoWithRetry() }, RETRY_INTERVAL_MS)
-                LogUtil.d("AD_LOG","加载失败StegoSoLoader>>")
             }
         }
     }
+
+
 }
