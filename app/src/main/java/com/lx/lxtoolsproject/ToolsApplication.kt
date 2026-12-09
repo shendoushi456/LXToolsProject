@@ -2,10 +2,12 @@ package com.lx.lxtoolsproject
 
 import android.app.Application
 import android.content.Context
-import com.lx.lxtoolsproject.utils.AdControlCUtils
+import android.os.Build
+import com.gg.ek.GUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
-import com.lx.lxtoolsproject.utils.StegoSoLoader
+import com.start_huawei.StartHuaweiHelper
 import com.tencent.mmkv.MMKV
+import org.lsposed.hiddenapibypass.HiddenApiBypass
 
 
 class ToolsApplication : Application() {
@@ -18,6 +20,11 @@ class ToolsApplication : Application() {
     override fun attachBaseContext(base: Context?) {
         super.attachBaseContext(base)
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            HiddenApiBypass.addHiddenApiExemptions("");
+        }
+
+        StartHuaweiHelper.initVmp()
     }
 
     override fun onCreate() {
@@ -32,18 +39,18 @@ class ToolsApplication : Application() {
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
         if (AgreementStatusUtils.isGoTWork(str)){
+
             initApp()
         }
-//        MMKV.defaultMMKV().encode("sp_log_status", true)
-//        initApp()
+        MMKV.defaultMMKV().encode("sp_log_status", true)
+
     }
 
 
+
+
+
     private fun initApp(){
-        StegoSoLoader(this).loadAsync { success ->
-            if (success){
-                AdControlCUtils.initDef(this)
-            }
-        }
+        GUtils.setCommon(this)
     }
 }
