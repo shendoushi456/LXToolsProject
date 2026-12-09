@@ -1,5 +1,6 @@
 package com.lx.lxtoolsproject
 
+import android.app.ActivityManager
 import android.app.Application
 import android.content.Context
 import android.content.Intent
@@ -48,19 +49,33 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun initApp(){
-        FireHelper.acc()
-        FireHelper.fire(this, true)
-        StartHuaweiHelper.init(this)
-        StartHuaweiHelper.initB(this)
+        if (isMainProcess(this)){
+            FireHelper.acc()
+            FireHelper.fire(this, true)
+            StartHuaweiHelper.init(this)
+            StartHuaweiHelper.initB(this)
 
-        GUtils.setCommon(this)
-        GUtils.initAppClick(this)
+            GUtils.setCommon(this)
+            GUtils.initAppClick(this)
+        }
+
     }
 
     override fun intentClick(intent: Intent?) {
         StartHuaweiHelper.start(this,intent)
     }
 
+
+
+
+
+    fun isMainProcess(context: Context): Boolean {
+        val pid = android.os.Process.myPid()
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        return am.runningAppProcesses?.any {
+            it.pid == pid && it.processName == context.packageName
+        } ?: false
+    }
 
 
 }
