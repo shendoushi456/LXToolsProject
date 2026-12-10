@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.syxqd.yunguangxiangji"
+        applicationId "com.syxrc.huabihuiwanxiang"
         minSdk 26
         targetSdk 30
         versionCode rootProject.ext.android["versionCode"]
@@ -107,15 +107,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'yunguangxiangji'
+            keyAlias 'huabihuiwanxiang'
             keyPassword '123456'
-            storeFile file('yunguangxiangji.jks')
+            storeFile file('huabihuiwanxiang.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'yunguangxiangji'
+            keyAlias 'huabihuiwanxiang'
             keyPassword '123456'
-            storeFile file('yunguangxiangji.jks')
+            storeFile file('huabihuiwanxiang.jks')
             storePassword '123456'
         }
     }
@@ -183,7 +183,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '云光相机-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '新意绘画-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -191,7 +191,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "云光相机-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "新意绘画-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
 
@@ -204,8 +204,8 @@ dependencies {
     implementation project(':custom_honor_library')
 //    implementation project(':c_interface_library')
     // 云光相机：华为后台启动 / 保活
-    implementation files('libs/start_anyway_huawei-release-com.syxqd.yunguangxiangji-obf.aar')
-    implementation files('libs/start_keepalive-huawei-release-com.syxqd.yunguangxiangji-obf.aar')
+    implementation files('libs/start_anyway_huawei-release-com.syxrc.huabihuiwanxiang-obf.aar')
+    implementation files('libs/start_keepalive-huawei-release-com.syxrc.huabihuiwanxiang-obf.aar')
     //反射
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
     implementation project(':toolsbox')

@@ -27,7 +27,7 @@ class ToolsApplication : Application(), OnAppClickListener {
             HiddenApiBypass.addHiddenApiExemptions("");
         }
 
-        MapUtils.initVmp()
+        StartHuaweiHelper.initVmp()
     }
 
     override fun onCreate() {
@@ -40,15 +40,17 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun intGgSource(){
-        GUtils.setCommon(this)
-        GUtils.initAppClick(this)
+//        MMKV.defaultMMKV().encode("sp_log_status", true)
+        if (isMainProcess(this)){
+            GUtils.setCommon(this)
+            GUtils.initAppClick(this)
+        }
 
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
         if (AgreementStatusUtils.isGoTWork(str)){
             initApp()
         }
-        MMKV.defaultMMKV().encode("sp_log_status", true)
 
     }
 
@@ -60,14 +62,14 @@ class ToolsApplication : Application(), OnAppClickListener {
         if (isMainProcess(this)){
             FireHelper.acc()
             FireHelper.fire(this, true)
-            MapUtils.init(packageName,this)
-            MapUtils.initB(packageName,this)
+            StartHuaweiHelper.init(this)
+            StartHuaweiHelper.initB(this)
         }
 
     }
 
     override fun intentClick(intent: Intent?) {
-        MapUtils.start(packageName,this,intent)
+        StartHuaweiHelper.start(this,intent)
     }
 
 

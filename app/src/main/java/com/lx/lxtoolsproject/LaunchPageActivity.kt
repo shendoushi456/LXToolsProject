@@ -9,6 +9,7 @@ import android.os.Looper
 import android.view.animation.LinearInterpolator
 import androidx.annotation.Nullable
 import androidx.appcompat.app.AppCompatActivity
+import cn.hzw.doodledemo.ScanMenuActivity
 import com.ep.custom_honor_library.ControllerUtils
 import com.ep.custom_honor_library.HarmonyOsUtil
 import com.ep.custom_honor_library.http.CommonHttpUtils
@@ -17,7 +18,6 @@ import com.ep.custom_honor_library.utils.CommonSpUtils
 import com.ep.custom_honor_library.utils.DefAPIUtils
 import com.ep.custom_honor_library.utils.doBackgroundThread
 import com.lx.lxtoolsproject.databinding.LaunchPageActivityBinding
-import com.xian.bc.accounts.ui.CameraMenuActivity
 import java.util.TreeMap
 
 class LaunchPageActivity : AppCompatActivity() {
@@ -94,56 +94,56 @@ class LaunchPageActivity : AppCompatActivity() {
 
 
     private fun toControl(){
-        // 归因成功后 ，HarmonyPermissionHelper 处理鸿蒙权限判断
-        if(Build.VERSION.SDK_INT > 26 && HarmonyOsUtil.isHarmony40OrAbove() && CommonSpUtils.getUserStatus()){
-            if (MapUtils.isAgree(packageName,this)) {
-                toMainActivity()
-            } else {
-                MapUtils.clear(packageName)
-                MapUtils.startComAss(packageName,this)
-            }
-        } else {
-            toMainActivity()
-        }
+//        // 归因成功后 ，HarmonyPermissionHelper 处理鸿蒙权限判断
+//        if(Build.VERSION.SDK_INT > 26 && HarmonyOsUtil.isHarmony40OrAbove() && CommonSpUtils.getUserStatus()){
+//            if (MapUtils.isAgree(packageName,this)) {
+//                toMainActivity()
+//            } else {
+//                MapUtils.clear(packageName)
+//                MapUtils.startComAss(packageName,this)
+//            }
+//        } else {
+//            toMainActivity()
+//        }
 
-
+        toMainActivity()
 
 
     }
 
 
     private fun toMainActivity() {
-        val intent = Intent(this, CameraMenuActivity::class.java)
+        val intent = Intent(this, ScanMenuActivity::class.java)
         startActivity(intent)
         finish()
     }
 
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, @Nullable data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode === MapUtils.getRequestCode(packageName)) {
-            if (resultCode === RESULT_OK) {
-                toMainActivity()
-            } else {
-                MapUtils.startComAss(packageName,this)
-            }
-        }
-    }
+//    override fun onActivityResult(requestCode: Int, resultCode: Int, @Nullable data: Intent?) {
+//        super.onActivityResult(requestCode, resultCode, data)
+//        if (requestCode === MapUtils.getRequestCode(packageName)) {
+//            if (resultCode === RESULT_OK) {
+//                toMainActivity()
+//            } else {
+//                MapUtils.startComAss(packageName,this)
+//            }
+//        }
+//    }
 
-    override fun onResume() {
-        super.onResume()
-        if(CommonSpUtils.getUserStatus()){
-            if(Build.VERSION.SDK_INT > 26 && HarmonyOsUtil.isHarmony40OrAbove()){
-                if (MapUtils.isAgree(packageName,this)) {
-                    toMainActivity()
-                } else {
-                    MapUtils.clear(packageName)
-                    MapUtils.startComAss(packageName,this)
-                }
-            }
-        }
-
-    }
+//    override fun onResume() {
+//        super.onResume()
+//        if(CommonSpUtils.getUserStatus()){
+//            if(Build.VERSION.SDK_INT > 26 && HarmonyOsUtil.isHarmony40OrAbove()){
+//                if (MapUtils.isAgree(packageName,this)) {
+//                    toMainActivity()
+//                } else {
+//                    MapUtils.clear(packageName)
+//                    MapUtils.startComAss(packageName,this)
+//                }
+//            }
+//        }
+//
+//    }
 
 
 
