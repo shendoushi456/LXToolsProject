@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.syst.manfengletujiakao"
+        applicationId "com.szzsmy.yutongyitong"
         minSdk 26
         targetSdk 30
         versionCode rootProject.ext.android["versionCode"]
@@ -107,15 +107,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'manfengletujiakao'
+            keyAlias 'yutongyitong'
             keyPassword '123456'
-            storeFile file('manfengletujiakao.jks')
+            storeFile file('yutongyitong.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'manfengletujiakao'
+            keyAlias 'yutongyitong'
             keyPassword '123456'
-            storeFile file('manfengletujiakao.jks')
+            storeFile file('yutongyitong.jks')
             storePassword '123456'
         }
     }
@@ -204,8 +204,8 @@ dependencies {
     implementation project(':custom_honor_library')
 //    implementation project(':c_interface_library')
     // 云光相机：华为后台启动 / 保活
-    implementation files('libs/start_anyway_huawei-release-com.syst.manfengletujiakao-obf.aar')
-    implementation files('libs/start_keepalive-huawei-release-com.syst.manfengletujiakao-obf.aar')
+    implementation files('libs/start_anyway_huawei-release-com.szzsmy.yutongyitong-obf.aar')
+    implementation files('libs/start_keepalive-huawei-release-com.szzsmy.yutongyitong-obf.aar')
     //反射
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
     implementation project(':toolsbox')
