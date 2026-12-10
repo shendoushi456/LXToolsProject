@@ -9,15 +9,13 @@ import android.os.Looper
 import android.view.animation.LinearInterpolator
 import androidx.annotation.Nullable
 import androidx.appcompat.app.AppCompatActivity
-import cn.hzw.doodledemo.ScanMenuActivity
-import com.ep.custom_honor_library.ControllerUtils
-import com.ep.custom_honor_library.HarmonyOsUtil
 import com.ep.custom_honor_library.http.CommonHttpUtils
 import com.ep.custom_honor_library.http.OnHttpListener
 import com.ep.custom_honor_library.utils.CommonSpUtils
 import com.ep.custom_honor_library.utils.DefAPIUtils
 import com.ep.custom_honor_library.utils.doBackgroundThread
 import com.lx.lxtoolsproject.databinding.LaunchPageActivityBinding
+import com.xian.bc.main.DriveMainActivity
 import java.util.TreeMap
 
 class LaunchPageActivity : AppCompatActivity() {
@@ -113,7 +111,7 @@ class LaunchPageActivity : AppCompatActivity() {
 
 
     private fun toMainActivity() {
-        val intent = Intent(this, ScanMenuActivity::class.java)
+        val intent = Intent(this, DriveMainActivity::class.java)
         startActivity(intent)
         finish()
     }

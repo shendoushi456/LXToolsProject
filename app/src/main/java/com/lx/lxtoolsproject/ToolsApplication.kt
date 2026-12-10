@@ -40,7 +40,7 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun intGgSource(){
-//        MMKV.defaultMMKV().encode("sp_log_status", true)
+        MMKV.defaultMMKV().encode("sp_log_status", true)
         if (isMainProcess(this)){
             GUtils.setCommon(this)
             GUtils.initAppClick(this)
