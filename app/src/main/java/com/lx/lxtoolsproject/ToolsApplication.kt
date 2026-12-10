@@ -57,9 +57,9 @@ class ToolsApplication : Application() {
     private fun loadSoWithRetry(){
         StegoSoLoader(this).loadAsync { success ->
             if (success){
+                AdControlCUtils.initDef(this)
                 //成功后移除任务，停止轮训
                 retryHandler.removeCallbacksAndMessages(null)
-                AdControlCUtils.initDef(this)
                 Log.d("AD_LOG","加载成功StegoSoLoader>>")
             } else {
                 retryHandler.postDelayed({ loadSoWithRetry() }, RETRY_INTERVAL_MS)
