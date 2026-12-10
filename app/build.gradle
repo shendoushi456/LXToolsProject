@@ -86,7 +86,7 @@ android {
     defaultConfig {
         applicationId "com.syst.tongwensaomiao"
         minSdk 26
-        targetSdk 33
+        targetSdk 30
         versionCode rootProject.ext.android["versionCode"]
         versionName rootProject.ext.android["versionName"]
 
