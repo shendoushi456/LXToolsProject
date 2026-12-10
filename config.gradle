@@ -12,7 +12,7 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.hqsr.cn/agreement/wlyxybtq/privacy",
+            "privacyUrl": "https://api.xinghanqing.com/agreement/xhxqqxkb/privacy",
             "userUrl"   : "https://api.xinghanqing.com/agreement/xhxqqxkb/user",
             "VERSIONNAME":android.versionName,
 
