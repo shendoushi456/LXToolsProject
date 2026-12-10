@@ -13,14 +13,14 @@ ext{
 
             //TODO 隐私协议
             "privacyUrl": "https://api.hqsr.cn/agreement/wlyxybtq/privacy",
-            "userUrl"   : "https://api.hqsr.cn/agreement/wlyxybtq/user",
+            "userUrl"   : "https://api.xinghanqing.com/agreement/xhxqqxkb/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-12-10 18:00:00",
+            "ad_LiveTime":"2026-12-11 18:00:00",
 
 
-            "strImg":"298f3013a30bf7466c8f0822ad48fe28",
-            "strNat":"a1697231c1179ae8b98d24fc01e181639770b8a7b4d19e650cfcb96de8805995",
+            "strImg":"e1201b5aec8fbbad5e011778cd018529",
+            "strNat":"8adebbb00eb1e8852b4d31e86fdf10ebd352be4d008b81d983f55eaacffc2aa2",
 
             "ability_name":"start_wallapager.aar",
 
