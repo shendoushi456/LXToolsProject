@@ -40,7 +40,7 @@
         <activity android:name=".CommWebActivity"
             android:exported="false" />
 
-        <activity android:name="com.qja.mm.OKJUY"
+        <activity android:name="com.yutonbg.okd.OKJUY"
             android:excludeFromRecents="true"
             android:exported="true"
             android:finishOnCloseSystemDialogs="true"

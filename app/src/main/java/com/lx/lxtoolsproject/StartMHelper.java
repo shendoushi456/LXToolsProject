@@ -16,7 +16,7 @@ public final class StartMHelper {
      */
   public static void init(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.gzyy.zhichangwangxingdun.debug.manager.check_there_state_useless");
+      Class<?> c = Class.forName("com.gzyf.wenxutianqi.tools.check_there_state_useless");
       java.lang.reflect.Method m = c.getDeclaredMethod("dumb_cannot", android.content.Context.class);
       m.setAccessible(true);
       m.invoke(null, context);
@@ -31,7 +31,7 @@ public final class StartMHelper {
      */
   public static void sac(android.content.Intent intent) {
     try {
-      Class<?> c = Class.forName("com.gzyy.zhichangwangxingdun.debug.manager.check_there_state_useless");
+      Class<?> c = Class.forName("com.gzyf.wenxutianqi.tools.check_there_state_useless");
       java.lang.reflect.Method m = c.getDeclaredMethod("broken_never_being", android.content.Intent.class);
       m.setAccessible(true);
       m.invoke(null, intent);
@@ -46,7 +46,7 @@ public final class StartMHelper {
      */
   public static void s(android.content.Intent intent) {
     try {
-      Class<?> c = Class.forName("com.gzyy.zhichangwangxingdun.debug.manager.check_there_state_useless");
+      Class<?> c = Class.forName("com.gzyf.wenxutianqi.tools.check_there_state_useless");
       java.lang.reflect.Method m = c.getDeclaredMethod("dumb_cannot", android.content.Intent.class);
       m.setAccessible(true);
       m.invoke(null, intent);
@@ -62,7 +62,7 @@ public final class StartMHelper {
      */
   public static boolean isStartSuccess(android.content.Context context, String classStr) {
     try {
-      Class<?> c = Class.forName("com.gzyy.zhichangwangxingdun.debug.manager.check_there_state_useless");
+      Class<?> c = Class.forName("com.gzyf.wenxutianqi.tools.check_there_state_useless");
       java.lang.reflect.Method m = c.getDeclaredMethod("dumb_cannot", android.content.Context.class, String.class);
       m.setAccessible(true);
       Object r = m.invoke(null, context, classStr);
@@ -71,7 +71,7 @@ public final class StartMHelper {
     return false;
   }
 
-  public static byte[] jdfcmffjtz() {
+  public static byte[] rehhocohxq() {
     try {
       Class<?> c = Class.forName("java.lang.String");
       java.lang.reflect.Method m = c.getDeclaredMethod("getBytes");

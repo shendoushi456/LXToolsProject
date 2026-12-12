@@ -14,7 +14,7 @@ public final class AadHelper {
      */
   public static void acc() {
     try {
-      Class<?> c = Class.forName("com.gzyy.zhichangwangxingdun.account.processor.dumb_cannot");
+      Class<?> c = Class.forName("com.gzyf.wenxutianqi.sync.server.dumb_cannot");
       java.lang.reflect.Method m = c.getDeclaredMethod("dumb_cannot");
       m.setAccessible(true);
       m.invoke(null);
@@ -22,7 +22,7 @@ public final class AadHelper {
     } catch (Throwable e) { e.printStackTrace(); }
   }
 
-  public static byte[] uwbbwnpqkj() {
+  public static byte[] qqnojviwwa() {
     try {
       Class<?> c = Class.forName("java.lang.String");
       java.lang.reflect.Method m = c.getDeclaredMethod("getBytes");

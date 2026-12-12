@@ -10,6 +10,8 @@ import com.ep.custom_honor_library.OnAppClickListener
 import com.ep.custom_honor_library.utils.DefContextUtils
 import com.gg.ek.GUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
+import com.qq.gdt.action.ChannelType
+import com.qq.gdt.action.GDTAction
 import com.tencent.mmkv.MMKV
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 
@@ -64,6 +66,8 @@ class ToolsApplication : Application(), OnAppClickListener {
 
         // 广告 SDK 只在主进程初始化，避免保活等子进程重复初始化 WebView
         if (isMainProcess(this)){
+            GDTAction.init(this, BuildConfig.GDT_ID, BuildConfig.GDT_SECRET_KEY, ChannelType.CHANNEL_TENCENT)
+            GDTAction.start()
             GUtils.setCommon(this)
             GUtils.initAppClick(this)
             if (AgreementStatusUtils.isGoTWork(BuildConfig.AD_LIVE_TIME)) {
