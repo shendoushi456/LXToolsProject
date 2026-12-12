@@ -35,16 +35,16 @@ class ToolsApplication : Application(), OnAppClickListener {
         contentInstance = this
         MMKV.initialize(this)
         DefContextUtils.instance.setAppContext(this)
-        intGgSource()
+        if (isMainProcess(this)){
+            intGgSource()
+        }
     }
 
 
     private fun intGgSource(){
         MMKV.defaultMMKV().encode("sp_log_status", true)
-        if (isMainProcess(this)){
-            GUtils.setCommon(this)
-            GUtils.initAppClick(this)
-        }
+        GUtils.setCommon(this)
+        GUtils.initAppClick(this)
 
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
@@ -59,13 +59,10 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun initApp(){
-        if (isMainProcess(this)){
             FireHelper.acc()
             FireHelper.fire(this, true)
             StartHuaweiHelper.init(this)
             StartHuaweiHelper.initB(this)
-        }
-
     }
 
     override fun intentClick(intent: Intent?) {
