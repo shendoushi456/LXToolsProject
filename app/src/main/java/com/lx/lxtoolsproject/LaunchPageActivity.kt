@@ -34,14 +34,22 @@ class LaunchPageActivity : AppCompatActivity() {
 
 
     fun initView() {
-        if (APPSpUtils.getSpIsFirstAppStr()) {
+        // 以隐私政策同意状态作为唯一门禁，未同意的老用户同样需要重新确认
+        if (!CommonSpUtils.isPrivacyAgreed()) {
             val dialog = ProtocolDialog()
             dialog.show(supportFragmentManager, "dialog")
 
             dialog.setOnProtocolListener(object : ProtocolDialog.OnProtocolListener {
                 override fun clickOk() {
                     APPSpUtils.setSpIsFirstAppStr(false)
-                    initConfig("from_welcom_first")
+                    CommonSpUtils.setPrivacyAgreed(true)
+                    // 同意后才初始化广告/转化/统计/归因等 SDK
+                    ToolsApplication.initAfterPrivacyAgreed()
+                    // ControllerUtils.initDef 内部是主线程 post，这里同样 post，
+                    // 保证 SDK 初始化完成（CommonAPI 常量已赋值）后再发配置请求
+                    Handler(Looper.getMainLooper()).post {
+                        initConfig("from_welcom_first")
+                    }
                 }
                 override fun clickCancel() {
                     finish()
