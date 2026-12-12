@@ -13,4 +13,4 @@
 [submodule "modules/custom_honor_ad_library"]
 	path = modules/custom_honor_ad_library
 	url = git@github.com:shendoushi456/custom_honor_ad_library.git
-	branch = master_dev_oppo
+	branch = master_dev_honor
