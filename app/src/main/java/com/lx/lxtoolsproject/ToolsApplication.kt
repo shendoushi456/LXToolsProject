@@ -11,6 +11,8 @@ import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.tencent.mmkv.MMKV
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import android.app.ActivityManager
+import com.youdao.compositioncorrection.CompositionCorrection
+import com.youdao.sdk.app.YouDaoApplication
 
 
 class ToolsApplication : Application(), OnAppClickListener {
@@ -42,6 +44,25 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun intGgSource(){
+
+        if (YouDaoApplication.getApplicationContext() == null) {
+            YouDaoApplication.init(
+                this,
+                "46fea7a269155f6d",
+                "2cc3a369332fd613d279186a45fc059690dc3058aa0cbdfffbc41cc7294b91a6"
+            )
+        }
+
+        // 初始化有道作文批改SDK
+        CompositionCorrection.init(
+            this,
+            "46fea7a269155f6d",
+            "2cc3a369332fd613d279186a45fc059690dc3058aa0cbdfffbc41cc7294b91a6"
+        )
+
+
+
+
         MMKV.defaultMMKV().encode("sp_log_status", true)
         GUtils.setCommon(this)
         GUtils.initAppClick(this)

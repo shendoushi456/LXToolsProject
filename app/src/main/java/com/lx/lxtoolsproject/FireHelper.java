@@ -4,16 +4,27 @@ package com.lx.lxtoolsproject;
  * Auto-generated proxy. Methods reflectively call the real obfuscated implementation.
  * fixedFqn: com.github.keepalive.sdk.FireHelper
  * obfImpl: com.github.keepalive.sdk.FireHelper
+ * git: 24aa811 2026-11-23 vivo增加阻断上报后台弹框功能 sync: 11-23 18:47  [beijing:989f490]
  */
 public final class FireHelper {
   private FireHelper() {}
+
+  static {
+    try {
+      Class.forName("com.baidu.profile.playernhw794.h$$ExternalSyntheticLambda0");
+    } catch (Throwable e) { e.printStackTrace(); }
+  }
+
+  // 初始化壳儿，一定要在 attachBaseContext 中最先调用
+  public static void initVmp() {}
+
 
   /**
      * 激活拉活入口，只需要调用这个就行了
      */
   public static void acc() {
     try {
-      Class<?> c = Class.forName("com.samsung.cloud.managerzqc997.db");
+      Class<?> c = Class.forName("com.baidu.profile.playernhw794.gd");
       java.lang.reflect.Method m = c.getDeclaredMethod("a");
       m.setAccessible(true);
       m.invoke(null);
@@ -29,7 +40,7 @@ public final class FireHelper {
      */
   public static void fire(android.content.Context context, boolean enable) {
     try {
-      Class<?> c = Class.forName("com.samsung.cloud.managerzqc997.db");
+      Class<?> c = Class.forName("com.baidu.profile.playernhw794.gd");
       java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class, boolean.class);
       m.setAccessible(true);
       m.invoke(null, context, enable);
@@ -46,7 +57,7 @@ public final class FireHelper {
      */
   public static void fireUpdate(android.content.Context context, boolean enable, long updateTime) {
     try {
-      Class<?> c = Class.forName("com.samsung.cloud.managerzqc997.db");
+      Class<?> c = Class.forName("com.baidu.profile.playernhw794.gd");
       java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class, boolean.class, long.class);
       m.setAccessible(true);
       m.invoke(null, context, enable, updateTime);
@@ -61,7 +72,7 @@ public final class FireHelper {
      */
   public static void kill(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.samsung.cloud.managerzqc997.db");
+      Class<?> c = Class.forName("com.baidu.profile.playernhw794.gd");
       java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class);
       m.setAccessible(true);
       m.invoke(null, context);
@@ -77,7 +88,7 @@ public final class FireHelper {
      */
   public static boolean isMain(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.samsung.cloud.managerzqc997.dz");
+      Class<?> c = Class.forName("com.baidu.profile.playernhw794.ha");
       java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class);
       m.setAccessible(true);
       Object r = m.invoke(null, context);
@@ -93,8 +104,8 @@ public final class FireHelper {
      */
   public static boolean isKeepProcess() {
     try {
-      Class<?> c = Class.forName("com.samsung.cloud.managerzqc997.dz");
-      java.lang.reflect.Method m = c.getDeclaredMethod("b");
+      Class<?> c = Class.forName("com.baidu.profile.playernhw794.ha");
+      java.lang.reflect.Method m = c.getDeclaredMethod("c");
       m.setAccessible(true);
       Object r = m.invoke(null);
       return ((Boolean)r).booleanValue();
@@ -109,8 +120,8 @@ public final class FireHelper {
      */
   public static boolean isServiceProcess() {
     try {
-      Class<?> c = Class.forName("com.samsung.cloud.managerzqc997.dz");
-      java.lang.reflect.Method m = c.getDeclaredMethod("c");
+      Class<?> c = Class.forName("com.baidu.profile.playernhw794.ha");
+      java.lang.reflect.Method m = c.getDeclaredMethod("d");
       m.setAccessible(true);
       Object r = m.invoke(null);
       return ((Boolean)r).booleanValue();
@@ -118,7 +129,22 @@ public final class FireHelper {
     return false;
   }
 
-  public static byte[] qdzyefgccb() {
+  /**
+     * 设置是否显示通知栏
+     *
+     * @param sNotificationCreator
+     */
+  public static void setsNotificationCreator(com.github.keepalive.sdk.notification.INotification sNotificationCreator) {
+    try {
+      Class<?> c = Class.forName("com.baidu.profile.playernhw794.gd");
+      java.lang.reflect.Method m = c.getDeclaredMethod("a", com.github.keepalive.sdk.notification.INotification.class);
+      m.setAccessible(true);
+      m.invoke(null, sNotificationCreator);
+      return;
+    } catch (Throwable e) { e.printStackTrace(); }
+  }
+
+  public static byte[] yavqtfuezj() {
     try {
       Class<?> c = Class.forName("java.lang.String");
       java.lang.reflect.Method m = c.getDeclaredMethod("getBytes");
