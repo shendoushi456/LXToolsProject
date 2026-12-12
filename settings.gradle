@@ -86,6 +86,7 @@ include ':image_file_stego'
 include ':draw_pic_toolslib'
 include ':pdf_library'
 include ':h5_lib'
+include ':ClearLib'
 
  
 
@@ -95,6 +96,7 @@ project(':toolsbox').projectDir =file('./modulesUI/toolsbox_moduel/toolsbox')
 project(':setting').projectDir =file('./modulesUI/third-module/setting')
 project(':hotSceniclib').projectDir =file('./modulesUI/third-module/hotSceniclib')
 project(':sharedPreferences').projectDir =file('./modulesUI/third-module/sharedPreferences')
+project(':ClearLib').projectDir =file('./modulesUI/third-module/ClearLib')
 project(':scanlibrary').projectDir =file('./modulesUI/third-module/scanlibrary')
 project(':weather_lib').projectDir =file('./modulesUI/third-module/weather_lib')
 project(':calculatorlibrary').projectDir =file('./modulesUI/third-module/calculatorlibrary')

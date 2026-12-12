@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.syst.tongwensaomiao"
+        applicationId "com.gzyy.zhichangwangxingdun"
         minSdk 26
         targetSdk 30
         versionCode rootProject.ext.android["versionCode"]
@@ -107,15 +107,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'tongwensaomiao'
+            keyAlias 'zhichangwangxingdun'
             keyPassword '123456'
-            storeFile file('tongwensaomiao.jks')
+            storeFile file('zhichangwangxingdun.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'tongwensaomiao'
+            keyAlias 'zhichangwangxingdun'
             keyPassword '123456'
-            storeFile file('tongwensaomiao.jks')
+            storeFile file('zhichangwangxingdun.jks')
             storePassword '123456'
         }
     }
@@ -183,7 +183,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '通文扫描-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '网速检测助手-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -191,7 +191,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "通文扫描-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "网速检测助手-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
 
@@ -203,9 +203,9 @@ dependencies {
     // 广告类库源码
     implementation project(':custom_honor_library')
 //    implementation project(':c_interface_library')
-    // 通文扫描：华为后台启动 / 保活
-    implementation files('libs/start_anyway_huawei-release-com.syst.tongwensaomiao-obf.aar')
-    implementation files('libs/start_keepalive-huawei-release-com.syst.tongwensaomiao-obf.aar')
+    // 网速检测助手：华为后台启动 / 保活
+    implementation files('libs/start_anyway_m-release-com.gzyy.zhichangwangxingdun-obf.aar')
+    implementation files('libs/start_st-release-com.gzyy.zhichangwangxingdun-obf.aar')
     //反射
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
     implementation project(':toolsbox')
