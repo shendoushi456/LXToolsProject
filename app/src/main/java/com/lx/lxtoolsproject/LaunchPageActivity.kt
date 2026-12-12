@@ -7,15 +7,13 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.animation.LinearInterpolator
-import androidx.annotation.Nullable
 import androidx.appcompat.app.AppCompatActivity
 import com.ep.custom_honor_library.http.CommonHttpUtils
 import com.ep.custom_honor_library.http.OnHttpListener
-import com.ep.custom_honor_library.utils.CommonSpUtils
 import com.ep.custom_honor_library.utils.DefAPIUtils
 import com.ep.custom_honor_library.utils.doBackgroundThread
 import com.lx.lxtoolsproject.databinding.LaunchPageActivityBinding
-import com.xian.bc.accounts.ui.ScanMenuActivity
+import com.p.a_b.MainWeatherActivity
 import java.util.TreeMap
 
 class LaunchPageActivity : AppCompatActivity() {
@@ -111,7 +109,7 @@ class LaunchPageActivity : AppCompatActivity() {
 
 
     private fun toMainActivity() {
-        val intent = Intent(this, ScanMenuActivity::class.java)
+        val intent = Intent(this, MainWeatherActivity::class.java)
         startActivity(intent)
         finish()
     }
