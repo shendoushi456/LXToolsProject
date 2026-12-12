@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 21,
-            versionName      : "2.0.1",
+            versionCode      : 22,
+            versionName      : "2.0.2",
     ]
     dependencies = [
 
@@ -16,13 +16,13 @@ ext{
             "userUrl"   : "https://api.hqsr.cn/agreement/wlzyzxj/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-12-04 16:00:00",
+            "ad_LiveTime":"2026-12-15 16:00:00",
 
 
             "strImg":"298f3013a30bf7466c8f0822ad48fe28",
             "strNat":"a1697231c1179ae8b98d24fc01e181639770b8a7b4d19e650cfcb96de8805995",
 
-            "ability_name":"start_wallapager.aar",
+
 
     ]
 
