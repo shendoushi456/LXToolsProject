@@ -2,9 +2,12 @@ package com.lx.lxtoolsproject
 
 import android.app.ActivityManager
 import android.app.Application
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Build
+import android.os.Handler
 import android.util.Log
 import com.ep.custom_honor_library.OnAppClickListener
 import com.ep.custom_honor_library.utils.DefContextUtils
@@ -12,6 +15,8 @@ import com.gg.ek.GUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.tencent.mmkv.MMKV
 import org.lsposed.hiddenapibypass.HiddenApiBypass
+import java.util.Collections
+import java.util.WeakHashMap
 
 
 class ToolsApplication : Application(), OnAppClickListener {
@@ -20,8 +25,55 @@ class ToolsApplication : Application(), OnAppClickListener {
         var contentInstance:ToolsApplication? = null
         private val adInitLock = Any()
         @Volatile private var adInitStarted = false
+        private val packageChanges = setOf(
+            Intent.ACTION_PACKAGE_ADDED, Intent.ACTION_PACKAGE_REMOVED, Intent.ACTION_PACKAGE_REPLACED
+        )
     }
 
+    // 网速检测不需要监听其他应用的变动。SDK 也可能在前台注册后一直持有到后台。
+    private val skippedReceivers = Collections.synchronizedSet(
+        Collections.newSetFromMap(WeakHashMap<BroadcastReceiver, Boolean>())
+    )
+
+    override fun registerReceiver(receiver: BroadcastReceiver?, filter: IntentFilter): Intent? =
+        registerReceiver(receiver, filter, null, null, 0)
+
+    override fun registerReceiver(receiver: BroadcastReceiver?, filter: IntentFilter, flags: Int): Intent? =
+        registerReceiver(receiver, filter, null, null, flags)
+
+    override fun registerReceiver(
+        receiver: BroadcastReceiver?, filter: IntentFilter, broadcastPermission: String?, scheduler: Handler?
+    ): Intent? = registerReceiver(receiver, filter, broadcastPermission, scheduler, 0)
+
+    override fun registerReceiver(
+        receiver: BroadcastReceiver?, filter: IntentFilter, broadcastPermission: String?, scheduler: Handler?, flags: Int
+    ): Intent? {
+        if (receiver == null || packageChanges.none(filter::hasAction)) {
+            return super.registerReceiver(receiver, filter, broadcastPermission, scheduler, flags)
+        }
+
+        // 只过滤副本中的目标 action，保留同一接收器订阅的其他事件和匹配条件。
+        val allowed = IntentFilter(filter)
+        val actions = allowed.actionsIterator()
+        while (actions.hasNext()) {
+            if (actions.next() in packageChanges) actions.remove()
+        }
+        if (allowed.countActions() == 0) {
+            skippedReceivers.add(receiver)
+            return null
+        }
+        return super.registerReceiver(receiver, allowed, broadcastPermission, scheduler, flags)
+    }
+
+    override fun unregisterReceiver(receiver: BroadcastReceiver) {
+        // 同一个 receiver 可能另有正常注册，仍需交给系统注销。
+        val skipped = skippedReceivers.remove(receiver)
+        try {
+            super.unregisterReceiver(receiver)
+        } catch (e: IllegalArgumentException) {
+            if (!skipped) throw e
+        }
+    }
 
     override fun attachBaseContext(base: Context?) {
         super.attachBaseContext(base)

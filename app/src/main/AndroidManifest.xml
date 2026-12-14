@@ -8,6 +8,18 @@
 
     <uses-permission android:name="android.permission.BROADCAST_STICKY" />
 
+    <!-- 不需要枚举设备上的所有应用，也不接受 SDK 合并进来的桌面应用查询。 -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:node="remove" />
+    <queries>
+        <intent tools:node="remove">
+            <action android:name="android.intent.action.MAIN" />
+        </intent>
+        <intent tools:node="remove">
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
     <uses-feature
         android:name="android.software.companion_device_setup"
         android:required="false" />

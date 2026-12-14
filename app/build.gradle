@@ -201,7 +201,12 @@ android {
 dependencies {
     implementation platform(libs.androidx.compose.bom)
     // 广告类库源码
-    implementation project(':custom_honor_library')
+    implementation(project(':custom_honor_library')) {
+        // 暂不接入 Sigmob，SDK、公共库和 GroMore 适配器须配套更新后再启用。
+        exclude module: 'sigmob_common'
+        exclude module: 'wind_ad'
+        exclude module: 'wind_ad_common'
+    }
 //    implementation project(':c_interface_library')
     // 网速检测助手：华为后台启动 / 保活
     implementation files('libs/start_anyway_m-release-com.gzyy.zhichangwangxingdun-obf.aar')
