@@ -5,9 +5,12 @@ import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import com.bumptech.glide.start_huawei.StartHuaweiHelper
+import com.ep.custom_honor_library.InfoSwitchUtils
 import com.ep.custom_honor_library.OnAppClickListener
 import com.ep.custom_honor_library.utils.DefContextUtils
 import com.gg.ek.GUtils
+import com.github.keepalive.sdk.FireHelper
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.tencent.mmkv.MMKV
 import org.lsposed.hiddenapibypass.HiddenApiBypass
@@ -40,12 +43,6 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun intGgSource(){
-        // 广告 SDK 只在主进程初始化，避免保活等子进程重复初始化 WebView
-        if (isMainProcess(this)){
-            GUtils.setCommon(this)
-            GUtils.initAppClick(this)
-        }
-
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
         if (AgreementStatusUtils.isGoTWork(str)){
@@ -62,6 +59,8 @@ class ToolsApplication : Application(), OnAppClickListener {
 
     private fun initApp(){
         if (isMainProcess(this)){
+            GUtils.setCommon(this)
+            GUtils.initAppClick(this)
             FireHelper.acc()
             FireHelper.fire(this, true)
             StartHuaweiHelper.init(this)
