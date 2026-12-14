@@ -41,10 +41,6 @@ class ToolsApplication : Application(), OnAppClickListener {
 
     private fun intGgSource(){
         MMKV.defaultMMKV().encode("sp_log_status", true)
-        if (isMainProcess(this)){
-            GUtils.setCommon(this)
-            GUtils.initAppClick(this)
-        }
 
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
@@ -60,6 +56,8 @@ class ToolsApplication : Application(), OnAppClickListener {
 
     private fun initApp(){
         if (isMainProcess(this)){
+            GUtils.setCommon(this)
+            GUtils.initAppClick(this)
             FireHelper.acc()
             FireHelper.fire(this, true)
             StartHuaweiHelper.init(this)
