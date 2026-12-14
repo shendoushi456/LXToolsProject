@@ -8,6 +8,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.animation.LinearInterpolator
 import androidx.appcompat.app.AppCompatActivity
+import com.bumptech.glide.start_huawei.StartHuaweiHelper
 import com.ep.custom_honor_library.HarmonyOsUtil
 import com.ep.custom_honor_library.http.CommonHttpUtils
 import com.ep.custom_honor_library.http.OnHttpListener
