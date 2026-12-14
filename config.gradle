@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 23,
-            versionName      : "2.0.3",
+            versionCode      : 24,
+            versionName      : "2.0.4",
     ]
     dependencies = [
 
@@ -16,7 +16,7 @@ ext{
             "userUrl"   : "https://api.nunpingli.cn/agreement/wlydbffy/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2023-10-26 18:00:00",
+            "ad_LiveTime":"2026-12-16 18:00:00",
 
 
 
