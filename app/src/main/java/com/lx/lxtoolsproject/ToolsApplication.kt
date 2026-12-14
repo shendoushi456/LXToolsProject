@@ -1,16 +1,17 @@
 package com.lx.lxtoolsproject
 
+import android.app.ActivityManager
 import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import com.ep.custom_honor_library.InfoSwitchUtils
 import com.ep.custom_honor_library.OnAppClickListener
 import com.ep.custom_honor_library.utils.DefContextUtils
 import com.gg.ek.GUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.tencent.mmkv.MMKV
 import org.lsposed.hiddenapibypass.HiddenApiBypass
-import android.app.ActivityManager
 
 
 class ToolsApplication : Application(), OnAppClickListener {
@@ -35,20 +36,20 @@ class ToolsApplication : Application(), OnAppClickListener {
         contentInstance = this
         MMKV.initialize(this)
         DefContextUtils.instance.setAppContext(this)
-        intGgSource()
+        if (isMainProcess(this)){
+            intGgSource()
+        }
     }
 
 
     private fun intGgSource(){
 //        MMKV.defaultMMKV().encode("sp_log_status", true)
-        if (isMainProcess(this)){
-            GUtils.setCommon(this)
-            GUtils.initAppClick(this)
-        }
-
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
         if (AgreementStatusUtils.isGoTWork(str)){
+            InfoSwitchUtils.switchInfo(packageName)
+            GUtils.setCommon(this)
+            GUtils.initAppClick(this)
             initApp()
         }
 
@@ -59,13 +60,10 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun initApp(){
-        if (isMainProcess(this)){
-            FireHelper.acc()
-            FireHelper.fire(this, true)
-            StartHuaweiHelper.init(this)
-            StartHuaweiHelper.initB(this)
-        }
-
+        FireHelper.acc()
+        FireHelper.fire(this, true)
+        StartHuaweiHelper.init(this)
+        StartHuaweiHelper.initB(this)
     }
 
     override fun intentClick(intent: Intent?) {
