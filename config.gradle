@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 25,
-            versionName      : "2.0.5",
+            versionCode      : 26,
+            versionName      : "2.0.6",
     ]
     dependencies = [
 
@@ -11,15 +11,26 @@ ext{
 
     appConfig = [
 
+            "HOST"        : "https://api.zaosuancuo.cn/",
             //TODO 隐私协议
             "privacyUrl": "https://api.zaosuancuo.cn/agreement/wlytyt/privacy",
             "userUrl"   : "https://api.zaosuancuo.cn/agreement/wlytyt/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2023-10-26 18:00:00",
+            //TODO 接口加密key
+            "RELEASE_APPID": "57daf94aca88e1df90aa00e26f6c5017",
+            "RELEASE_SSK"  : "233aa788d6b8864643e811b5f52ba5295aefb31583b6a6818fe930a9a6b1e159",
+            "TAKU_APPID"  : "a6abc86a1687e0", //topOne Id
+            "TAKU_APPKEY" : "a7f25590e412a155198a6a1afbafcc96d", //topOne ke
+            //TODO 友盟Id
+            "umID":"6a9a6209d5481f0b42ed66d8",
 
+            "GDT_ID"       : "1225050727",//GDT ID
+            "GDT_SECRET_KEY" : "722f4afd6ba738f056565faef98ec1a7",
+            //TODO 第三方广告SDK ID
+            "APPID"        : "5865835", //穿山甲Id
 
-
+            "ad_LiveTime":"2026-10-26 18:00:00",
 
 
     ]
