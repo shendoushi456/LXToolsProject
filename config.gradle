@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 23,
-            versionName      : "2.0.3",
+            versionCode      : 24,
+            versionName      : "2.0.4",
     ]
     dependencies = [
 
@@ -11,12 +11,23 @@ ext{
 
     appConfig = [
 
+            "HOST"        : "https://api.fumanban.cn/",
             //TODO 隐私协议
             "privacyUrl": "https://api.fumanban.cn/agreement/wlygxjj/privacy",
             "userUrl"   : "https://api.fumanban.cn/agreement/wlygxjj/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2023-10-26 18:00:00",
+            //TODO 接口加密key
+            "RELEASE_APPID": "5febe2589de7b588846c10e432b55b73",
+            "RELEASE_SSK"  : "324b9e926931a6146369b1a0995834ebaee10dfc67f3063d36ff79443b113b81",
+
+            //TODO 友盟Id
+            "umID":"6af16cf76545637cd644cbc6",
+
+            //TODO 第三方广告SDK ID
+            "APPID"        : "5897299", //穿山甲Id
+
+            "ad_LiveTime":"2026-10-26 18:00:00",
 
 
 
