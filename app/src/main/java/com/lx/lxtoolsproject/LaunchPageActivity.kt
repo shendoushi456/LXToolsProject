@@ -8,8 +8,9 @@ import android.os.Looper
 import android.view.animation.LinearInterpolator
 import androidx.appcompat.app.AppCompatActivity
 import com.lx.lxtoolsproject.databinding.LaunchPageActivityBinding
+import com.lx.lxtoolsproject.http.CommonHttpUtils
+import com.lx.lxtoolsproject.http.OnHttpListener
 import com.xian.bc.accounts.ui.ScanMenuActivity
-import kotlin.jvm.java
 
 class LaunchPageActivity : AppCompatActivity() {
 
@@ -28,7 +29,6 @@ class LaunchPageActivity : AppCompatActivity() {
         if (APPSpUtils.getSpIsFirstAppStr()) {
             val dialog = ProtocolDialog()
             dialog.show(supportFragmentManager, "dialog")
-
             dialog.setOnProtocolListener(object : ProtocolDialog.OnProtocolListener {
                 override fun clickOk() {
                     APPSpUtils.setSpIsFirstAppStr(false)
@@ -40,15 +40,22 @@ class LaunchPageActivity : AppCompatActivity() {
             })
             return
         }
-
         initConfig("from_welcom_later")
     }
 
 
     private fun initConfig(from: String) {
+        CommonHttpUtils.getInstance().initConfigOaidDoPost(from,object : OnHttpListener {
+            override fun onSuccess() {
+                toMainActivity()
+            }
+
+            override fun onFail(e: Exception?) {
+                toMainActivity()
+            }
+        })
         // 图片转 so 加载已移至 Application（ToolsApplication.initApp）执行
         Handler(Looper.getMainLooper()).postDelayed({
-            toMainActivity()
         }, 2000)
 
         val animation = ObjectAnimator.ofInt(launchBind?.launcherProgress, "progress", 0, 100)

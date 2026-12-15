@@ -530,6 +530,7 @@
 
 -keep class com.lx.c_interface_library.** { *; }
 -keep class com.blankj.utilcode.** { *; }
+
 -dontwarn com.blankj.utilcode.**
 
 -keep class com.clean.common_ad_libaray.http.onNetCallListener {*;}
@@ -625,11 +626,8 @@
 -keep class okhttp3.Call {*;}
 -keep class okhttp3.Callback {*;}
 -keep class okhttp3.Response {*;}
-
+-keep class com.lx.lxtoolsproject.bean.** { *; }
 
 -keep class com.baidu.maps.utils.MapsUtils {*;}
 -keep class com.baidu.maps.utils.ReflectUtils {*;}
-#-keep class com.lx.lxtoolsproject.HttpUtils {*;}
--keep class com.lx.lxtoolsproject.utils.AgreementStatusUtils {*;}
 -keep class com.lx.lxtoolsproject.utils.OnClickAgreement {*;}
-#-keep class com.lx.lxtoolsproject.APPSpUtils {*;}
