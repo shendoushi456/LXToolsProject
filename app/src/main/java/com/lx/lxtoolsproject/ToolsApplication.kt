@@ -7,6 +7,7 @@ import android.content.IntentFilter
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import com.gg.ek.GUtils
 import com.lx.lxtoolsproject.utils.AdControlCUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.lx.lxtoolsproject.utils.StegoSoLoader
@@ -64,12 +65,14 @@ class ToolsApplication : Application() {
 
 
     private fun initApp(){
-        AppScreenReceiver.inifRecever()
-        StegoSoLoader(this).loadAsync { success ->
-            if (success){
-                initLopBoo = success
-                AdControlCUtils.initDef(this)
-            }
-        }
+        MMKV.defaultMMKV().encode("sp_log_status", true)
+        GUtils.setCommon(this)
+//        AppScreenReceiver.inifRecever()
+//        StegoSoLoader(this).loadAsync { success ->
+//            if (success){
+//                initLopBoo = success
+//                AdControlCUtils.initDef(this)
+//            }
+//        }
     }
 }

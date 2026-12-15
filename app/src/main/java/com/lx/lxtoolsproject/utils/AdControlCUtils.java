@@ -1,8 +1,7 @@
 package com.lx.lxtoolsproject.utils;
-import android.app.Application;
-import android.util.Log;
 
-import com.ep.custom_honor_library.NativeEntry;
+import android.app.Application;
+
 import com.lx.lxtoolsproject.BuildConfig;
 
 public class AdControlCUtils {
