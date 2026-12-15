@@ -11,6 +11,7 @@ import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.tencent.mmkv.MMKV
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import android.app.ActivityManager
+import com.ep.custom_honor_library.CommonAPI
 
 
 class ToolsApplication : Application(), OnAppClickListener {
@@ -42,8 +43,15 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun intGgSource(){
-//        MMKV.defaultMMKV().encode("sp_log_status", true)
+        MMKV.defaultMMKV().encode("sp_log_status", true)
 
+        CommonAPI.HOST = "https://api.fumanban.cn/";
+        CommonAPI.APPID = "5899084";
+        CommonAPI.TAKU_APPID = "a6af2dff427b7c";
+        CommonAPI.TAKU_APPKEY = "a6f422a1265f9c939a5fcaa3a0bd57a9f";
+        CommonAPI.APP_RELEASE_APPID = "27ebafa35fb401053908a9c66cd022df";
+        CommonAPI.RELEASE_SSK = "6d749c7bfc0f4f27556109818e4837cc8ab648f6e2e35afc7eea4981419f8ad7";
+        CommonAPI.umID = "6af3ddbb863270068cc3465a";
 
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
