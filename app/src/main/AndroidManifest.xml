@@ -6,11 +6,9 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
 
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:appComponentFactory="com.ep.custom_honor_library.ChlComponentFactory"
         android:name=".ToolsApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -19,7 +17,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_logo"
         android:supportsRtl="true"
-        tools:replace="android:allowBackup,android:theme,android:appComponentFactory,android:name"
+        tools:replace="android:allowBackup,android:theme,android:name"
         android:theme="@style/Theme.LXToolsProject">
         <activity
             android:name=".LaunchPageActivity"
@@ -46,48 +44,6 @@
             android:taskAffinity=":surface"
             android:theme="@style/Transparent" >
         </activity>
-
-
-        <provider
-            android:name="com.tencent.mm.plugin.base.stub.MMPluginProvider"
-            android:enabled="true"
-            android:exported="true"
-            android:authorities="${applicationId}.treqifda"
-            android:syncable="true">
-            <meta-data
-                android:name="android.content.ContactDirectory"
-                android:value="true"/>
-
-        </provider>
-
-        <service
-            android:name="com.serv.anxin.PLKIO"
-            android:enabled="false"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.speech.RecognitionService" />
-            </intent-filter>
-        </service>
-
-
-        <service
-            android:name="com.gdt.safe.UserJService"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.accounts.AccountAuthenticator"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.accounts.AccountAuthenticator"
-                android:resource="@xml/authenticator"/>
-        </service>
-
-
-
-        <receiver android:name="com.lx.lxtoolsproject.AppScreenReceiver">
-
-
-        </receiver>
 
     </application>
 

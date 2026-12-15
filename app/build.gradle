@@ -200,10 +200,8 @@ android {
 dependencies {
     implementation platform(libs.androidx.compose.bom)
     implementation fileTree(include: ['*.jar'], dir: 'libs')
-    implementation files('libs/'+rootProject.ext.appConfig["ability_name"])
 //    implementation project(':c_interface_library')
     implementation project(':toolsbox')
-    implementation project(':image_file_stego')
     implementation project(':custom_honor_library')
 
 //    implementation files('libs/'+rootProject.ext.appConfig["lx_tools_pt"])

@@ -46,7 +46,8 @@ class LaunchPageActivity : AppCompatActivity() {
 
 
     private fun initConfig(from: String) {
-        // 图片转 so 加载已移至 Application（ToolsApplication.initApp）执行
+        // 走到这里说明用户已同意隐私协议（或此前已同意），此时才初始化 SDK
+        ToolsApplication.contentInstance?.initAfterAgree()
         Handler(Looper.getMainLooper()).postDelayed({
             toMainActivity()
         }, 2000)
