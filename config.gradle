@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 24,
-            versionName      : "2.0.4",
+            versionCode      : 23,
+            versionName      : "2.0.3",
     ]
     dependencies = [
 
@@ -12,22 +12,22 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "HOST":"https://api.fumanban.cn/",
-            "privacyUrl": "https://api.fumanban.cn/agreement/wlyyfyt/privacy",
-            "userUrl"   : "https://api.fumanban.cn/agreement/wlyyfyt/user",
+            "HOST":"https://api.xujinle1.top/",
+            "privacyUrl": "https://api.xujinle1.top/agreement/bbmhys/privacy",
+            "userUrl"   : "https://api.xujinle1.top/agreement/bbmhys/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-12-04 16:00:00",
+            "ad_LiveTime":"2026-12-26 16:00:00",
 
 
             "strImg":"298f3013a30bf7466c8f0822ad48fe28",
             "strNat":"a1697231c1179ae8b98d24fc01e181639770b8a7b4d19e650cfcb96de8805995",
 
 
-            "RELEASE_APPID":"f0f7e135e2cf39500c279ae18656067f",
-            "RELEASE_SSK":"055d6e47b4a95c19f6bf26cb3e1531eb594a56005d5553d1fde854fcd4cffa91",
-            "APPID":"5897300",
-            "UM_ID":"6af16c6e863270068cbd8116",
+            "RELEASE_APPID":"64d0584c490ca2f0",
+            "RELEASE_SSK":"a87ccb9735307e007d8d73d059df690b",
+            "APPID":"5890708",
+            "UM_ID":"6af16c6e13a3270068cbd8116",
             "ability_name":"",
 
 

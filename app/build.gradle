@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.syxqd.yuyifanyitong"
+        applicationId "com.whsj.mohengyunsao"
         minSdk 26
         targetSdk 33
         versionCode rootProject.ext.android["versionCode"]
@@ -115,15 +115,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'yuyifanyitong'
+            keyAlias 'mohengyunsao'
             keyPassword '123456'
-            storeFile file('yuyifanyitong.jks')
+            storeFile file('mohengyunsao.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'yuyifanyitong'
+            keyAlias 'mohengyunsao'
             keyPassword '123456'
-            storeFile file('yuyifanyitong.jks')
+            storeFile file('mohengyunsao.jks')
             storePassword '123456'
         }
     }
@@ -187,7 +187,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '译语翻译通-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '墨痕云扫-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -195,7 +195,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "译语翻译通-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "墨痕云扫-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
 
@@ -279,14 +279,7 @@ dependencies {
 
     api project(':modules:custom_honor_ad_library:aarlibrary:baidu_mobads_sdk_release')
     api project(':modules:custom_honor_ad_library:aarlibrary:baidu_mobads_sdk_release_adapter')
-//    api project(':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal')
-//    api project(':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal_adapter')
-//    api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease')
-//    api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease_adapter')
     api project(':modules:custom_honor_ad_library:aarlibrary:open_ad_sdk')
-//    api project(':modules:custom_honor_ad_library:aarlibrary:sigmob_common')
-//    api project(':modules:custom_honor_ad_library:aarlibrary:wind_ad')
-//    api project(':modules:custom_honor_ad_library:aarlibrary:wind_ad_common')
 
 
 
