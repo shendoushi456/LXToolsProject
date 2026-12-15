@@ -15,7 +15,7 @@ import com.ep.custom_honor_library.utils.CommonSpUtils
 import com.ep.custom_honor_library.utils.DefAPIUtils
 import com.ep.custom_honor_library.utils.doBackgroundThread
 import com.lx.lxtoolsproject.databinding.LaunchPageActivityBinding
-import com.xian.bc.main.DriveMainActivity
+import com.xian.bc.accounts.ui.ScanMenuActivity
 import java.util.TreeMap
 
 class LaunchPageActivity : AppCompatActivity() {
@@ -111,7 +111,7 @@ class LaunchPageActivity : AppCompatActivity() {
 
 
     private fun toMainActivity() {
-        val intent = Intent(this, DriveMainActivity::class.java)
+        val intent = Intent(this, ScanMenuActivity::class.java)
         startActivity(intent)
         finish()
     }
