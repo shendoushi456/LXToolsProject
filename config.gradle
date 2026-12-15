@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 22,
-            versionName      : "2.0.2",
+            versionCode      : 24,
+            versionName      : "2.0.4",
     ]
     dependencies = [
 
@@ -12,14 +12,14 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "http://api.fumanban.cn/agreement/wlsytjsm/privacy",
-            "userUrl"   : "http://api.fumanban.cn/agreement/wlsytjsm/user",
+            "privacyUrl": "http://api.fumanban.cn/agreement/wltyhhw/privacy",
+            "userUrl"   : "http://api.fumanban.cn/agreement/wltyhhw/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2026-12-17 18:00:00",
 
-            "GDT_ID"       : "1225567489",//GDT ID
-            "GDT_SECRET_KEY" : "18cef8f809bc345c04499a6e592e227d",
+            "GDT_ID"       : "1225525137",//GDT ID
+            "GDT_SECRET_KEY" : "da7aa7468ffd4d90695699e090cdfa7c",
 
 
     ]

@@ -46,11 +46,11 @@ class ToolsApplication : Application(), OnAppClickListener {
         //MMKV.defaultMMKV().encode("sp_log_status", true)
 
         CommonAPI.HOST = "https://api.fumanban.cn/";
-        CommonAPI.APPID = "5899077";
-        CommonAPI.SIGMOB_JL_APPID = "85645";
-        CommonAPI.APP_RELEASE_APPID = "79d2ec38bd7b8baa12471a0be494d577";
-        CommonAPI.RELEASE_SSK = "06bd9f190467848fe09b1c8cb5f11d046b53350891be1c54ad50c6daed0bdde6";
-        CommonAPI.umID = "6af3e1826545637cd65019b3";
+        CommonAPI.APPID = "5893818";
+        CommonAPI.SIGMOB_JL_APPID = "85605";
+        CommonAPI.APP_RELEASE_APPID = "b9789a36ec61b62552e2438a76385933";
+        CommonAPI.RELEASE_SSK = "20375bdf7a56c3b5f7dee62ce8bd3a14c05d8f80bc0b34ffebb5e07149650ac5";
+        CommonAPI.umID = "6af2db28863270068cc09c60";
 
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载

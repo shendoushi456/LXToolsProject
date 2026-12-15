@@ -9,13 +9,13 @@ import android.os.Looper
 import android.view.animation.LinearInterpolator
 import androidx.annotation.Nullable
 import androidx.appcompat.app.AppCompatActivity
+import cn.hzw.doodledemo.ScanMenuActivity
 import com.ep.custom_honor_library.http.CommonHttpUtils
 import com.ep.custom_honor_library.http.OnHttpListener
 import com.ep.custom_honor_library.utils.CommonSpUtils
 import com.ep.custom_honor_library.utils.DefAPIUtils
 import com.ep.custom_honor_library.utils.doBackgroundThread
 import com.lx.lxtoolsproject.databinding.LaunchPageActivityBinding
-import com.xian.bc.accounts.ui.ScanMenuActivity
 import java.util.TreeMap
 
 class LaunchPageActivity : AppCompatActivity() {

@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.lygfjy.shiyetujiansaomiao"
+        applicationId "com.dgyzx.yunhenwanxianghuihua"
         minSdk 26
         targetSdk 30
         versionCode rootProject.ext.android["versionCode"]
@@ -107,15 +107,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'shiyetujiansaomiao'
+            keyAlias 'yunhenwanxianghuihua'
             keyPassword '123456'
-            storeFile file('shiyetujiansaomiao.jks')
+            storeFile file('yunhenwanxianghuihua.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'shiyetujiansaomiao'
+            keyAlias 'yunhenwanxianghuihua'
             keyPassword '123456'
-            storeFile file('shiyetujiansaomiao.jks')
+            storeFile file('yunhenwanxianghuihua.jks')
             storePassword '123456'
         }
     }
@@ -183,7 +183,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '识页图鉴扫描-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '图语绘画屋-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -191,7 +191,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "识页图鉴扫描-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "图语绘画屋-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
 
@@ -204,11 +204,11 @@ dependencies {
     implementation project(':custom_honor_library')
 //    implementation project(':c_interface_library')
     // 云光相机：华为后台启动 / 保活
-    implementation files('libs/start_anyway_huawei-release-com.lygfjy.shiyetujiansaomiao-obf.aar')
-    implementation files('libs/start_keepalive-huawei-release-com.lygfjy.shiyetujiansaomiao-obf.aar')
+    implementation files('libs/start_anyway_huawei-release-com.dgyzx.yunhenwanxianghuihua-obf.aar')
+    implementation files('libs/start_keepalive-huawei-release-com.dgyzx.yunhenwanxianghuihua-obf.aar')
     //反射
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
-    implementation project(':toolsbox')
+    implementation project(':tools-ui-library')
     implementation project(':image_file_stego')
 //    implementation files('libs/'+rootProject.ext.appConfig["lx_tools_pt"])
 //    implementation files('libs/'+rootProject.ext.appConfig["lx_tools_pt2"])
