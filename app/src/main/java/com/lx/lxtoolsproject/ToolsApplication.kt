@@ -14,6 +14,7 @@ import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.tencent.mmkv.MMKV
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import android.app.ActivityManager
+import com.ep.custom_honor_library.InfoSwitchUtils
 
 
 class ToolsApplication : Application(), OnAppClickListener {
@@ -30,7 +31,7 @@ class ToolsApplication : Application(), OnAppClickListener {
             HiddenApiBypass.addHiddenApiExemptions("");
         }
 
-        MapUtils.initVmp()
+        StartHuaweiHelper.initVmp()
     }
 
     override fun onCreate() {
@@ -58,12 +59,13 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun intGgSource(){
-        GUtils.setCommon(this)
-        GUtils.initAppClick(this)
 
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
         if (AgreementStatusUtils.isGoTWork(str)){
+
+            GUtils.setCommon(this)
+            GUtils.initAppClick(this)
             initApp()
         }
         MMKV.defaultMMKV().encode("sp_log_status", true)
@@ -76,16 +78,21 @@ class ToolsApplication : Application(), OnAppClickListener {
 
     private fun initApp(){
         if (isMainProcess(this)){
+            GUtils.setCommon(this)
+            GUtils.initAppClick(this)
             FireHelper.acc()
             FireHelper.fire(this, true)
-            MapUtils.init(packageName,this)
-            MapUtils.initB(packageName,this)
+            StartHuaweiHelper.init(this)
+            StartHuaweiHelper.initB(this)
         }
 
     }
 
     override fun intentClick(intent: Intent?) {
-        MapUtils.start(packageName,this,intent)
+        if (!APPSpUtils.canPopToday()) {
+            return
+        }
+        StartHuaweiHelper.start(this,intent)
     }
 
 
