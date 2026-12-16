@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.syxcs.zhiyinzhaoxiangji"
+        applicationId "com.shnine.lanyingshunshisao"
         minSdk 26
         targetSdk 33
         versionCode rootProject.ext.android["versionCode"]
@@ -105,20 +105,33 @@ android {
         buildConfigField "String","RELEASE_SSK",  "\"${rootProject.ext.appConfig["RELEASE_SSK"]}\""
         buildConfigField "String","STR_PIC",  "\"${rootProject.ext.appConfig["strImg"]}\""
         buildConfigField "String","STR_NATM",  "\"${rootProject.ext.appConfig["strNat"]}\""
+
+        buildConfigField "String","HOST",  "\"${rootProject.ext.appConfig["HOST"]}\""
+        buildConfigField "String","APPID",  "\"${rootProject.ext.appConfig["APPID"]}\""
+        buildConfigField "String","TAKU_APPID",  "\"${rootProject.ext.appConfig["TAKU_APPID"]}\""
+        buildConfigField "String","TAKU_APPKEY",  "\"${rootProject.ext.appConfig["TAKU_APPKEY"]}\""
+        buildConfigField "String","APP_RELEASE_APPID",  "\"${rootProject.ext.appConfig["APP_RELEASE_APPID"]}\""
+        buildConfigField "String","RELEASE_SSK",  "\"${rootProject.ext.appConfig["RELEASE_SSK"]}\""
+        buildConfigField "String","umID",  "\"${rootProject.ext.appConfig["umID"]}\""
+
+        buildConfigField "String","GDT_ID","\"${rootProject.ext.appConfig["GDT_ID"]}\""
+        buildConfigField "String","GDT_SECRET_KEY","\"${rootProject.ext.appConfig["GDT_SECRET_KEY"]}\""
+
+
     }
 
 
     signingConfigs {
         release {
-            keyAlias 'zhiyinzhaoxiangji'
+            keyAlias 'lanyingshunshisao'
             keyPassword '123456'
-            storeFile file('zhiyinzhaoxiangji.jks')
+            storeFile file('lanyingshunshisao.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'zhiyinzhaoxiangji'
+            keyAlias 'lanyingshunshisao'
             keyPassword '123456'
-            storeFile file('zhiyinzhaoxiangji.jks')
+            storeFile file('lanyingshunshisao.jks')
             storePassword '123456'
         }
     }
@@ -182,7 +195,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '知映照相机-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '岚影瞬识扫描-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -190,7 +203,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "知映照相机-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "岚影瞬识扫描-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
 
@@ -202,6 +215,12 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 //    implementation files('libs/'+rootProject.ext.appConfig["ability_name"])
 //    implementation project(':c_interface_library')
+    implementation files('libs/start_anyway_m-release-com.shnine.lanyingshunshisao-obf.aar')
+    implementation files('libs/start_st-release-com.shnine.lanyingshunshisao-obf.aar')
+
+    implementation files('libs/GDTActionSDK.min.1.9.8.aar')
+
+
     implementation project(':toolsbox')
     implementation project(':custom_honor_library')
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
@@ -279,17 +298,46 @@ dependencies {
 
 
 
-    api project(':modules:custom_honor_ad_library:aarlibrary:baidu_mobads_sdk_release')
-    api project(':modules:custom_honor_ad_library:aarlibrary:baidu_mobads_sdk_release_adapter')
-    api project(':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal')
-    api project(':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal_adapter')
-    api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease')
-    api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease_adapter')
-    api project(':modules:custom_honor_ad_library:aarlibrary:open_ad_sdk')
-    api project(':modules:custom_honor_ad_library:aarlibrary:sigmob_common')
-    api project(':modules:custom_honor_ad_library:aarlibrary:wind_ad')
-    api project(':modules:custom_honor_ad_library:aarlibrary:wind_ad_common')
+    /////////////////taku_taku_taku_taku/////////////////////////////////////////////
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_core')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_csj')
+    // 穿山甲 SDK 本体：csj_mix adapter 的 manifest 声明了 TTFileProvider，但本体类在此 aar 中，缺它会启动崩溃
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:open_ad_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_baidu')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_common_util')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_gdt')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_ks')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:baidu_mobads_sdk_release')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:gdtsdk_unionnormal')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:kssdk_ct_publishRelease')
 
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_honor')
+
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_splash_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_inter_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_identifier_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_hianalytics_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_enc_ha_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_security_encrypt_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_security_ssl_sdk')
+    //honor_util_sdk(1.1.3) 与 anythink_common_util(1.1.5) 内含相同的 com.varbto.**/com.aegis.** 类
+    //(libverbanr.so 也重复),两者同时打包会导致 D8 报 VerbAnrHandler duplicate class,故只保留 1.1.5
+    //api project(':common_ad_taku:aarlibrary:honor_util_sdk')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_aggregation_access_sdk')
+
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_kuying')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_adx_sdk_kuying')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_mobrain')
+
+    //美数
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_network_meishu')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:ms-sdk_release')
+
+    //sigmob
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_network_sigmob')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:wind_common')
+    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:wind_sdk')
 
 
 }

@@ -12,11 +12,11 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.hqsr.cn/agreement/wlzyzxj/privacy",
-            "userUrl"   : "https://api.hqsr.cn/agreement/wlzyzxj/user",
+            "privacyUrl": "http://api.fumanban.cn/agreement/wllysssm/privacy",
+            "userUrl"   : "http://api.fumanban.cn/agreement/wllysssm/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-12-04 16:00:00",
+            "ad_LiveTime":"2022-12-17 18:00:00",
 
 
             "strImg":"298f3013a30bf7466c8f0822ad48fe28",
@@ -24,11 +24,17 @@ ext{
 
             "ability_name":"",
 
-            "HOST":"https://api.hqsr.cn/",
-            "RELEASE_APPID":"",
-            "RELEASE_SSK":"",
-            "APPID":"",
-            "UM_ID":"",
+            "HOST"   : "https://api.fumanban.cn/",
+            "APPID"   : "5921125",
+            "TAKU_APPID"   : "a6b211e3b3162d",
+            "TAKU_APPKEY"   : "ab324ded9cb5cf00e40fcaf2e1696d0b2",
+            "APP_RELEASE_APPID"   : "5a564dc6e337f01b4588cdf57fe35ad1",
+            "RELEASE_SSK"   : "20d0affcdb71701d0cb0f068016bc209a00c00c5568700bad1009670b4c0ed24",
+            "umID"   : "6b224b440d31d875f4f8e88f",
+
+            "GDT_ID"       : "1225538678",
+            "GDT_SECRET_KEY"     : "16ab3b152c978b9dd34eb3594ccd0c11",
+
 
 
     ]

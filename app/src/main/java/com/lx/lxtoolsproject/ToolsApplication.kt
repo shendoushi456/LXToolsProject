@@ -9,7 +9,10 @@ import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.tencent.mmkv.MMKV
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import android.app.ActivityManager
+import com.ep.custom_honor_library.CommonAPI
 import com.gg.ek.GUtils
+import com.qq.gdt.action.ChannelType
+import com.qq.gdt.action.GDTAction
 
 
 class ToolsApplication : Application(), OnAppClickListener {
@@ -40,6 +43,17 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun intGgSource(){
+        MMKV.defaultMMKV().encode("sp_log_status", true)
+
+        CommonAPI.HOST = BuildConfig.HOST
+        CommonAPI.APPID = BuildConfig.APPID
+        CommonAPI.TAKU_APPID = BuildConfig.TAKU_APPID
+        CommonAPI.TAKU_APPKEY = BuildConfig.TAKU_APPKEY
+        CommonAPI.APP_RELEASE_APPID = BuildConfig.APP_RELEASE_APPID
+        CommonAPI.RELEASE_SSK = BuildConfig.RELEASE_SSK
+        CommonAPI.umID = BuildConfig.umID
+
+
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
         if (AgreementStatusUtils.isGoTWork(str)){
@@ -52,6 +66,12 @@ class ToolsApplication : Application(), OnAppClickListener {
     private fun initApp(){
         //启动时间之后 初始化
         GUtils.setCommon(this)
+        if (isMainProcess(this)){
+            GDTAction.init(this, BuildConfig.GDT_ID, BuildConfig.GDT_SECRET_KEY, ChannelType.CHANNEL_TENCENT)
+            GDTAction.start()
+            AadHelper.acc()
+            StartMHelper.init(this)
+        }
     }
 
 
