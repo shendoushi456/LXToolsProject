@@ -2,9 +2,10 @@ package com.lx.lxtoolsproject
 
 import android.app.Application
 import android.content.Context
-import com.lx.lxtoolsproject.utils.AdControlCUtils
+import com.lx.lxtoolsproject.http.CommonHttpUtils
+import com.lx.lxtoolsproject.http.OnHttpListener
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
-import com.lx.lxtoolsproject.utils.StegoSoLoader
+import com.lx.lxtoolsproject.utils.DefContextUtils
 import com.tencent.mmkv.MMKV
 
 
@@ -24,6 +25,7 @@ class ToolsApplication : Application() {
         super.onCreate()
         contentInstance = this
         MMKV.initialize(this)
+        DefContextUtils.instance.setAppContext(this)
         intGgSource()
     }
 
@@ -34,16 +36,17 @@ class ToolsApplication : Application() {
         if (AgreementStatusUtils.isGoTWork(str)){
             initApp()
         }
-//        MMKV.defaultMMKV().encode("sp_log_status", true)
+        MMKV.defaultMMKV().encode("sp_log_status", true)
 //        initApp()
     }
 
-
     private fun initApp(){
-        StegoSoLoader(this).loadAsync { success ->
-            if (success){
-                AdControlCUtils.initDef(this)
+        CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
+            override fun onSuccess() {
             }
-        }
+
+            override fun onFail(e: Exception?) {
+            }
+        })
     }
 }

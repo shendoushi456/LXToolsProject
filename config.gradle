@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 23,
-            versionName      : "2.0.3",
+            versionCode      : 27,
+            versionName      : "2.0.7",
     ]
     dependencies = [
 
@@ -11,17 +11,18 @@ ext{
 
     appConfig = [
 
+            "HOST":"https://api.nunpingli.cn/",
             //TODO 隐私协议
-            "privacyUrl": "https://api.wuzilan.top/agreement/bbqcxw/privacy",
-            "userUrl"   : "https://api.wuzilan.top/agreement/bbqcxw/user",
+            "privacyUrl": "https://api.nunpingli.cn/agreement/wlwlhy/privacy",
+            "userUrl"   : "https://api.nunpingli.cn/agreement/wlwlhy/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2026-11-26 18:00:00",
 
-
-            "strImg":"15112de0c2b7614a1ec04013a233bd14",
-            "strNat":"6c42198ec830921c36652065dce28f10f20392e37aa60f72872ec0a48b3d06ef",
-
+            "RELEASE_APPID":"7e73569580fccdec994e4f3e87dcdbc5",
+            "RELEASE_SSK":"65dcf00afc43742f853140e3d6810337171c1e0952fee7c1eabd58e519ce2fc7",
+            "APPID":"5883381",
+            "UM_ID":"6acdd1b46545637cd60d338d",
 
 
     ]
