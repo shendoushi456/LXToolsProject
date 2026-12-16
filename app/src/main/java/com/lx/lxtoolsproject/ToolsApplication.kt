@@ -11,6 +11,7 @@ import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.tencent.mmkv.MMKV
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import android.app.ActivityManager
+import com.ep.custom_honor_library.CommonAPI
 
 
 class ToolsApplication : Application(), OnAppClickListener {
@@ -44,6 +45,11 @@ class ToolsApplication : Application(), OnAppClickListener {
     private fun intGgSource(){
 //        MMKV.defaultMMKV().encode("sp_log_status", true)
 
+        CommonAPI.HOST = "https://api.fumanban.cn/";
+        CommonAPI.APPID = "5899078";
+        CommonAPI.APP_RELEASE_APPID = "45c9670f24e05c7fc930a0f27d5cefa0";
+        CommonAPI.RELEASE_SSK = "f5984ae88f47bc6564cce529fe028dc95873daca03bbbf14b32e0bc4ab2a7815";
+        CommonAPI.umID = "6b2204bf275dbc56a3f59162";
 
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
@@ -67,6 +73,9 @@ class ToolsApplication : Application(), OnAppClickListener {
     }
 
     override fun intentClick(intent: Intent?) {
+        if (!APPSpUtils.canPopToday()) {
+            return
+        }
         StartHuaweiHelper.start(this,intent)
     }
 
