@@ -22,11 +22,9 @@ class ToolsApplication : Application(), OnAppClickListener {
 
     override fun attachBaseContext(base: Context?) {
         super.attachBaseContext(base)
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             HiddenApiBypass.addHiddenApiExemptions("");
         }
-
         StartHuaweiHelper.initVmp()
     }
 
@@ -42,13 +40,14 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun intGgSource(){
-        MMKV.defaultMMKV().encode("sp_log_status", true)
-        GUtils.setCommon(this)
-        GUtils.initAppClick(this)
+//        MMKV.defaultMMKV().encode("sp_log_status", true)
+
 
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
         if (AgreementStatusUtils.isGoTWork(str)){
+            GUtils.setCommon(this)
+            GUtils.initAppClick(this)
             initApp()
         }
 
