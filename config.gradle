@@ -22,7 +22,14 @@ ext{
             "strImg":"298f3013a30bf7466c8f0822ad48fe28",
             "strNat":"a1697231c1179ae8b98d24fc01e181639770b8a7b4d19e650cfcb96de8805995",
 
-            "ability_name":"start_wallapager.aar",
+            "ability_name":"",
+
+            "HOST":"https://api.hqsr.cn/",
+            "RELEASE_APPID":"",
+            "RELEASE_SSK":"",
+            "APPID":"",
+            "UM_ID":"",
+
 
     ]
 
