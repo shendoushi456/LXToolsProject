@@ -12,13 +12,17 @@ ext{
     appConfig = [
 
             //TODO 隐私协议
-            "privacyUrl": "http://api.fumanban.cn/agreement/wlclyzxj/privacy",
-            "userUrl"   : "http://api.fumanban.cn/agreement/wlclyzxj/user",
+            "privacyUrl": "http://api.fumanban.cn/agreement/wlkyhy/privacy",
+            "userUrl"   : "http://api.fumanban.cn/agreement/wlkyhy/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2026-12-18 18:00:00",
 
-
+            "HOST"   : "https://api.fumanban.cn/",
+            "APPID"   : "5899085",
+            "APP_RELEASE_APPID"   : "cde7dfb7a7ba5808a61a869e660c381c",
+            "RELEASE_SSK"   : "d6a33b5fbf7dc2db6ae85ab930ed38f15a0960d3aeae85614d73b9db9e89c84f",
+            "umID"   : "6b22278e6705f52326657313",
 
 
     ]
