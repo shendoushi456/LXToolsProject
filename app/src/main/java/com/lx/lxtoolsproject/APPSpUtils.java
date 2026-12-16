@@ -6,6 +6,10 @@ import android.util.Log;
 
 import com.tencent.mmkv.MMKV;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
 public class APPSpUtils {
     public static String SP_IS_FIRST_APP_STR = "sp_first_start_app";
     public static String SP_C_FILE_PATH = "cfile_path";
@@ -13,6 +17,9 @@ public class APPSpUtils {
 
     public static String SP_ANDROID_ID_STR = "sp_android_id_str";
 
+    public static String SP_POP_COUNT = "daily_pop_count";
+    public static String SP_POP_DATE = "daily_pop_date";
+    public static final int MAX_DAILY_POP_COUNT = 300;
 
 
 
@@ -54,5 +61,19 @@ public class APPSpUtils {
         return androidID;
     }
 
-
+    // 每日弹窗次数限制判断：跨天重置，未达上限则计数并允许弹出
+    public static boolean canPopToday(){
+        String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
+        String savedDate = MMKV.defaultMMKV().decodeString(SP_POP_DATE, "");
+        int count = MMKV.defaultMMKV().decodeInt(SP_POP_COUNT, 0);
+        if (!today.equals(savedDate)){
+            MMKV.defaultMMKV().encode(SP_POP_DATE, today);
+            count = 0;
+        }
+        if (count >= MAX_DAILY_POP_COUNT){
+            return false;
+        }
+        MMKV.defaultMMKV().encode(SP_POP_COUNT, count + 1);
+        return true;
+    }
 }
