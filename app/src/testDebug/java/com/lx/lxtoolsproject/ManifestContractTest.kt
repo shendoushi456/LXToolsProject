@@ -65,13 +65,24 @@ class ManifestContractTest {
     }
 
     @Test
-    fun originalAdActivityContract() {
-        val ad = app.named("activity", "com.qja.mm.OKJUY")
+    fun adHostKeepsOriginalWindowAndTask() {
+        val ad = app.named("activity", "com.qja.mm.AdHostActivity")
         for (key in listOf("excludeFromRecents", "exported", "finishOnCloseSystemDialogs", "hardwareAccelerated")) {
             assertEquals(key, "true", ad.android(key))
         }
         assertEquals("standard", ad.android("launchMode"))
         assertEquals(":surface", ad.android("taskAffinity"))
         assertEquals("@style/Transparent", ad.android("theme"))
+        assertTrue(ad.children("intent-filter").isEmpty())
+    }
+
+    @Test
+    fun oldAdComponentOnlyResolvesExplicitIntentsToHost() {
+        val legacy = "com.qja.mm.OKJUY"
+        assertTrue(app.children("activity").none { it.android("name") == legacy })
+        val alias = app.named("activity-alias", legacy)
+        assertEquals("com.qja.mm.AdHostActivity", alias.android("targetActivity"))
+        assertEquals("true", alias.android("exported"))
+        assertTrue(alias.children("intent-filter").isEmpty())
     }
 }

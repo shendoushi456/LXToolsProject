@@ -35,17 +35,6 @@
             </intent-filter>
         </activity>
 
-        <!-- 业务验收前保留原生广告入口及任务栈配置。 -->
-        <activity android:name="com.qja.mm.OKJUY"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:finishOnCloseSystemDialogs="true"
-            android:hardwareAccelerated="true"
-            android:launchMode="standard"
-            android:taskAffinity=":surface"
-            android:theme="@style/Transparent" >
-        </activity>
-
     </application>
 
 </manifest>

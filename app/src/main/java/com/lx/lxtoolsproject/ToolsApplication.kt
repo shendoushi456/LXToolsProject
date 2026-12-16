@@ -1,6 +1,7 @@
 package com.lx.lxtoolsproject
 
 import android.app.Application
+import com.ep.custom_honor_library.adlp.AdForeground
 import com.gg.ek.GUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.p.a_b.common.host.WeatherHost
@@ -20,6 +21,8 @@ class ToolsApplication : Application(), WeatherHost {
         super.onCreate()
         // 只初始化本地存储，广告与统计仍由协议同意后的原始入口启动。
         MMKV.initialize(this)
+        // 在首个 Activity 恢复之前挂接生命周期，不读取广告配置或初始化 SDK。
+        AdForeground.observe(this)
     }
 
     override fun needsConsent(): Boolean = preferences.decodeBool(FIRST_START, true)
