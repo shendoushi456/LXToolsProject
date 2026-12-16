@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.dolw.wenlanhuyi"
+        applicationId "com.dolw.moyeshisao"
         minSdk 26
         targetSdk 33
         versionCode rootProject.ext.android["versionCode"]
@@ -116,15 +116,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'wenlanhuyi'
+            keyAlias 'moyeshisao'
             keyPassword '123456'
-            storeFile file('wenlanhuyi.jks')
+            storeFile file('moyeshisao.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'wenlanhuyi'
+            keyAlias 'moyeshisao'
             keyPassword '123456'
-            storeFile file('wenlanhuyi.jks')
+            storeFile file('moyeshisao.jks')
             storePassword '123456'
         }
     }
@@ -188,7 +188,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '文澜互译-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '墨页识扫-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -196,7 +196,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "文澜互译-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "墨页识扫-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
 

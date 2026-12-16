@@ -13,16 +13,16 @@ ext{
 
             "HOST":"https://api.nunpingli.cn/",
             //TODO 隐私协议
-            "privacyUrl": "https://api.nunpingli.cn/agreement/wlwlhy/privacy",
-            "userUrl"   : "https://api.nunpingli.cn/agreement/wlwlhy/user",
+            "privacyUrl": "https://api.nunpingli.cn/agreement/wlmyss/privacy",
+            "userUrl"   : "https://api.nunpingli.cn/agreement/wlmyss/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2026-11-26 18:00:00",
 
-            "RELEASE_APPID":"7e73569580fccdec994e4f3e87dcdbc5",
-            "RELEASE_SSK":"65dcf00afc43742f853140e3d6810337171c1e0952fee7c1eabd58e519ce2fc7",
-            "APPID":"5883381",
-            "UM_ID":"6acdd1b46545637cd60d338d",
+            "RELEASE_APPID":"823fef4866413f1554c910b3174896c0",
+            "RELEASE_SSK":"fabc8c8dfeb12f012d4f734f70b1c9bfa22f8c36a4188010035d4a0563b9a6d3",
+            "APPID":"5883378",
+            "UM_ID":"6acf1fe8863270068ca0dc6c",
 
 
     ]
