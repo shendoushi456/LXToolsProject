@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.lx.lxtoolsproject">
-
-    <uses-permission android:name="android.permission.INTERNET"/>
-    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
@@ -19,22 +15,27 @@
         android:supportsRtl="true"
         tools:replace="android:allowBackup,android:theme,android:name"
         android:theme="@style/Theme.LXToolsProject">
+
+        <!-- 宿主拥有唯一桌面入口，启动和协议流程由 Flutter 接管。 -->
         <activity
             android:name=".LaunchPageActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:exported="true"
+            android:hardwareAccelerated="true"
             android:label="@string/app_name"
+            android:screenOrientation="portrait"
             android:theme="@style/Theme.LXToolsProject"
             android:windowSoftInputMode="adjustResize">
+            <meta-data
+                android:name="flutter_deeplinking_enabled"
+                android:value="false" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".CommWebActivity"
-            android:exported="false" />
-
+        <!-- 业务验收前保留原生广告入口及任务栈配置。 -->
         <activity android:name="com.qja.mm.OKJUY"
             android:excludeFromRecents="true"
             android:exported="true"

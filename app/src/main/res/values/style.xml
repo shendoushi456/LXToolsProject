@@ -1,21 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="BlurDialog" parent="android:Theme.Dialog"/>
-
-    <style name="MyDialogStyleX" parent="BlurDialog">
-        <item name="android:backgroundDimEnabled">true</item>
-        <item name="android:backgroundDimAmount">0.6</item>
-
-        <item name="android:windowBackground">@android:color/transparent</item><!--背景透明-->
-    </style>
-
-    <style name="dialog_anim" parent="android:Animation">
-        <item name="android:windowEnterAnimation">@anim/dialog_enter</item>
-        <item name="android:windowExitAnimation">@anim/dialog_exit</item>
-    </style>
-
-
     <style name="Transparent" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/transparent_background</item>
         <item name="android:windowNoTitle">true</item>

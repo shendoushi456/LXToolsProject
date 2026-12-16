@@ -1,53 +1,39 @@
 package com.lx.lxtoolsproject
 
 import android.app.Application
-import android.content.Context
 import com.gg.ek.GUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
+import com.p.a_b.common.host.WeatherHost
 import com.tencent.mmkv.MMKV
 
+class ToolsApplication : Application(), WeatherHost {
+    override val appName: String get() = getString(R.string.app_name)
+    override val versionName: String get() = BuildConfig.VERSION_NAME
+    override val privacyUrl: String get() = BuildConfig.PRIVATE_URL
+    override val userUrl: String get() = BuildConfig.USER_URL
+    override val weatherKey: String get() = BuildConfig.WEATHER_KEY
 
-class ToolsApplication : Application() {
-
-    companion object{
-        var contentInstance:ToolsApplication? = null
-    }
-
-    // SDK 初始化只允许在用户同意隐私协议后执行一次
-    private var isInitAfterAgree = false
-
-
-    override fun attachBaseContext(base: Context?) {
-        super.attachBaseContext(base)
-
-    }
+    private var initialized = false
+    private val preferences get() = MMKV.defaultMMKV()
 
     override fun onCreate() {
         super.onCreate()
-        contentInstance = this
-        // 同意隐私协议前只做本地存储初始化，不初始化任何采集/广告/统计 SDK
+        // 只初始化本地存储，广告与统计仍由协议同意后的原始入口启动。
         MMKV.initialize(this)
     }
 
+    override fun needsConsent(): Boolean = preferences.decodeBool(FIRST_START, true)
 
-    /**
-     * 用户同意隐私协议后调用（首次点击同意、已同意的老用户再次启动都会走到这里）。
-     * 到达广告生效时间后才初始化，且只初始化一次。
-     */
-    fun initAfterAgree(){
-        if (isInitAfterAgree){
-            return
-        }
-        val str: String = BuildConfig.AD_LIVE_TIME
-        if (AgreementStatusUtils.isGoTWork(str)){
-            isInitAfterAgree = true
-            initApp()
-        }
+    override fun startAfterConsent(acceptedNow: Boolean) {
+        if (acceptedNow) check(preferences.encode(FIRST_START, false))
+        check(!needsConsent())
+        if (initialized || !AgreementStatusUtils.isGoTWork(BuildConfig.AD_LIVE_TIME)) return
+        initialized = true
+        preferences.encode("sp_log_status", true)
+        GUtils.setCommon(this)
     }
 
-
-    private fun initApp(){
-        MMKV.defaultMMKV().encode("sp_log_status", true)
-        GUtils.setCommon(this)
+    private companion object {
+        const val FIRST_START = "sp_first_start_app"
     }
 }

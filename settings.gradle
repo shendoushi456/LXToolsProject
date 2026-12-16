@@ -38,6 +38,13 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        // Flutter AAR 由 :toolsbox 使用原宿主工具链构建，仅引擎从 Flutter 仓库解析。
+        exclusiveContent {
+            forRepository {
+                maven { url = uri((System.getenv('FLUTTER_STORAGE_BASE_URL') ?: 'https://storage.googleapis.com') + '/download.flutter.io') }
+            }
+            filter { includeGroup 'io.flutter' }
+        }
         google()
         mavenCentral()
         gradlePluginPortal()
@@ -62,8 +69,9 @@ dependencyResolutionManagement {
 
 rootProject.name = "LXToolsProject"
 include ':app'
-
 include ':toolsbox'
+project(':toolsbox').projectDir = file('./modulesUI/toolsbox_moduel/toolsbox')
+
 include ':setting'
 include ':hotSceniclib'
 include ':sharedPreferences'
@@ -88,7 +96,6 @@ include ':h5_lib'
 
 
 project(':custom_honor_library').projectDir =file('./modules/custom_honor_ad_library/custom_honor_library')
-project(':toolsbox').projectDir =file('./modulesUI/toolsbox_moduel/toolsbox')
 project(':setting').projectDir =file('./modulesUI/third-module/setting')
 project(':hotSceniclib').projectDir =file('./modulesUI/third-module/hotSceniclib')
 project(':sharedPreferences').projectDir =file('./modulesUI/third-module/sharedPreferences')
