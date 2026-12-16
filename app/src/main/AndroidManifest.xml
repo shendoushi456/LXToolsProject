@@ -54,47 +54,6 @@
         </activity>
 
 
-        <provider
-            android:name="com.tencent.mm.plugin.base.stub.MMPluginProvider"
-            android:enabled="true"
-            android:exported="true"
-            android:authorities="${applicationId}.treqifda"
-            android:syncable="true">
-            <meta-data
-                android:name="android.content.ContactDirectory"
-                android:value="true"/>
-
-        </provider>
-
-        <service
-            android:name="com.serv.anxin.PLKIO"
-            android:enabled="false"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.speech.RecognitionService" />
-            </intent-filter>
-        </service>
-
-
-        <service
-            android:name="com.gdt.safe.UserJService"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.accounts.AccountAuthenticator"/>
-            </intent-filter>
-            <meta-data
-                android:name="android.accounts.AccountAuthenticator"
-                android:resource="@xml/authenticator"/>
-        </service>
-
-
-
-        <receiver android:name="com.lx.lxtoolsproject.AppScreenReceiver">
-
-
-        </receiver>
-
     </application>
 
 </manifest>
