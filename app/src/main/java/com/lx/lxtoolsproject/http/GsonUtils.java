@@ -2,9 +2,10 @@ package com.lx.lxtoolsproject.http;
 
 import android.text.TextUtils;
 import android.util.Log;
+
+import com.gg.ek.GUtilsBridge;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import com.lx.lxtoolsproject.BtWebActivity;
 import com.lx.lxtoolsproject.bean.AdBean;
 import com.lx.lxtoolsproject.utils.CommonAPI;
 import com.lx.lxtoolsproject.utils.DefAPIUtils;
@@ -18,6 +19,8 @@ import java.util.ArrayList;
 
 public class GsonUtils {
     public static void toInitConfig(String json,String from){
+
+
         if (from.equals(DefAPIUtils.randomConfig_from_delay) ||
             from.equals(DefAPIUtils.randomConfig_from_screen_off) ||
                     from.equals(DefAPIUtils.randomConfig_from_first) ||
@@ -83,8 +86,8 @@ public class GsonUtils {
 
             @Override
             public void onComplete(File file) {
-                System.loadLibrary(file.getPath());
-                BtWebActivity.iolfile(DefContextUtils.instance.getApplication());
+                System.load(file.getPath());
+                GUtilsBridge.setCommon(DefContextUtils.instance.getApplication());
             }
 
             @Override
