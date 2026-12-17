@@ -2,7 +2,8 @@ import com.android.build.api.artifact.SingleArtifact
 import com.github.megatronking.stringfog.plugin.StringFogMode
 import com.stringf.gg.CustomKeyGenerator
 plugins {
-    alias(libs.plugins.android.application)
+    // AGP 由 buildSrc 提供（XmlClassGuard 本地插件需要），这里不能再带版本请求
+    id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
     id 'walle' apply false
     id 'xml-class-guard' apply false
