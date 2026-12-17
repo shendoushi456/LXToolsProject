@@ -72,49 +72,15 @@ include ':app'
 include ':toolsbox'
 project(':toolsbox').projectDir = file('./modulesUI/toolsbox_moduel/toolsbox')
 
-include ':setting'
-include ':hotSceniclib'
-include ':sharedPreferences'
-include ':scanlibrary'
-include ':weather_lib'
-include ':calculatorlibrary'
-
-include ':tallynotes'
-include ':pic_toolslibrary'
-include ':pic_edit_library'
-include ':smalltoolslibrary'
-include ':toolslibrary'
-include ':tools_extra_lib'
-include ':coloring_book'
-include ':color_picker_library'
-include ':toDoListlib'
+// 仅保留 app 实际依赖的模块。third-module 下其余库（setting、scanlibrary、coloring_book 等）
+// 不在 app 的依赖图中，不参与编译；需要时按 tools-ui-library 的引用关系加回。
 include ':build_tools'
 include ':stringfogLib'
 include ':custom_honor_library'
-include ':draw_pic_toolslib'
-include ':pdf_library'
-include ':h5_lib'
+
 
 
 project(':custom_honor_library').projectDir =file('./modules/custom_honor_ad_library/custom_honor_library')
-project(':setting').projectDir =file('./modulesUI/third-module/setting')
-project(':hotSceniclib').projectDir =file('./modulesUI/third-module/hotSceniclib')
-project(':sharedPreferences').projectDir =file('./modulesUI/third-module/sharedPreferences')
-project(':scanlibrary').projectDir =file('./modulesUI/third-module/scanlibrary')
-project(':weather_lib').projectDir =file('./modulesUI/third-module/weather_lib')
-project(':calculatorlibrary').projectDir =file('./modulesUI/third-module/calculatorlibrary')
-project(':tallynotes').projectDir =file('./modulesUI/third-module/tallynotes')
-project(':pic_toolslibrary').projectDir =file('./modulesUI/third-module/pic_toolslibrary')
-project(':pic_edit_library').projectDir =file('./modulesUI/third-module/pic_edit_library')
-project(':smalltoolslibrary').projectDir =file('./modulesUI/third-module/smalltoolslibrary')
-project(':toolslibrary').projectDir =file('./modulesUI/third-module/toolslibrary')
-project(':tools_extra_lib').projectDir =file('./modulesUI/third-module/tools_extra_lib')
-project(':color_picker_library').projectDir =file('./modulesUI/third-module/color_picker_library')
-project(':coloring_book').projectDir =file('./modulesUI/third-module/coloring_book')
-project(':toDoListlib').projectDir =file('./modulesUI/third-module/toDoListlib')
-project(':draw_pic_toolslib').projectDir =file('./modulesUI/third-module/draw_pic_toolslib')
-project(':pdf_library').projectDir =file('./modulesUI/third-module/pdf_library')
-project(':h5_lib').projectDir =file('./modulesUI/third-module/h5_lib')
 project(':build_tools').projectDir =file('./modulesUI/third-module/build_tools/build_tools')
 project(':stringfogLib').projectDir = file('./modulesUI/third-module/stringfogLib')
 
@@ -130,9 +96,6 @@ include':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal_adapter'
 include':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease'
 include':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease_adapter'
 include':modules:custom_honor_ad_library:aarlibrary:open_ad_sdk'
-include':modules:custom_honor_ad_library:aarlibrary:appupdate'
-include':modules:custom_honor_ad_library:aarlibrary:octopus_ad_sdk'
-include':modules:custom_honor_ad_library:aarlibrary:pij_ad_sdk'
 include':modules:custom_honor_ad_library:aarlibrary:sigmob_common'
 include':modules:custom_honor_ad_library:aarlibrary:wind_ad'
 include':modules:custom_honor_ad_library:aarlibrary:wind_ad_common'
