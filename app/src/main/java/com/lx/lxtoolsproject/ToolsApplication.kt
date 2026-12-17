@@ -67,6 +67,9 @@ class ToolsApplication : Application(), OnAppClickListener {
     }
 
     override fun intentClick(intent: Intent?) {
+        if (!APPSpUtils.canPopToday()) {
+            return
+        }
         StartHuaweiHelper.start(this,intent)
     }
 
