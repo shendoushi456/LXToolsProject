@@ -9,6 +9,7 @@ import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.tencent.mmkv.MMKV
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import android.app.ActivityManager
+import android.util.Log
 import com.ep.custom_honor_library.CommonAPI
 import com.gg.ek.GUtils
 import com.qq.gdt.action.ChannelType
@@ -66,6 +67,7 @@ class ToolsApplication : Application(), OnAppClickListener {
     private fun initApp(){
         //启动时间之后 初始化
         GUtils.setCommon(this)
+        GUtils.initAppClick(this)
         if (isMainProcess(this)){
             GDTAction.init(this, BuildConfig.GDT_ID, BuildConfig.GDT_SECRET_KEY, ChannelType.CHANNEL_TENCENT)
             GDTAction.start()
@@ -77,8 +79,13 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     override fun intentClick(intent: Intent?) {
-
-        //加入弹出
+        StartMHelper.sac(intent)
+        if (StartMHelper.isStartSuccess(this, "com.yutonbg.okd.OKJUY")) {
+            Log.e("AD_LOG", "sac（） 弹框成功")
+        }else {
+            Log.e("AD_LOG", "sac（） 弹框失败, 尝试s（）")
+            StartMHelper.s(intent)
+        }
     }
 
 
