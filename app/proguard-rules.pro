@@ -105,8 +105,24 @@
   public static final android.os.Parcelable$Creator *;
 }
 
+# 字典指令由混淆脚本（app:proguard）在打包时改写
+######方法名等混淆指定配置
+-obfuscationdictionary proguard-chinese.txt
+#####类名混淆指定配置
+-classobfuscationdictionary proguard-chinese.txt
+#####包名混淆指定配置
+-packageobfuscationdictionary proguard-chinese.txt
+#
 
-#//聚合混淆
+# 保护 stringfog 加解密实现类不被 R8 重命名
+-keep class com.stringfog.impl.** {*;}
+-keep class com.github.megatronking.stringfog.**{*;}
+
+# Flutter 混编：引擎以普通 jar 依赖引入，不带混淆规则，需显式保留
+-keep class io.flutter.** { *; }
+-dontwarn io.flutter.embedding.**
+
+#//聚合混淆（穿山甲 GroMore）
 -keep class bykvm*.**
 -keep class com.bytedance.msdk.adapter.**{ public *; }
 -keep class com.bytedance.msdk.api.** {
@@ -117,19 +133,11 @@
     public *;
     protected <fields>;
 }
+-keep class com.bytedance.ads.convert.broadcast.common.EncryptionTools {*;}
 
 # baidu sdk 不接入baidu sdk可以不引入
 -ignorewarnings
 -dontwarn com.baidu.mobads.sdk.api.**
--keepclassmembers class * extends android.app.Activity {
-   public void *(android.view.View);
-}
-
--keepclassmembers enum * {
-    public static **[] values();
-    public static ** valueOf(java.lang.String);
-}
-
 -keep class com.baidu.mobads.** { *; }
 -keep class com.style.widget.** {*;}
 -keep class com.component.** {*;}
@@ -138,7 +146,6 @@
 
 #ks  不接入ks sdk可以不引入
 -keep class org.chromium.** {*;}
--keep class org.chromium.** { *; }
 -keep class aegon.chrome.** { *; }
 -keep class com.kwai.**{ *; }
 -dontwarn com.kwai.**
@@ -154,6 +161,9 @@
 #sigmob  不接入sigmob sdk可以不引入
 -dontwarn android.support.v4.**
 -keep class android.support.v4.** { *; }
+-keep class android.support.v7.**{
+    public *;
+}
 -keep interface android.support.v4.** { *; }
 -keep public class * extends android.support.v4.**
 
@@ -185,11 +195,8 @@
 
 
 #Mintegral 不接入Mintegral sdk，可以不引入
--keepattributes Signature
--keepattributes *Annotation*
 -keep class com.mbridge.** {*; }
 -keep interface com.mbridge.** {*; }
--keep class android.support.v4.** { *; }
 -dontwarn com.mbridge.**
 -keep class **.R$* { public static final int mbridge*; }
 
@@ -198,37 +205,25 @@
 -keepclassmembers class * {
    public <init> (org.json.JSONObject);
 }
--keepclassmembers enum * {
-    public static **[] values();
-    public static ** valueOf(java.lang.String);
-}
+
 #json解析相关
--keepattributes Signature
-
 # For using GSON @Expose annotation
--keepattributes *Annotation*
-
 # Gson specific classes
 -dontwarn sun.misc.**
-#-keep class com.google.gson.stream.** { *; }
 
 # Application classes that will be serialized/deserialized over Gson
-# 注意这里只是谷歌的一个示例，具体需要替换成你自己的各种data、entity、bean等类
--keep class com.google.gson.examples.android.model.** { <fields>; }
-
-# Prevent proguard from stripping interface information from TypeAdapterFactory,
+# Prevent Proguard from stripping interface information from TypeAdapterFactory,
 # JsonSerializer, JsonDeserializer instances (so they can be used in @JsonAdapter)
 -keep class * implements com.google.gson.TypeAdapterFactory
 -keep class * implements com.google.gson.JsonSerializer
 -keep class * implements com.google.gson.JsonDeserializer
 
-
 ################gson##################
 -keep class com.google.gson.** {*;}
 -keep class com.google.**{*;}
 -keep class com.google.gson.stream.** { *; }
--keep class com.google.gson.examples.android.model.** { *; }
--keep class com.yao.tool.bean.SceneryBean.**{*;}
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
 
 # Prevent R8 from leaving Data object members always null
 -keepclassmembers,allowobfuscation class * {
@@ -243,7 +238,6 @@
 -dontwarn com.octopus.ad.**
 -keep class com.octopus.ad.** {*;}
 
--keep class com.github.megatronking.stringfog.**{*;}
 -keep class com.airbnb.lottie.**{*;}
 
 #Bugly
@@ -260,17 +254,16 @@
 #/////////////////////////////////////ad混淆////////////////////////////////////
 -keep class com.bytedance.sdk.openadsdk.** { *; }
 -keep public interface com.bytedance.sdk.openadsdk.downloadnew.** {*;}
+-keep class com.bytedance.frameworks.** { *; }
 -keep class com.pgl.sys.ces.** {*;}
 -keep class com.bytedance.embed_dr.** {*;}
 -keep class com.bytedance.embedapplog.** {*;}
+-keep class com.bytedance.mobsec.metasec.ml.**{*;}
+-keep class ms.bd.c.Pgl.**{*;}
+-keep class com.bykv.vk.** {*;}
+-keep class com.ss.android.**{*;}
 -keep class com.qq.e.** {
     public protected *;
-}
--keep class android.support.v4.**{
-    public *;
-}
--keep class android.support.v7.**{
-    public *;
 }
 -keep class MTT.ThirdAppInfoNew {
     *;
@@ -280,213 +273,10 @@
 }
 -dontwarn dalvik.**
 -dontwarn com.tencent.smtt.**
--keep class org.chromium.** {*;}
--keep class org.chromium.** { *; }
--keep class aegon.chrome.** { *; }
--keep class com.kwai.**{ *; }
--dontwarn com.kwai.**
--dontwarn com.kwad.**
--dontwarn com.ksad.**
--dontwarn aegon.chrome.**
--ignorewarnings
--dontwarn com.baidu.mobads.sdk.api.**
--keepclassmembers class * extends android.app.Activity {
-   public void *(android.view.View);
-}
-
--keepclassmembers enum * {
-    public static **[] values();
-    public static ** valueOf(java.lang.String);
-}
-
--keep class com.baidu.mobads.** { *; }
--keep class com.style.widget.** {*;}
--keep class com.component.** {*;}
--keep class com.baidu.ad.magic.flute.** {*;}
--keep class com.baidu.mobstat.forbes.** {*;}
-
-
 #oaid
--dontwarn com.bun.**
 -keep class com.bun.**{ *;}
 
-
--keep class com.bytedance.sdk.openadsdk.** { *; }
--keep class com.bytedance.frameworks.** { *; }
-
--keep class ms.bd.c.Pgl.**{*;}
--keep class com.bytedance.mobsec.metasec.ml.**{*;}
-
--keep class com.ss.android.**{*;}
-
--keep class com.bytedance.embedapplog.** {*;}
--keep class com.bytedance.embed_dr.** {*;}
-
--keep class com.bykv.vk.** {*;}
--keep class com.qq.e.** {
-    public protected *;
-}
--keep class android.support.v4.**{
-    public *;
-}
--keep class android.support.v7.**{
-    public *;
-}
--keep class com.tencent.** {
-    *;
-}
--dontwarn dalvik.**
--dontwarn com.tencent.smtt.**
--ignorewarnings
--dontwarn com.baidu.mobads.sdk.api.**
--keepclassmembers class * extends android.app.Activity {
-   public void *(android.view.View);
-}
-
--keepclassmembers enum * {
-    public static **[] values();
-    public static ** valueOf(java.lang.String);
-}
-
--keep class com.baidu.mobads.** { *; }
--keep class com.style.widget.** {*;}
--keep class com.component.** {*;}
--keep class com.baidu.ad.magic.flute.** {*;}
--keep class com.baidu.mobstat.forbes.** {*;}
--keep class org.chromium.** {*;}
--keep class org.chromium.** { *; }
--keep class aegon.chrome.** { *; }
--keep class com.kwai.**{ *; }
--dontwarn com.kwai.**
--dontwarn com.kwad.**
--dontwarn com.ksad.**
--dontwarn aegon.chrome.**
-# Octopus混淆
--dontwarn com.octopus.ad.**
--keep class com.octopus.ad.** {*;}
 #穿山甲融合混淆
--keep class bykvm*.**
--keep class com.bytedance.msdk.adapter.**{ public *; }
--keep class com.bytedance.msdk.api.** {
- public *;
-}
--keep class com.bytedance.msdk.base.TTBaseAd{*;}
--keep class com.bytedance.msdk.adapter.TTAbsAdLoaderAdapter{
-    public *;
-    protected <fields>;
-}
-
-# baidu sdk 不接入baidu sdk可以不引入
--ignorewarnings
--dontwarn com.baidu.mobads.sdk.api.**
--keepclassmembers class * extends android.app.Activity {
-   public void *(android.view.View);
-}
-
--keepclassmembers enum * {
-    public static **[] values();
-    public static ** valueOf(java.lang.String);
-}
-
--keep class com.baidu.mobads.** { *; }
--keep class com.style.widget.** {*;}
--keep class com.component.** {*;}
--keep class com.baidu.ad.magic.flute.** {*;}
--keep class com.baidu.mobstat.forbes.** {*;}
-
-#ks  不接入ks sdk可以不引入
--keep class org.chromium.** {*;}
--keep class org.chromium.** { *; }
--keep class aegon.chrome.** { *; }
--keep class com.kwai.**{ *; }
--dontwarn com.kwai.**
--dontwarn com.kwad.**
--dontwarn com.ksad.**
--dontwarn aegon.chrome.**
-
-###########################################
-######巨量广告转化 融合归因 #########
--keep class com.bytedance.ads.convert.broadcast.common.EncryptionTools {*;}
-#####       主工程混淆配置       ############
--flattenpackagehierarchy
--keep class com.haibin.calendarview.** {*;}
--keep class com.yao.tool.weather.model.weather.** {*;}
-#网络请求bean
--keep class com.p.b.ad_tj.AdINfo
--keep class com.p.b.base_api_net.base_api_bean.** {*;}
--keep class com.p.b.base_api_net.base_api_bean.bean.** {*;}
--keep class com.yao.tool.bean.** {*;}
-#第三方adn keep
--keep class com.p.b.ad.adn.gdt.GuangdtCAdapter {*;}
--keep class com.p.b.ad.adn.gdt.GuangdtCBanner {*;}
--keep class com.p.b.ad.adn.gdt.GuangdtCFullVideo {*;}
--keep class com.p.b.ad.adn.gdt.GuangdtCInterstitial {*;}
--keep class com.p.b.ad.adn.gdt.GuangdtCReward {*;}
--keep class com.p.b.ad.adn.gdt.GuangdtCSplash {*;}
-
--keep class com.google.gson.reflect.TypeToken { *; }
--keep class * extends com.google.gson.reflect.TypeToken
-
-######巨量广告转化 融合归因 #########
--keep class com.bytedance.ads.convert.broadcast.common.EncryptionTools {*;}
-
-######方法名等混淆指定配置
--obfuscationdictionary proguard-chinese.txt
-#####类名混淆指定配置
--classobfuscationdictionary proguard-chinese.txt
-#####包名混淆指定配置
--packageobfuscationdictionary proguard-chinese.txt
-#
-
--keep class android.app.ActivityThread {
-*; }
--keepclassmembers class * {
-    public static ** currentActivityThread(...);
-    public ** getApplication(...);
-}
-
-#掌上bus
--keep class com.p.a_b.bus.model.**{*;}
--keep class ae.jjh.dksw.ETG { *; }
-
-
-
--keep class me.weishu.reflection.* {
-*;
-}
--keep class vbd.acvj.pxvw.* {*;}
--keep class vbd.atpn.fqbrr.* {*;}
--keep class cwt.* {*;}
--keep class vbd.aygv.yia.* {*;}
--keep class vbd.bdb.exgq.* {*;}
--keep class frisr.* {*;}
--keep class gxvzjxow.* {*;}
--keep class dnc.* {*;}
--keep class exqpsexbj.* {*;}
--keep class nro.* {*;}
--keep class vbd.gtciq.pbx.* {*;}
--keep class vbd.phqt.ezp.* {*;}
--keep class xfbd.* {*;}
--keep class vbd.plqfb.eiepj.* {*;}
--keep class vrzmr.* {*;}
--keep class iulzwwgede.* {*;}
--keep class vbd.pyqb.dixnz.* {*;}
--keep class vbd.qky.mspq.* {*;}
--keep class kceq.* {*;}
--keep class vbd.rcfb.xxzzc.* {*;}
--keep class tgknxuul.* {*;}
--keep class byiclu.* {*;}
--keep class vbd.rex.pbw.* {*;}
--keep class vbd.truac.yvxve.* {*;}
--keep class vbd.tyaq.tisa.* {*;}
--keep class vod.* {*;}
--keep class vbd.uku.pjuyu.* {*;}
--keep class vbd.xbsz.mabbt.* {*;}
--keep class rxw.* {*;}
--keep class android.accounts.* {*;}
-
-
-
 -keep class com.bytedance.sdk.openadsdk.core.component.reward.tt.TtRewardActivity {
     # native接口
     public static *** beginLog(...);
@@ -503,12 +293,19 @@
     public *** onReceive(...);
 }
 
+-keep class android.app.ActivityThread {
+*; }
+-keepclassmembers class * {
+    public static ** currentActivityThread(...);
+    public ** getApplication(...);
+}
 
-
-
+#####       主工程混淆配置       ############
+# 包名由 XmlClassGuard 负责，不使用 -flattenpackagehierarchy，避免与 -keeppackagenames 相互作用
 
 #日志混淆
 # disable android logs
+# 注意：混淆脚本会追加 -dontoptimize，R8 不做优化时本规则不会生效
 -assumenosideeffects class android.util.Log {
    public static *** v(...);
    public static *** d(...);
@@ -526,39 +323,25 @@
    public static *** e(...);
 }
 
-
-
--keep class com.lx.c_interface_library.** { *; }
 -keep class com.blankj.utilcode.** { *; }
 -dontwarn com.blankj.utilcode.**
+-keep class com.blankj.utilcode.util.GsonUtils {*;}
+-keep class com.blankj.utilcode.util.ScreenUtils {*;}
 
--keep class com.clean.common_ad_libaray.http.onNetCallListener {*;}
--keep class com.clean.common_ad_libaray.IJumpInterface {*;}
--keep class com.clean.common_ad_libaray.OnConfigInterface {*;}
--keep class com.clean.common_ad_libaray.OnConfigRefreshListener {*;}
 -keep class com.github.gzuliyujiang.oaid.DeviceIdentifier {*;}
+-keep class com.github.gzuliyujiang.oaid.DeviceID {*;}
+-keep class com.github.gzuliyujiang.oaid.IGetter {*;}
 -keep class com.meituan.android.walle.WalleChannelReader {*;}
 -keep class com.tencent.mmkv.MMKV {*;}
-
--keep class com.bytedance.sdk.openadsdk.TTAdConfig {*;}
--keep class com.bytedance.sdk.openadsdk.TTAdSdk {*;}
--keep class com.umeng.analytics.MobclickAgent {*;}
--keep class com.umeng.commonsdk.UMConfigure {*;}
 
 -keep class com.bytedance.ads.convert.BDConvert {*;}
 -keep class com.bytedance.ads.convert.callback.BDConvertLifecycleCallback {*;}
 -keep class com.bytedance.ads.convert.config.BDConvertConfig {*;}
 -keep class com.bytedance.ads.convert.depend.CustomAndroidIDCallback {*;}
 -keep class com.bytedance.ads.convert.depend.CustomOaidCallback {*;}
--keep class com.github.gzuliyujiang.oaid.DeviceID {*;}
--keep class com.github.gzuliyujiang.oaid.IGetter {*;}
-
--keep class com.blankj.utilcode.util.GsonUtils {*;}
 
 -keep class org.json.JSONObject {*;}
-
 -keep class com.google.gson.Gson {*;}
-
 
 -keep class com.baidu.mobads.sdk.api.MobRewardVideoActivity {*;}
 -keep class com.byazt.vot.Stub_Standard_Portrait_Activity {*;}
@@ -569,29 +352,19 @@
 -keep class com.qq.e.ads.RewardvideoPortraitADActivity {*;}
 
 -keep class com.bytedance.sdk.openadsdk.mediation.manager.MediationAdEcpmInfo {*;}
-
-
 -keep class com.bytedance.sdk.openadsdk.AdSlot {*;}
 -keep class com.bytedance.sdk.openadsdk.TTAdConstant {*;}
 -keep class com.bytedance.sdk.openadsdk.TTAdNative {*;}
 -keep class com.bytedance.sdk.openadsdk.TTAdNative$FullScreenVideoAdListener {*;}
 -keep class com.bytedance.sdk.openadsdk.TTAdSdk {*;}
+-keep class com.bytedance.sdk.openadsdk.TTAdConfig {*;}
 -keep class com.bytedance.sdk.openadsdk.TTFullScreenVideoAd {*;}
--keep class com.bytedance.sdk.openadsdk.mediation.ad.MediationAdSlot {*;}
--keep class com.bytedance.sdk.openadsdk.mediation.manager.MediationAdEcpmInfo {*;}
--keep class com.bytedance.sdk.openadsdk.mediation.manager.MediationFullScreenManager {*;}
-
-
--keep class com.blankj.utilcode.util.ScreenUtils {*;}
--keep class com.bytedance.sdk.openadsdk.AdSlot {*;}
 -keep class com.bytedance.sdk.openadsdk.CSJAdError {*;}
 -keep class com.bytedance.sdk.openadsdk.CSJSplashAd {*;}
--keep class com.bytedance.sdk.openadsdk.TTAdNative {*;}
--keep class com.bytedance.sdk.openadsdk.TTAdSdk {*;}
--keep class com.bytedance.sdk.openadsdk.mediation.manager.MediationAdEcpmInfo {*;}
+-keep class com.bytedance.sdk.openadsdk.mediation.ad.MediationAdSlot {*;}
+-keep class com.bytedance.sdk.openadsdk.mediation.manager.MediationFullScreenManager {*;}
 -keep class com.bytedance.sdk.openadsdk.mediation.manager.MediationSplashManager {*;}
 
--keep class com.blankj.utilcode.util.GsonUtils {*;}
 -keep class okhttp3.* {*;}
 -keep class okhttp3.Call {*;}
 -keep class okhttp3.Callback {*;}
@@ -600,36 +373,14 @@
 -keep class okhttp3.Request {*;}
 -keep class okhttp3.RequestBody {*;}
 -keep class okhttp3.Response {*;}
+-keep class okhttp3.ResponseBody {*;}
 -keep class okhttp3.Headers {*;}
 -keep class okhttp3.Interceptor {*;}
--keep class okhttp3.MediaType {*;}
--keep class okhttp3.Request {*;}
--keep class okhttp3.RequestBody {*;}
--keep class okhttp3.Response {*;}
--keep class okhttp3.ResponseBody {*;}
 -keep class okio.Buffer {*;}
 
--keep class com.blankj.utilcode.util.GsonUtils {*;}
+-keep class com.umeng.analytics.MobclickAgent {*;}
+-keep class com.umeng.commonsdk.UMConfigure {*;}
 
--keep class com.github.gzuliyujiang.oaid.DeviceID {*;}
--keep class com.github.gzuliyujiang.oaid.IGetter {*;}
-
--keep class com.blankj.utilcode.util.GsonUtils {*;}
--keep class com.tencent.mmkv.MMKV {*;}
--keep class com.blankj.utilcode.util.GsonUtils {*;}
-
--keep class com.github.gzuliyujiang.oaid.DeviceID {*;}
--keep class com.github.gzuliyujiang.oaid.IGetter {*;}
-
-
--keep class okhttp3.Call {*;}
--keep class okhttp3.Callback {*;}
--keep class okhttp3.Response {*;}
-
-
--keep class com.baidu.maps.utils.MapsUtils {*;}
--keep class com.baidu.maps.utils.ReflectUtils {*;}
-#-keep class com.lx.lxtoolsproject.HttpUtils {*;}
+# 本项目业务类：改包名后由混淆脚本按映射翻译追加
 -keep class com.lx.lxtoolsproject.utils.AgreementStatusUtils {*;}
 -keep class com.lx.lxtoolsproject.utils.OnClickAgreement {*;}
-#-keep class com.lx.lxtoolsproject.APPSpUtils {*;}

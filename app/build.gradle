@@ -11,74 +11,81 @@ plugins {
     id 'top.niunaijun.blackobfuscator' apply false
 }
 
-// 仅在非调试构建中加载发布工具，避免在配置 Debug 时执行加固脚本。
-def requestedTasks = gradle.startParameter.taskNames.collect { it.tokenize(':').last().toLowerCase() }
-def debugOnly = requestedTasks.any { it.contains('debug') } && !requestedTasks.any {
-    it.contains('release') || it in ['assemble', 'bundle', 'build']
-}
-if (!debugOnly) {
-    apply plugin: 'walle'
-    apply plugin: 'xml-class-guard'
-    apply plugin: 'android-junk-code'
-    apply plugin: 'stringfog'
-    apply plugin: 'top.niunaijun.blackobfuscator'
-    apply from: "${rootDir}/build_tools/jiagu/jiagu.gradle"
+// 发布工具与 OverSeasWhiteBag 一致，在所有任务下都加载；
+// BlackObfuscator、StringFog、android-junk-code 各自只在 release 生效，不影响 Debug 构建。
+apply plugin: 'walle'
+apply plugin: 'xml-class-guard'
+apply plugin: 'android-junk-code'
+apply plugin: 'stringfog'
+apply plugin: 'top.niunaijun.blackobfuscator'
+apply from: "${rootDir}/modulesUI/third-module/build_tools/jiagu/jiagu.gradle"
 
-
-    androidJunkCode {
-        variantConfig {
-            release {
-                packageBase = "com.fanyi.yuyan.noz"
-                packageCount = 47
-                activityCountPerPackage = 66
-                excludeActivityJavaFile = false
-                otherCountPerPackage = 84
-                methodCountPerClass = 28
-                resPrefix = "fnyi_"
-                drawableCount = 198
-                stringCount =  114
-            }
+androidJunkCode {
+    variantConfig {
+        release {
+            // 占位值；混淆脚本（app:proguard）打包时会整块重写为随机包名与数量
+            packageBase = "com.lx.junkcode"
+            packageCount = 47
+            activityCountPerPackage = 66
+            excludeActivityJavaFile = false
+            otherCountPerPackage = 84
+            methodCountPerClass = 28
+            resPrefix = "lxj_"
+            drawableCount = 198
+            stringCount = 114
         }
     }
+}
 
-    // 加入 dex 混淆配置
-    BlackObfuscator {
-        // 是否启用
-        enabled true
-        // 混淆深度
-        depth 2
-        // 需要混淆的包或者类(匹配前面一段)
-        obfClass = [
-                "com.baidu.maps.utils",
-                "com.lx.lxtoolsproject",
-                "com.lx.lxtoolsproject.utils",
-        ]
-        // blackClass中的包或者类不会进行混淆(匹配前面一段)
-        blackClass = ["top.niunaijun.black"]
-    }
+// 加入 dex 混淆配置
+BlackObfuscator {
+    // 仅在 release 任务时启用，避免日常 debug 构建被影响
+    enabled gradle.startParameter.taskNames.any { it.toLowerCase().contains("release") }
+    // 混淆深度
+    depth 3
+    mappingFile = file("xml-class-mapping.txt")
+    // 发布安全配置：以下高风险结构必须保留原始 R8 方法体
+    skipStaticInitializer true
+    skipKotlinSynthetic true
+    skipKotlinSingletonLikeClasses true
+    skipInnerClasses true
+    skipAndroidComponents true
+    skipCallbackLikeClasses true
+    // D8 子进程内存与初始分组，失败后插件仍会自动二分回退
+    d8MaxHeapMb 1536
+    d8InitialGroupSize 64
+    // obfClass 为占位值；混淆脚本打包时会整块重写为随机包前缀及完整 blackClass 列表
+    obfClass = []
+    // blackClass中的包或者类不会进行混淆(匹配前面一段)
+    blackClass = ["top.niunaijun.black"]
+}
 
+stringfog {
+    enable true
+    debug false
+    // 运行期解密实现由 :stringfogLib 提供
+    implementation 'com.stringfog.impl.CustomStringFogImpl'
+    // 4.0版本新增：使用自定义密钥生成器
+    kg new CustomKeyGenerator()
+    mode StringFogMode.base64
+}
 
-    stringfog {
-        enable true
-        debug false
-        implementation 'com.stringf.gg.CustomStringFogImpl'
-        // 4.0版本新增：使用自定义密钥生成器
-        kg new CustomKeyGenerator()
-        mode StringFogMode.base64
-    }
-
-
-    xmlClassGuard {
-        mappingFile = file("xml-class-mapping.txt")
-        //更改manifest文件的package属性，即包名
-        packageChange = [
-                "com.gzyf.jiandangshisaotong"  : "com.e.t",
-        ]
-        //移动目录
-        moveDir = [
-                "com.lx.lxtoolsproject"   : "com.ext.weather",
-        ]
-    }
+xmlClassGuard {
+    mappingFile = file("xml-class-mapping.txt")
+    //更改manifest文件的package属性，即包名
+    packageChange = [
+            "com.lx.lxtoolsproject"  : "com.lx.host",
+            "com.p.a_b.common"  : "com.lx.business.common",
+            "com.ep.custom_honor_library"  : "com.lx.ad",
+    ]
+    //移动目录
+    moveDir = [
+            "com.qja.mm"  : "com.lx.adhost",
+            "com.gg.ek"  : "com.lx.adutils",
+            "com.ep.custom_honor_library"  : "com.lx.ad",
+            "com.p.a_b"  : "com.lx.business",
+            "com.lx.lxtoolsproject"  : "com.lx.host",
+    ]
 }
 
 android {
@@ -173,16 +180,14 @@ android {
         }
     }
 
-    if (!debugOnly) {
-        walle {
-            // 指定渠道包的输出路径
-            apkOutputFolder = new File("${project.buildDir}/outputs/channels");
-            // 定制渠道包的APK的文件名称
-            apkFileNameFormat = '知映照相机-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
-            // 渠道配置文件
-            channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
+    walle {
+        // 指定渠道包的输出路径
+        apkOutputFolder = new File("${project.buildDir}/outputs/channels");
+        // 定制渠道包的APK的文件名称
+        apkFileNameFormat = '知映照相机-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        // 渠道配置文件
+        channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
-        }
     }
 
     android.applicationVariants.all { variant ->
@@ -222,6 +227,8 @@ dependencies {
 //    implementation project(':c_interface_library')
     implementation project(':toolsbox')
     implementation project(':custom_honor_library')
+    // StringFog 运行期解密实现的独立承载模块
+    implementation project(':stringfogLib')
 
 //    implementation files('libs/'+rootProject.ext.appConfig["lx_tools_pt"])
 //    implementation files('libs/'+rootProject.ext.appConfig["lx_tools_pt2"])

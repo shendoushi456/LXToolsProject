@@ -89,6 +89,7 @@ include ':coloring_book'
 include ':color_picker_library'
 include ':toDoListlib'
 include ':build_tools'
+include ':stringfogLib'
 include ':custom_honor_library'
 include ':draw_pic_toolslib'
 include ':pdf_library'
@@ -114,7 +115,8 @@ project(':toDoListlib').projectDir =file('./modulesUI/third-module/toDoListlib')
 project(':draw_pic_toolslib').projectDir =file('./modulesUI/third-module/draw_pic_toolslib')
 project(':pdf_library').projectDir =file('./modulesUI/third-module/pdf_library')
 project(':h5_lib').projectDir =file('./modulesUI/third-module/h5_lib')
-project(':build_tools').projectDir =file('./build_tools/build_tools')
+project(':build_tools').projectDir =file('./modulesUI/third-module/build_tools/build_tools')
+project(':stringfogLib').projectDir = file('./modulesUI/third-module/stringfogLib')
 
 
 
