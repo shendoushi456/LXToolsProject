@@ -44,7 +44,7 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun intGgSource(){
-        MMKV.defaultMMKV().encode("sp_log_status", true)
+        //MMKV.defaultMMKV().encode("sp_log_status", true)
 
         CommonAPI.HOST = BuildConfig.HOST
         CommonAPI.APPID = BuildConfig.APPID

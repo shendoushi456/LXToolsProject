@@ -16,7 +16,7 @@ ext{
             "userUrl"   : "http://api.fumanban.cn/agreement/wllysssm/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2022-12-17 18:00:00",
+            "ad_LiveTime":"2026-12-18 18:00:00",
 
 
             "strImg":"298f3013a30bf7466c8f0822ad48fe28",
@@ -32,8 +32,8 @@ ext{
             "RELEASE_SSK"   : "20d0affcdb71701d0cb0f068016bc209a00c00c5568700bad1009670b4c0ed24",
             "umID"   : "6b224b440d31d875f4f8e88f",
 
-            "GDT_ID"       : "1225538678",
-            "GDT_SECRET_KEY"     : "16ab3b152c978b9dd34eb3594ccd0c11",
+            "GDT_ID"       : "1227633724",
+            "GDT_SECRET_KEY"     : "930922188bc2238081712ff0ef2f9a8f",
 
 
 
