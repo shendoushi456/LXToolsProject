@@ -92,6 +92,7 @@ xmlClassGuard {
 android {
     namespace 'com.lx.lxtoolsproject'
     compileSdk = 34
+    ndkVersion = rootProject.ext.flutterNdkVersion
 
 
     sourceSets {
@@ -200,9 +201,16 @@ android {
 
 }
 
-// 使用实际合并清单做无设备回归，避免依赖 AGP 中间目录结构。
+apply from: rootProject.file('modulesUI/toolsbox_moduel/flutter_obfuscation/gradle/flutter_native.gradle')
+
 androidComponents {
+    onVariants(selector().withBuildType('release')) { variant ->
+        project.ext.configureFlutterNativeLibraries.call(variant)
+    }
     onVariants(selector().withBuildType('debug')) { variant ->
+        // 安装 NDK 后 Debug 仍原样打包所有原生库。
+        variant.packaging.jniLibs.keepDebugSymbols.add('**/*.so')
+        // 使用实际合并清单做无设备回归，避免依赖 AGP 中间目录结构。
         def manifest = variant.artifacts.get(SingleArtifact.MERGED_MANIFEST.INSTANCE)
         tasks.withType(Test).configureEach {
             if (name == 'testDebugUnitTest') {

@@ -34,6 +34,10 @@ plugins {
 }
 
 apply from: "config.gradle"
+
+// 宿主和 Flutter AAR 共用已验证的原生工具链，避免 AGP 回退到未安装的默认 NDK。
+ext.flutterNdkVersion = '28.2.13676358'
+
 //subprojects {
 //    configurations.all {
 //        resolutionStrategy.eachDependency { details ->
