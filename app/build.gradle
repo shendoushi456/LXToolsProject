@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.syxqd.yuyifanyitong"
+        applicationId "com.syjhl.wenyetuoyingsaomiao"
         minSdk 26
         targetSdk 33
         versionCode rootProject.ext.android["versionCode"]
@@ -115,15 +115,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'yuyifanyitong'
+            keyAlias 'wenyetuoyingsaomiao'
             keyPassword '123456'
-            storeFile file('yuyifanyitong.jks')
+            storeFile file('wenyetuoyingsaomiao.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'yuyifanyitong'
+            keyAlias 'wenyetuoyingsaomiao'
             keyPassword '123456'
-            storeFile file('yuyifanyitong.jks')
+            storeFile file('wenyetuoyingsaomiao.jks')
             storePassword '123456'
         }
     }
@@ -187,7 +187,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '译语翻译通-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '文页拓印扫描-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -195,7 +195,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "译语翻译通-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "文页拓印扫描-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
 
