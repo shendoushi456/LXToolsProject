@@ -1,6 +1,7 @@
 package com.lx.lxtoolsproject
 
 import android.app.Application
+import android.content.ComponentCallbacks2
 import com.ep.custom_honor_library.adlp.AdForeground
 import com.gg.ek.GUtils
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
@@ -14,6 +15,7 @@ class ToolsApplication : Application(), WeatherHost {
     override val userUrl: String get() = BuildConfig.USER_URL
     override val weatherKey: String get() = BuildConfig.WEATHER_KEY
 
+    internal val engines = AppFlutterEngines(this)
     private var initialized = false
     private val preferences get() = MMKV.defaultMMKV()
 
@@ -30,10 +32,18 @@ class ToolsApplication : Application(), WeatherHost {
     override fun startAfterConsent(acceptedNow: Boolean) {
         if (acceptedNow) check(preferences.encode(FIRST_START, false))
         check(!needsConsent())
-        if (initialized || !AgreementStatusUtils.isGoTWork(BuildConfig.AD_LIVE_TIME)) return
+        if (!initialized && !AgreementStatusUtils.isGoTWork(BuildConfig.AD_LIVE_TIME)) return
+        // 内存紧张时可释放空闲调度引擎。再次进入只恢复调度连接，不重复初始化 SDK。
+        engines.ensureScheduler()
+        if (initialized) return
         initialized = true
         preferences.encode("sp_log_status", true)
         GUtils.setCommon(this)
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL) engines.releaseIfIdle()
     }
 
     private companion object {
