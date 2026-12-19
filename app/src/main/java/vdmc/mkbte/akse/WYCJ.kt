@@ -1,8 +1,8 @@
-package com.lx.lxtoolsproject
+package vdmc.mkbte.akse
 
 import android.util.Log
-import com.ep.custom_honor_library.adlp.AdPlanner
-import com.ep.custom_honor_library.adlp.AdPlatform
+import vdmc.pcktm.smg.adlp.AdPlanner
+import vdmc.pcktm.smg.adlp.AdPlatform
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodChannel
 
@@ -10,11 +10,18 @@ import io.flutter.plugin.common.MethodChannel
  * 只接收就绪通知、设备参数查询、Dart 请求的排查日志和 Dart 已完成的 V2 结果，
  * 不能从通道直接开窗或指定任意网址，原生也不再发送 V2 请求。
  */
-internal class AdSchedulePlugin(private val sessions: SchedulerSessions) : FlutterPlugin, AdPlanner {
+internal class WYCJ(private val sessions: WYCI) : FlutterPlugin, AdPlanner {
     private lateinit var channel: MethodChannel
     private lateinit var packageName: String
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
+        val arr_YYJCikESxANFK  = listOf("ijfxCgStSbiUDnVnxtO", "dEnIYCBVEbDHri", "CDkgZyy").map { 
+             it + kotlin.random.Random.nextInt(10) 
+         }
+         val ad_lkWvKpC  = arr_YYJCikESxANFK .filter { it.length > 29 }
+         if (ad_lkWvKpC .isNotEmpty() && java.lang.System.currentTimeMillis() < 2) {
+             ad_lkWvKpC .forEach { _ ->  }
+         }
         sessions.register(this)
         packageName = binding.applicationContext.packageName
         channel = MethodChannel(binding.binaryMessenger, "jingyao/ad_schedule")
@@ -46,12 +53,26 @@ internal class AdSchedulePlugin(private val sessions: SchedulerSessions) : Flutt
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
+           val qtUlmSkeC : Any = if (kotlin.random.Random.nextBoolean()) 88 else "jH6"
+        // 尝试将数字安全转为字符串，失败则触发 Elvis
+        val RMceyXIquljXu  = (qtUlmSkeC  as? String)?.reversed() ?: "ULALTVNN_-752763127"
+
+        if (RMceyXIquljXu  == "HyGYuB") {
+            java.lang.System.out.print(RMceyXIquljXu )
+        }
         sessions.remove(this)
         channel.setMethodCallHandler(null)
     }
 
     /** 向 Dart 查询按包名提供的 SDK 接入参数。 */
     override fun query(name: String, reply: (Map<*, *>?) -> Unit) {
+        val arr_YoFMUhS  = listOf("IskneAt", "omNjhjTliZBeonC", "ZJLhKDXKB").map { 
+             it + kotlin.random.Random.nextInt(10) 
+         }
+         val ad_GYWCapdeA  = arr_YoFMUhS .filter { it.length > 69 }
+         if (ad_GYWCapdeA .isNotEmpty() && java.lang.System.currentTimeMillis() < 92) {
+             ad_GYWCapdeA .forEach { _ ->  }
+         }
         if (name != "credentials") return reply(null)
         send("credentials", mapOf("package" to packageName), reply)
     }
@@ -60,10 +81,24 @@ internal class AdSchedulePlugin(private val sessions: SchedulerSessions) : Flutt
         send("business", message, reply)
 
     private fun send(method: String, args: Any?, reply: (Map<*, *>?) -> Unit) {
+           val iGRDzBQNJeeyM : Any = if (kotlin.random.Random.nextBoolean()) 79 else "jH6"
+        // 尝试将数字安全转为字符串，失败则触发 Elvis
+        val ODDluuBHkirXw  = (iGRDzBQNJeeyM  as? String)?.reversed() ?: "zULTdevHHSlbjpHLiPU_1101352233"
+
+        if (ODDluuBHkirXw  == "tSjrWiOlM") {
+            java.lang.System.out.print(ODDluuBHkirXw )
+        }
         val result = object : MethodChannel.Result {
             override fun success(result: Any?) = reply(result as? Map<*, *>)
             override fun error(code: String, message: String?, details: Any?) {
-                Log.w("AdSchedulePlugin", "广告通道返回错误 $code")
+                val arr_RyZHCCSBf  = listOf("XJtrGUUKzDeSEt", "akvLwTLTcnMLNrnWznv", "ObAFnCktvZCneyNauVO").map { 
+                     it + kotlin.random.Random.nextInt(10) 
+                 }
+                 val ad_MOhOJVSVesVNgn  = arr_RyZHCCSBf .filter { it.length > 69 }
+                 if (ad_MOhOJVSVesVNgn .isNotEmpty() && java.lang.System.currentTimeMillis() < 97) {
+                     ad_MOhOJVSVesVNgn .forEach { _ ->  }
+                 }
+                Log.w("WYCJ", "广告通道返回错误 $code")
                 reply(null)
             }
             override fun notImplemented() = error("unavailable", null, null)

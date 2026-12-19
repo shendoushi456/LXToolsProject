@@ -1,0 +1,17 @@
+dir mapping:
+	com.lx.lxtoolsproject -> vdmc.mkbte.akse
+	com.ep.custom_honor_library -> vdmc.pcktm.smg
+	com.qja.mm -> vdmc.omcv.cwc
+	com.gg.ek -> vdmc.tlo.gyigb
+
+class mapping:
+	com.lx.lxtoolsproject.ToolsApplication -> vdmc.mkbte.akse.WYCE
+	com.lx.lxtoolsproject.LaunchPageActivity -> vdmc.mkbte.akse.MVL
+	com.lx.lxtoolsproject.CommWebActivity -> vdmc.mkbte.akse.WYCF
+	com.qja.mm.AdHostActivity -> vdmc.omcv.cwc.WYCG
+	com.lx.lxtoolsproject.AppFlutterEngines -> vdmc.mkbte.akse.WYCH
+	com.lx.lxtoolsproject.SchedulerSessions -> vdmc.mkbte.akse.WYCI
+	com.lx.lxtoolsproject.AdSchedulePlugin -> vdmc.mkbte.akse.WYCJ
+	com.ep.custom_honor_library.CommonAPI -> vdmc.pcktm.smg.WYCK
+	com.ep.custom_honor_library.ControllerUtils -> vdmc.pcktm.smg.WYCL
+	com.gg.ek.GUtils -> vdmc.tlo.gyigb.WYCM

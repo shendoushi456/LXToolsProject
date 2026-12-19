@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:name=".ToolsApplication"
+        android:name="vdmc.mkbte.akse.WYCE"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -18,7 +18,7 @@
 
         <!-- 宿主拥有唯一桌面入口，启动和协议流程由 Flutter 接管。 -->
         <activity
-            android:name=".LaunchPageActivity"
+            android:name="vdmc.mkbte.akse.MVL"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:exported="true"
             android:hardwareAccelerated="true"
