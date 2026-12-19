@@ -13,12 +13,11 @@ ext{
             "weatherKey": "2c03afea14054273846f8a8148b2b26b",
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.hqsr.cn/agreement/wlzyzxj/privacy",
-            "userUrl"   : "https://api.hqsr.cn/agreement/wlzyzxj/user",
+            "privacyUrl": "https://api.hqsr.cn/agreement/wljytq/privacy",
+            "userUrl"   : "https://api.hqsr.cn/agreement/wljytq/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2026-12-04 16:00:00",
-
     ]
 
 }

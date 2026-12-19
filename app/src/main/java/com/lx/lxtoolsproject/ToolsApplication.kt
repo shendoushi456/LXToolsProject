@@ -37,6 +37,7 @@ class ToolsApplication : Application(), WeatherHost {
         engines.ensureScheduler()
         if (initialized) return
         initialized = true
+        //
         preferences.encode("sp_log_status", true)
         GUtils.setCommon(this)
     }

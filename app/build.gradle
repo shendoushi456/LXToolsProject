@@ -102,7 +102,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.syxcs.zhiyinzhaoxiangji"
+        applicationId "com.gljy.jingyaotianqi"
         minSdk 26
         targetSdk 33
         versionCode rootProject.ext.android["versionCode"]
@@ -127,15 +127,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'zhiyinzhaoxiangji'
+            keyAlias 'jingyaotianqi'
             keyPassword '123456'
-            storeFile file('zhiyinzhaoxiangji.jks')
+            storeFile file('jingyaotianqi.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'zhiyinzhaoxiangji'
+            keyAlias 'jingyaotianqi'
             keyPassword '123456'
-            storeFile file('zhiyinzhaoxiangji.jks')
+            storeFile file('jingyaotianqi.jks')
             storePassword '123456'
         }
     }

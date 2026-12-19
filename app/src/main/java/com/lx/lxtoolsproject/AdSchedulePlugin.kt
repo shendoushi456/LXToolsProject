@@ -7,7 +7,7 @@ import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * 只接收就绪通知、设备参数查询和 Dart 已完成的 V2 结果，
+ * 只接收就绪通知、设备参数查询、Dart 请求的排查日志和 Dart 已完成的 V2 结果，
  * 不能从通道直接开窗或指定任意网址，原生也不再发送 V2 请求。
  */
 internal class AdSchedulePlugin(private val sessions: SchedulerSessions) : FlutterPlugin, AdPlanner {
@@ -28,6 +28,10 @@ internal class AdSchedulePlugin(private val sessions: SchedulerSessions) : Flutt
                 "device" -> {
                     val from = args?.get("from") as? String
                     AdPlatform.device(from) { result.success(it) }
+                }
+                "log" -> {
+                    AdPlatform.log(args?.get("text") as? String)
+                    result.success(null)
                 }
                 "v2Result" -> {
                     val action = args?.get("action") as? String

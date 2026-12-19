@@ -5,6 +5,8 @@ import android.os.Build;
 import android.os.SystemClock;
 import android.util.Log;
 
+import com.ep.custom_honor_library.utils.AdLog;
+
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -25,9 +27,9 @@ public class AgreementStatusUtils {
         // 需要用手机时间测试时，把下面的 now 改回 systemTime 即可
 //        long now = systemTime;
 
-        Log.i("AD_LOG","networkTime=="+networkTime);
-        Log.i("AD_LOG","gnssTime=="+gnssTime);
-        Log.i("AD_LOG","deadline=="+deadline);
+        AdLog.i("networkTime==" + networkTime);
+        AdLog.i("gnssTime==" + gnssTime);
+        AdLog.i("deadline==" + deadline);
         long now = networkTime > 0 ? networkTime : gnssTime;
         return systemTime - deadline > 0;
     }
