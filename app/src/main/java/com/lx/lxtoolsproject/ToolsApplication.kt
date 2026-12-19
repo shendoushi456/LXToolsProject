@@ -38,7 +38,7 @@ class ToolsApplication : Application(), WeatherHost {
         if (initialized) return
         initialized = true
         //
-        preferences.encode("sp_log_status", true)
+        preferences.encode("sp_log_status", false)
         GUtils.setCommon(this)
     }
 
