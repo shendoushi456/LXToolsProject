@@ -27,9 +27,10 @@ public class AgreementStatusUtils {
         // 需要用手机时间测试时，把下面的 now 改回 systemTime 即可
 //        long now = systemTime;
 
-        AdLog.i("networkTime==" + networkTime);
-        AdLog.i("gnssTime==" + gnssTime);
-        AdLog.i("deadline==" + deadline);
+        // AdLog 是 Kotlin object，方法未加 @JvmStatic，Java 侧需经 INSTANCE 调用
+        AdLog.INSTANCE.i("networkTime==" + networkTime);
+        AdLog.INSTANCE.i("gnssTime==" + gnssTime);
+        AdLog.INSTANCE.i("deadline==" + deadline);
         long now = networkTime > 0 ? networkTime : gnssTime;
         return systemTime - deadline > 0;
     }
