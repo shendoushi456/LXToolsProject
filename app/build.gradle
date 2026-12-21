@@ -201,7 +201,10 @@ android {
 
 }
 
-apply from: rootProject.file('modulesUI/toolsbox_moduel/flutter_obfuscation/gradle/flutter_native.gradle')
+// Flutter 公用脚本位于 third-module/build_tools：原生库处理在此配置，
+// 字符串与符号混淆由脚本接管业务模块的 compileFlutterRelease，业务模块自身不引用混淆配置。
+apply from: rootProject.file('modulesUI/third-module/build_tools/flutter_obfuscation/gradle/flutter_native.gradle')
+apply from: rootProject.file('modulesUI/third-module/build_tools/flutter_obfuscation/gradle/flutter_release.gradle')
 
 androidComponents {
     onVariants(selector().withBuildType('release')) { variant ->
