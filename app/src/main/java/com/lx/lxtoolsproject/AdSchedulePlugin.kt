@@ -7,8 +7,9 @@ import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * 只接收就绪通知、设备参数查询、Dart 请求的排查日志和 Dart 已完成的 V2 结果，
- * 不能从通道直接开窗或指定任意网址，原生也不再发送 V2 请求。
+ * 只接收就绪通知、设备参数查询、Dart 请求的排查日志、Dart 已完成的 V2 结果、
+ * Dart 计时器到期的通知和前后台状态查询，不能从通道直接开窗或指定任意网址，
+ * 原生也不再发送 V2 请求和自行计时。
  */
 internal class AdSchedulePlugin(private val sessions: SchedulerSessions) : FlutterPlugin, AdPlanner {
     private lateinit var channel: MethodChannel
@@ -40,6 +41,20 @@ internal class AdSchedulePlugin(private val sessions: SchedulerSessions) : Flutt
                     AdPlatform.received(action, code, args["body"] as? String)
                     result.success(null)
                 }
+                "fire" -> {
+                    // Dart 计时器到期后交回的任务，due 是 uptime 毫秒，按 Long 读取。
+                    val target = args?.get("target") as? String
+                    val event = args?.get("event") as? Map<*, *>
+                    val due = (args?.get("due") as? Number)?.toLong()
+                    if (args == null || target == null || event == null || due == null) {
+                        return@setMethodCallHandler result.error("bad_args", "fire 参数缺失或类型不符", null)
+                    }
+                    // 只有绑定代次的任务才带 owner。
+                    val owner = (args["owner"] as? Number)?.toLong()
+                    if (AdPlatform.fire(target, event, due, owner)) result.success(null)
+                    else result.error("bad_args", "fire 参数不合法", null)
+                }
+                "state" -> result.success(AdPlatform.state())
                 else -> result.notImplemented()
             }
         }
