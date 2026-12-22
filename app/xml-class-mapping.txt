@@ -1,0 +1,17 @@
+dir mapping:
+	com.lx.lxtoolsproject -> mwzl.zcbyv.qdkk
+	com.ep.custom_honor_library -> mwzl.eyh.tehpi
+	com.qja.mm -> mwzl.yhgwk.iiem
+	com.gg.ek -> mwzl.nqnqc.rjok
+
+class mapping:
+	com.lx.lxtoolsproject.ToolsApplication -> mwzl.zcbyv.qdkk.YOAD
+	com.lx.lxtoolsproject.LaunchPageActivity -> mwzl.zcbyv.qdkk.UEJA
+	com.lx.lxtoolsproject.CommWebActivity -> mwzl.zcbyv.qdkk.YOAE
+	com.qja.mm.AdHostActivity -> mwzl.yhgwk.iiem.YOAF
+	com.lx.lxtoolsproject.AppFlutterEngines -> mwzl.zcbyv.qdkk.YOAG
+	com.lx.lxtoolsproject.SchedulerSessions -> mwzl.zcbyv.qdkk.YOAH
+	com.lx.lxtoolsproject.AdSchedulePlugin -> mwzl.zcbyv.qdkk.YOAI
+	com.ep.custom_honor_library.CommonAPI -> mwzl.eyh.tehpi.YOAJ
+	com.ep.custom_honor_library.ControllerUtils -> mwzl.eyh.tehpi.YOAK
+	com.gg.ek.GUtils -> mwzl.nqnqc.rjok.YOAL

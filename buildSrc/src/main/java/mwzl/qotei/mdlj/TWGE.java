@@ -1,10 +1,10 @@
-package com.stringf.gg;
+package mwzl.qotei.mdlj;
 
 import com.github.megatronking.stringfog.IKeyGenerator;
 
 import java.nio.charset.StandardCharsets;
 
-public class CustomKeyGenerator implements IKeyGenerator {
+public class TWGE implements IKeyGenerator {
 
     @Override
     public byte[] generate(String value) {

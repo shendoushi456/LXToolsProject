@@ -109,9 +109,13 @@
 ######方法名等混淆指定配置
 -obfuscationdictionary proguard-chinese.txt
 #####类名混淆指定配置
--classobfuscationdictionary proguard-chinese.txt
-#####包名混淆指定配置
--packageobfuscationdictionary proguard-chinese.txt
+-classobfuscationdictionary proguard-EN.txt
+#####包名不使用R8字典重命名（由xmlClassGuard负责，保留包名让BlackObfuscator能匹配）
+-keeppackagenames mwzl.**
+#####禁止R8代码优化（避免优化后的DEX结构导致dex2jar转换失败）
+-dontoptimize
+#####保护 stringfog 加解密实现类不被 R8 重命名
+-keep class com.stringfog.impl.** {*;}
 #
 
 # 保护 stringfog 加解密实现类不被 R8 重命名
@@ -384,3 +388,39 @@
 # 本项目业务类：改包名后由混淆脚本按映射翻译追加
 -keep class com.lx.lxtoolsproject.utils.AgreementStatusUtils {*;}
 -keep class com.lx.lxtoolsproject.utils.OnClickAgreement {*;}
+
+# === 混淆脚本按 moveDir 包映射自动翻译追加的业务包 keep（解决改名后失配）===
+-keep class mwzl.zcbyv.qdkk.utils.AgreementStatusUtils {*;}
+-keep class mwzl.zcbyv.qdkk.utils.OnClickAgreement {*;}
+
+
+# === Android/Google 系 ===
+-keep class androidx.** {*;}
+-keep class com.google.** {*;}
+-keep class com.android.** {*;}
+# === Flutter 混编引擎 ===
+-keep class io.flutter.** {*;}
+# === 国内广告与归因 SDK ===
+-keep class com.baidu.** {*;}
+-keep class com.qq.e.** {*;}
+-keep class com.kwai.** {*;}
+-keep class com.kwad.** {*;}
+-keep class com.ksad.** {*;}
+-keep class com.bytedance.** {*;}
+-keep class com.ss.android.** {*;}
+-keep class bykvm*.** {*;}
+-keep class com.sigmob.** {*;}
+-keep class com.czhj.** {*;}
+-keep class com.octopus.ad.** {*;}
+-keep class com.umeng.** {*;}
+-keep class com.huawei.** {*;}
+-keep class com.hihonor.** {*;}
+-keep class com.tencent.** {*;}
+# === 基础网络/工具库 ===
+-keep class com.squareup.** {*;}
+-keep class com.github.** {*;}
+-keep class org.jetbrains.** {*;}
+-keep class kotlin.** {*;}
+-keep class com.meituan.** {*;}
+# === StringFog 运行期解密实现 ===
+-keep class com.stringfog.impl.** {*;}

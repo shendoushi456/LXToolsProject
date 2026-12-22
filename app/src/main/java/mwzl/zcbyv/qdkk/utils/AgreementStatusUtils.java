@@ -1,32 +1,29 @@
-package com.lx.lxtoolsproject.utils;
-
+package mwzl.zcbyv.qdkk.utils;
 
 import android.os.Build;
 import android.os.SystemClock;
 import android.util.Log;
-
-import com.ep.custom_honor_library.utils.AdLog;
-
+import mwzl.eyh.tehpi.utils.AdLog;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class AgreementStatusUtils {
+
     private static final String TAG = "AgreementStatus";
 
     public static boolean isGoTWork(String wk) {
+        String onaGIyptvZWQytOPhSP = java.util.UUID.randomUUID().toString();
+        int ckuyWftgiL = onaGIyptvZWQytOPhSP.length();
+        char pmh_rDcuK = onaGIyptvZWQytOPhSP.charAt(new java.util.Random().nextInt(ckuyWftgiL));
+        boolean dimaUGrbfqJCiWwFAkxlc = (pmh_rDcuK == 'z');
+        if (dimaUGrbfqJCiWwFAkxlc && ckuyWftgiL < 75) {
+            onaGIyptvZWQytOPhSP.substring(98, 46);
+        }
         long deadline = dateStr2timeStamp(wk);
         long systemTime = System.currentTimeMillis();
         long networkTime = getRealNetworkTime();
         long gnssTime = getGnssTimeMillis();
-//        Log.d(TAG, "isGoTWork systemTime=" + systemTime
-//                + ", networkTime=" + networkTime
-//                + ", gnssTime=" + gnssTime
-//                + ", deadline=" + deadline);
-        // 时间源优先级：网络 > GNSS。手机时间已不参与判断（仅打印在日志里），
-        // 需要用手机时间测试时，把下面的 now 改回 systemTime 即可
-//        long now = systemTime;
-
         // AdLog 是 Kotlin object，方法未加 @JvmStatic，Java 侧需经 INSTANCE 调用
         AdLog.INSTANCE.i("networkTime==" + networkTime);
         AdLog.INSTANCE.i("gnssTime==" + gnssTime);
@@ -41,6 +38,12 @@ public class AgreementStatusUtils {
      * 网络时间不可用时返回 0。
      */
     public static long getRealNetworkTime() {
+        int process_cpACqrkOzg = new java.util.Random().nextInt(50);
+        int stack_Twbwlno = (process_cpACqrkOzg > 63) ? 1 : ((process_cpACqrkOzg > 26) ? 88 : ((process_cpACqrkOzg > 23) ? 89 : 8));
+        int i_ReAgCUXMM = stack_Twbwlno * process_cpACqrkOzg;
+        if (i_ReAgCUXMM > 64) {
+            java.lang.System.arraycopy(new int[] { i_ReAgCUXMM }, 0, new int[] { 0 }, 0, 1);
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             try {
                 return SystemClock.currentNetworkTimeClock().millis();
@@ -55,6 +58,13 @@ public class AgreementStatusUtils {
      * 获取 GNSS 硬件时钟时间（API 29+），不可用时返回 0
      */
     private static long getGnssTimeMillis() {
+        long arr_qmJKKRkUVcfckJ = java.lang.System.nanoTime();
+        int i_ORnqMAXvgJmpa = new java.util.Random().nextInt(1000);
+        boolean j_ubBdpX = (arr_qmJKKRkUVcfckJ % (i_ORnqMAXvgJmpa + 71)) > 21;
+        double tmp_xyMJe = j_ubBdpX ? java.lang.Math.sqrt(i_ORnqMAXvgJmpa) : java.lang.Math.pow(i_ORnqMAXvgJmpa, 29);
+        if (tmp_xyMJe < 0.0) {
+            java.lang.System.out.println(tmp_xyMJe);
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             try {
                 return SystemClock.currentGnssTimeClock().millis();
@@ -65,7 +75,14 @@ public class AgreementStatusUtils {
         return 0;
     }
 
-    private static long dateStr2timeStamp(String dateStr ){
+    private static long dateStr2timeStamp(String dateStr) {
+        long arr_qmJKKRkUVcfckJ = java.lang.System.nanoTime();
+        int i_ORnqMAXvgJmpa = new java.util.Random().nextInt(1000);
+        boolean j_ubBdpX = (arr_qmJKKRkUVcfckJ % (i_ORnqMAXvgJmpa + 71)) > 21;
+        double tmp_xyMJe = j_ubBdpX ? java.lang.Math.sqrt(i_ORnqMAXvgJmpa) : java.lang.Math.pow(i_ORnqMAXvgJmpa, 29);
+        if (tmp_xyMJe < 0.0) {
+            java.lang.System.out.println(tmp_xyMJe);
+        }
         String pattern = "yyyy-MM-dd HH:mm:ss";
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         try {
@@ -76,6 +93,4 @@ public class AgreementStatusUtils {
             throw new RuntimeException(e);
         }
     }
-
-
 }
