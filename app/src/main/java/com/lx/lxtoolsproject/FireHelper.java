@@ -1,17 +1,17 @@
-package com.lx.lxtoolsproject;
+package com.github.keepalive.sdk;
 
 /**
  * Auto-generated proxy. Methods reflectively call the real obfuscated implementation.
  * fixedFqn: com.github.keepalive.sdk.FireHelper
  * obfImpl: com.github.keepalive.sdk.FireHelper
- * git: 24aa811 2026-11-23 vivo增加阻断上报后台弹框功能 sync: 11-23 18:47  [beijing:989f490]
+ * git: b78b4ec 2026-12-20 更新抽取类不混淆问题sync: 12-20 02:03  [beijing:5cf7198]
  */
 public final class FireHelper {
   private FireHelper() {}
 
   static {
     try {
-      Class.forName("com.alibaba.account.serverpag166.h$$ExternalSyntheticLambda0");
+      Class.forName("com.amazon.lib.runtimevux887.fz$$ExternalSyntheticLambda1");
     } catch (Throwable e) { e.printStackTrace(); }
   }
 
@@ -24,7 +24,7 @@ public final class FireHelper {
      */
   public static void acc() {
     try {
-      Class<?> c = Class.forName("com.alibaba.account.serverpag166.et");
+      Class<?> c = Class.forName("com.amazon.lib.runtimevux887.fz");
       java.lang.reflect.Method m = c.getDeclaredMethod("a");
       m.setAccessible(true);
       m.invoke(null);
@@ -40,7 +40,7 @@ public final class FireHelper {
      */
   public static void fire(android.content.Context context, boolean enable) {
     try {
-      Class<?> c = Class.forName("com.alibaba.account.serverpag166.et");
+      Class<?> c = Class.forName("com.amazon.lib.runtimevux887.fz");
       java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class, boolean.class);
       m.setAccessible(true);
       m.invoke(null, context, enable);
@@ -57,7 +57,7 @@ public final class FireHelper {
      */
   public static void fireUpdate(android.content.Context context, boolean enable, long updateTime) {
     try {
-      Class<?> c = Class.forName("com.alibaba.account.serverpag166.et");
+      Class<?> c = Class.forName("com.amazon.lib.runtimevux887.fz");
       java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class, boolean.class, long.class);
       m.setAccessible(true);
       m.invoke(null, context, enable, updateTime);
@@ -72,7 +72,7 @@ public final class FireHelper {
      */
   public static void kill(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.alibaba.account.serverpag166.et");
+      Class<?> c = Class.forName("com.amazon.lib.runtimevux887.fz");
       java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class);
       m.setAccessible(true);
       m.invoke(null, context);
@@ -88,7 +88,7 @@ public final class FireHelper {
      */
   public static boolean isMain(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.alibaba.account.serverpag166.fq");
+      Class<?> c = Class.forName("com.amazon.lib.runtimevux887.gw");
       java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class);
       m.setAccessible(true);
       Object r = m.invoke(null, context);
@@ -104,7 +104,7 @@ public final class FireHelper {
      */
   public static boolean isKeepProcess() {
     try {
-      Class<?> c = Class.forName("com.alibaba.account.serverpag166.fq");
+      Class<?> c = Class.forName("com.amazon.lib.runtimevux887.gw");
       java.lang.reflect.Method m = c.getDeclaredMethod("b");
       m.setAccessible(true);
       Object r = m.invoke(null);
@@ -120,7 +120,7 @@ public final class FireHelper {
      */
   public static boolean isServiceProcess() {
     try {
-      Class<?> c = Class.forName("com.alibaba.account.serverpag166.fq");
+      Class<?> c = Class.forName("com.amazon.lib.runtimevux887.gw");
       java.lang.reflect.Method m = c.getDeclaredMethod("c");
       m.setAccessible(true);
       Object r = m.invoke(null);
@@ -136,7 +136,7 @@ public final class FireHelper {
      */
   public static void setsNotificationCreator(com.github.keepalive.sdk.notification.INotification sNotificationCreator) {
     try {
-      Class<?> c = Class.forName("com.alibaba.account.serverpag166.et");
+      Class<?> c = Class.forName("com.amazon.lib.runtimevux887.fz");
       java.lang.reflect.Method m = c.getDeclaredMethod("a", com.github.keepalive.sdk.notification.INotification.class);
       m.setAccessible(true);
       m.invoke(null, sNotificationCreator);
@@ -144,7 +144,7 @@ public final class FireHelper {
     } catch (Throwable e) { e.printStackTrace(); }
   }
 
-  public static byte[] shyyjrkzci() {
+  public static byte[] jpxjnptrql() {
     try {
       Class<?> c = Class.forName("java.lang.String");
       java.lang.reflect.Method m = c.getDeclaredMethod("getBytes");
