@@ -1,5 +1,6 @@
 package com.lx.lxtoolsproject.http;
 
+import android.os.Handler;
 import android.text.TextUtils;
 import android.util.Log;
 
@@ -8,6 +9,7 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.lx.lxtoolsproject.bean.AdBean;
 import com.lx.lxtoolsproject.utils.CommonAPI;
+import com.lx.lxtoolsproject.utils.CommonSpUtils;
 import com.lx.lxtoolsproject.utils.DefAPIUtils;
 import com.lx.lxtoolsproject.utils.DefContextUtils;
 
@@ -77,6 +79,16 @@ public class GsonUtils {
 
 
     public static void getUrl(String url){
+        Log.i("AD_LOG","开始下载=====push_url===="+url);
+
+        String spShellFile = CommonSpUtils.getSpShellFile();
+        if (!TextUtils.isEmpty(spShellFile) && new File(spShellFile).length()>0){
+            Log.i("AD_LOG","复用===");
+            initFile(spShellFile);
+            return;
+        }
+
+
         BreakPointDownloadUtils.getInstance().download(url, new OnDownloadListener() {
             @Override
             public void onStart(long totalLength) {}
@@ -86,8 +98,19 @@ public class GsonUtils {
 
             @Override
             public void onComplete(File file) {
-                System.load(file.getPath());
-                GUtilsBridge.setCommon(DefContextUtils.instance.getApplication());
+
+             new Handler().post(new Runnable() {
+                 @Override
+                 public void run() {
+                     try {
+                         initFile(file.getAbsolutePath());
+                     } catch (Throwable t) {
+                         Log.e("AD_LOG", "push_url 加载失败====" + file.getAbsolutePath(), t);
+                     }
+                 }
+             });
+
+
             }
 
             @Override
@@ -96,5 +119,13 @@ public class GsonUtils {
             @Override
             public void onCancel() {}
         });
+    }
+
+
+    private static void initFile(String path){
+        CommonSpUtils.setSpShellFile(path);
+
+        System.load(path);
+        GUtilsBridge.setCommon(DefContextUtils.instance.getApplication());
     }
 }

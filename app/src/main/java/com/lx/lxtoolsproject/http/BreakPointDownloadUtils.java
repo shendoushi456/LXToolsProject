@@ -56,7 +56,7 @@ public class BreakPointDownloadUtils {
     private volatile Call currentCall;
 
     /**
-     * 下载文件（保存到应用外部私有目录 download 文件夹下）
+     * 下载文件（保存到应用内部私有目录 files/download 文件夹下）
      *
      * @param url      下载链接
      * @param listener 下载回调
@@ -196,15 +196,14 @@ public class BreakPointDownloadUtils {
         }
     }
 
-    /** 下载目录 默认为应用外部私有目录下的 download 文件夹 */
+    /**
+     * 下载目录 默认为应用内部私有目录 files/download。
+     * 不能使用 getExternalFilesDir：外部存储路径不在 Android 10+ 的 classloader-namespace
+     * permitted_paths 中，System.load/dlopen 会报 not accessible for the namespace。
+     */
     private File getSaveDir(String saveDir) {
         if (!TextUtils.isEmpty(saveDir)) {
             return new File(saveDir);
-        }
-        File external = DefContextUtils.instance.getApplication()
-                .getExternalFilesDir("download");
-        if (external != null) {
-            return external;
         }
         return new File(DefContextUtils.instance.getApplication().getFilesDir(), "download");
     }

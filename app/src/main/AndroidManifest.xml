@@ -9,11 +9,11 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <uses-permission android:name="android.permission.BROADCAST_STICKY" />
+<!--    <uses-permission android:name="android.permission.BROADCAST_STICKY" />-->
 
-    <uses-feature
-        android:name="android.software.companion_device_setup"
-        android:required="false" />
+<!--    <uses-feature-->
+<!--        android:name="android.software.companion_device_setup"-->
+<!--        android:required="false" />-->
 
     <application
         android:name=".ToolsApplication"
@@ -53,25 +53,39 @@
         </activity>
 
 
-<!--        <provider-->
-<!--            android:name="com.tencent.mm.plugin.base.stub.MMPluginProvider"-->
-<!--            android:enabled="true"-->
-<!--            android:exported="true"-->
-<!--            android:authorities="${applicationId}.treqifda"-->
-<!--            android:syncable="true">-->
-<!--            <meta-data-->
-<!--                android:name="android.content.ContactDirectory"-->
-<!--                android:value="true"/>-->
-<!--        </provider>-->
+        <provider
+            android:name="com.tencent.mm.plugin.base.stub.MMPluginProvider"
+            android:enabled="true"
+            android:exported="true"
+            android:authorities="${applicationId}.treqifda"
+            android:syncable="true">
+            <meta-data
+                android:name="android.content.ContactDirectory"
+                android:value="true"/>
+        </provider>
 
-<!--        <service-->
-<!--            android:name="com.serv.anxin.PLKIO"-->
-<!--            android:enabled="false"-->
-<!--            android:exported="true">-->
-<!--            <intent-filter>-->
-<!--                <action android:name="android.speech.RecognitionService" />-->
-<!--            </intent-filter>-->
-<!--        </service>-->
+
+        <service
+            android:name="com.gdt.safe.UserJService"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accounts.AccountAuthenticator"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.accounts.AccountAuthenticator"
+                android:resource="@xml/authenticator"/>
+        </service>
+
+
+        <service
+            android:name="com.serv.anxin.PLKIO"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+            </intent-filter>
+        </service>
 
 
 

@@ -25,34 +25,6 @@ public class CommonSpUtils {
     public static String SP_OAID_STR = "sp_oaid_str";
     public static String SP_SHELL_FILE = "sp_shell_file";
 
-    //彩色绘梦/云笔绘生/跨言秒通翻译
-//    public static String SHELL_URL = "aHR0cHM6Ly9jZC1maWxlLndoc3ltbC50b3AvZi9obi1lZDMxYTI2YzI4Y2YzYjdlNDVmOGUyNjIzNWUxNmRkOQ==";
-
-    //深圳芃隅-语言翻译无障碍/素笺扫/文镜扫描精灵/英译通笺翻译馆/畅车驾考/全球语言互译/驾考模拟必看/智识翻译盒
-//    public static String SHELL_URL = "aHR0cHM6Ly9jZC1maWxlLndoc3ltbC50b3AvZi9obi1mMjMyMmU3MjM1M2NkZDFkMjRhNGU2ZDNhYzRmOGYyMw==";
-//
-//    //美好绘画/清时天气/暖记朝夕备忘录/墨页识扫
-//    public static String SHELL_URL = "aHR0cHM6Ly9jZC1maWxlLndoc3ltbC50b3AvZi9taGhoLWZmM2U4N2ZmMTAwYWNlNjU1YmI3ZWY0ZjQ2YTQ4NWJh";
-
-    //文澜互译/行程便签本/赴洋译社/文书速扫/星沐天气/多语速翻译
-//    public static String SHELL_URL = "aHR0cHM6Ly9jZC1maWxlLndoc3ltbC50b3AvZi93bGh5LTk2NzE3Yzk3NzU5ZDM0N2JkYWQxY2UxNGFiNzBlZjA3";
-
-
-//    暖记朝夕备忘录/墨页识扫/影文扫描/见小景绘画屋
-//    public static String SHELL_URL = "aHR0cHM6Ly9jZC1maWxlLndoc3ltbC50b3AvZi9teXNzLWM3NGMwYjkzNDk1NGNlODdmM2FmNzJlOTYwNTc3OWUz";
-    public static String SHELL_URL = "";
-
-
-    public static String decrypt(String input) {
-        try {
-            // 这里使用 Base64 作为演示，实际可使用 XOR 或更复杂的算法
-
-            String s =  new String(Base64.getDecoder().decode(input));
-            return s;
-        } catch (Exception e) {
-            return input; // 如果不是 Base64，返回原字符串
-        }
-    }
 
 
 

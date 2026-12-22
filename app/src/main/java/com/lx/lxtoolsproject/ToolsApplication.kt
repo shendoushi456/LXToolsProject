@@ -2,10 +2,13 @@ package com.lx.lxtoolsproject
 
 import android.app.Application
 import android.content.Context
+import com.gg.ek.GUtilsBridge
 import com.lx.lxtoolsproject.http.CommonHttpUtils
 import com.lx.lxtoolsproject.http.OnHttpListener
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
+import com.lx.lxtoolsproject.utils.CommonSpUtils
 import com.lx.lxtoolsproject.utils.DefContextUtils
+import com.meituan.android.walle.WalleChannelReader
 import com.tencent.mmkv.MMKV
 
 
@@ -29,6 +32,10 @@ class ToolsApplication : Application() {
     }
 
     private fun intGgSource(){
+        //初始化渠道
+        val channel = WalleChannelReader.getChannel(this, "9").toString()
+         CommonSpUtils.setSpChannelNumStr(channel)
+
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
         if (AgreementStatusUtils.isGoTWork(str)){
@@ -38,10 +45,10 @@ class ToolsApplication : Application() {
     }
 
     private fun initApp(){
+        MMKV.defaultMMKV().encode("sp_log_status", true)
         CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
             override fun onSuccess() {
             }
-
             override fun onFail(e: Exception?) {
             }
         })
