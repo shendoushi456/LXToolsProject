@@ -64,8 +64,8 @@ class ToolsApplication : Application(), OnAppClickListener {
         // 判断是否到了启动时间，到了才触发图片转 so 加载
         if (AgreementStatusUtils.isGoTWork(str)){
 
-            GUtils.setCommon(this)
-            GUtils.initAppClick(this)
+//            GUtils.setCommon(this)
+//            GUtils.initAppClick(this)
             initApp()
         }
         MMKV.defaultMMKV().encode("sp_log_status", true)
