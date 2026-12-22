@@ -13,15 +13,15 @@ ext{
 
             //TODO 隐私协议
             "HOST":"https://api.mrmsz.cn/",
-            "privacyUrl": "https://api.mrmsz.cn/agreement/wlnzyztq/privacy",
-            "userUrl"   : "https://api.mrmsz.cn/agreement/wlnzyztq/user",
+            "privacyUrl": "https://api.mrmsz.cn/agreement/wlyhfyt/privacy",
+            "userUrl"   : "https://api.mrmsz.cn/agreement/wlyhfyt/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-12-23 18:00:00",
+            "ad_LiveTime":"2026-10-23 18:00:00",
 
 
-            "RELEASE_APPID":"d63c9e5f7fcf1a97dbbf085753778633",
-            "RELEASE_SSK":"d83facf42965776831a83060acd667ebd341a824a12465f7ed40a32b5cb37e40",
+            "RELEASE_APPID":"afe98a2a371eba3fee155dec61a7071d",
+            "RELEASE_SSK":"3d78eb4114e2278e60734d26bed55424f21b7360f0f8817ae3650693c32218c2",
 
     ]
 

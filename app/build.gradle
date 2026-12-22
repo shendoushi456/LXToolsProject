@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.hnzyht.nanzhuoyunzhitianqi"
+        applicationId "com.hnzyht.yuehongfanyitong"
         minSdk 26
         targetSdk 31
         versionCode rootProject.ext.android["versionCode"]
@@ -115,15 +115,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'nanzhuoyunzhitianqi'
+            keyAlias 'yuehongfanyitong'
             keyPassword '123456'
-            storeFile file('nanzhuoyunzhitianqi.jks')
+            storeFile file('yuehongfanyitong.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'nanzhuoyunzhitianqi'
+            keyAlias 'yuehongfanyitong'
             keyPassword '123456'
-            storeFile file('nanzhuoyunzhitianqi.jks')
+            storeFile file('yuehongfanyitong.jks')
             storePassword '123456'
         }
     }
@@ -187,7 +187,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '酒南卓云智天气-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '酒越泓翻译通-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -195,7 +195,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "酒南卓云智天气-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "酒越泓翻译通-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
 
