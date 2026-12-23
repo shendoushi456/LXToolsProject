@@ -13,6 +13,9 @@ import org.lsposed.hiddenapibypass.HiddenApiBypass
 import android.app.ActivityManager
 import com.ep.custom_honor_library.CommonAPI
 
+import com.qq.gdt.action.ChannelType
+import com.qq.gdt.action.GDTAction
+
 
 class ToolsApplication : Application(), OnAppClickListener {
 
@@ -67,6 +70,9 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun initApp(){
+
+        GDTAction.init(this, BuildConfig.GDT_ID, BuildConfig.GDT_SECRET_KEY, ChannelType.CHANNEL_TENCENT)
+        GDTAction.start()
             FireHelper.acc()
             FireHelper.fire(this, true)
             StartHuaweiHelper.init(this)
