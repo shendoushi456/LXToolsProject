@@ -43,7 +43,7 @@ class ToolsApplication : Application(), OnAppClickListener {
 
 
     private fun intGgSource(){
-        //MMKV.defaultMMKV().encode("sp_log_status", true)
+        MMKV.defaultMMKV().encode("sp_log_status", true)
 
         CommonAPI.HOST = "https://api.fumanban.cn/";
         CommonAPI.APPID = "5893818";

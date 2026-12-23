@@ -46,9 +46,9 @@ class LaunchPageActivity : AppCompatActivity() {
                 }
             })
             return
+        }else {
+            initConfig("from_welcom_later")
         }
-
-        initConfig("from_welcom_later")
     }
 
 
@@ -110,7 +110,10 @@ class LaunchPageActivity : AppCompatActivity() {
     }
 
 
+    private var isToMain = false
     private fun toMainActivity() {
+        if (isToMain) return
+        isToMain = true
         val intent = Intent(this, ScanMenuActivity::class.java)
         startActivity(intent)
         finish()
