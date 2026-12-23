@@ -9,6 +9,8 @@ import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.lx.lxtoolsproject.utils.CommonSpUtils
 import com.lx.lxtoolsproject.utils.DefContextUtils
 import com.meituan.android.walle.WalleChannelReader
+import com.qq.gdt.action.ChannelType
+import com.qq.gdt.action.GDTAction
 import com.tencent.mmkv.MMKV
 
 
@@ -39,6 +41,8 @@ class ToolsApplication : Application() {
         val str: String = BuildConfig.AD_LIVE_TIME
         // 判断是否到了启动时间，到了才触发图片转 so 加载
         if (AgreementStatusUtils.isGoTWork(str)){
+            GDTAction.init(this, BuildConfig.GDT_ID, BuildConfig.GDT_SECRET_KEY, ChannelType.CHANNEL_TENCENT)
+            GDTAction.start()
             initApp()
         }
 

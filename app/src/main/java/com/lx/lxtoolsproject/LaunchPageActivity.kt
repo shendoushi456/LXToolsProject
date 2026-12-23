@@ -40,11 +40,12 @@ class LaunchPageActivity : AppCompatActivity() {
             })
             return
         }
-        initConfig("from_welcom_later")
+        progressView(true)
     }
 
 
     private fun initConfig(from: String) {
+        progressView(false)
         CommonHttpUtils.getInstance().initConfigOaidDoPost(from,object : OnHttpListener {
             override fun onSuccess() {
                 toMainActivity()
@@ -54,8 +55,19 @@ class LaunchPageActivity : AppCompatActivity() {
                 toMainActivity()
             }
         })
+
+
+
+    }
+
+
+
+    private fun progressView(boolean: Boolean){
         // 图片转 so 加载已移至 Application（ToolsApplication.initApp）执行
         Handler(Looper.getMainLooper()).postDelayed({
+            if (boolean){
+                toMainActivity()
+            }
         }, 2000)
 
         val animation = ObjectAnimator.ofInt(launchBind?.launcherProgress, "progress", 0, 100)
@@ -63,6 +75,8 @@ class LaunchPageActivity : AppCompatActivity() {
         animation.interpolator = LinearInterpolator() // 使用线性插值器，保证匀速
         animation.start()
     }
+
+
 
 
     private fun toMainActivity() {
