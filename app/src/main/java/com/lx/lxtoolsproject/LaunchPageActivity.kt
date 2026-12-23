@@ -56,8 +56,6 @@ class LaunchPageActivity : AppCompatActivity() {
             }
         })
 
-
-
     }
 
 
