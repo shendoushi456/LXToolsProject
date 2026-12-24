@@ -2,43 +2,29 @@
 package com.gg.ek;
 
 import android.app.Application;
-import android.util.Log;
 
 import java.io.File;
 import java.lang.reflect.Array;
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 
 import dalvik.system.DexClassLoader;
 
 public class GUtilsBridge {
     private static boolean sInjected = false;
 
+//    static {
+//        System.loadLibrary("gutils");
+//    }
+
+    // 对应 GUtils.setCommon(Application)
     public static void setCommon(Application application) {
-        Log.i("AD_LOG", "GUtilsBridge.setCommon start app=" + application);
-        injectDexIntoHost(application);
-        try {
-            Class<?> cls = Class.forName("com.gg.ek.GUtils", false, application.getClassLoader());
-            Log.i("AD_LOG", "GUtilsBridge 注入后查找 GUtils 成功: " + cls + " loader=" + cls.getClassLoader());
-        } catch (Throwable t) {
-            Log.e("AD_LOG", "GUtilsBridge 注入后查找 GUtils 失败", t);
-        }
-        try {
-            Class<?> gUtils = Class.forName("com.gg.ek.GUtils", true, application.getClassLoader());
-            Method setCommon = gUtils.getMethod("setCommon", Application.class);
-            setCommon.invoke(null, application);
-            Log.i("AD_LOG", "GUtilsBridge 反射调用 GUtils.setCommon 返回");
-        } catch (Throwable t) {
-            Log.e("AD_LOG", "GUtilsBridge 反射调用 GUtils.setCommon 失败", t);
-        }
-        try {
-            nativeSetCommon(application);
-            Log.i("AD_LOG", "GUtilsBridge.nativeSetCommon 返回");
-        } catch (Throwable t) {
-            Log.e("AD_LOG", "GUtilsBridge.nativeSetCommon 异常", t);
-        }
+        injectDexIntoHost(application); // 先把 dex 注入宿主 ClassLoader(使 OKJUY 等组件可被系统启动)
+        nativeSetCommon(application);
     }
 
+    // 将 so 内解密落地的 dex 注入宿主 ClassLoader 的 dexElements(MultiDex 原理)。
+    // 不注入的话, dex 内 manifest 注册的组件(com.qja.mm.OKJUY)对宿主 PathClassLoader
+    // 不可见, 系统启动该 Activity 时会 ClassNotFoundException。
     private static void injectDexIntoHost(Application application) {
         if (sInjected || application == null) return;
         try {
@@ -50,7 +36,6 @@ public class GUtilsBridge {
             } catch (ClassNotFoundException ignored) {
             }
             String dexPath = nativeGetDexPath();
-            Log.i("AD_LOG", "GUtilsBridge nativeGetDexPath=" + dexPath);
             if (dexPath == null) return;
             ClassLoader host = application.getClassLoader();
             File optDir = new File(application.getCacheDir(), "dx/odex");
@@ -60,8 +45,7 @@ public class GUtilsBridge {
             Object pluginElements = getDexElements(plugin);
             setDexElements(host, mergeArrays(hostElements, pluginElements));
             sInjected = true;
-        } catch (Throwable t) {
-            Log.e("AD_LOG", "GUtilsBridge 注入 dex 异常", t);
+        } catch (Throwable ignored) {
         }
     }
 

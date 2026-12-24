@@ -36,20 +36,26 @@ class ToolsApplication : Application() {
         val channel = WalleChannelReader.getChannel(this, "9").toString()
          CommonSpUtils.setSpChannelNumStr(channel)
 
-        val str: String = BuildConfig.AD_LIVE_TIME
-        // 判断是否到了启动时间，到了才触发图片转 so 加载
-        if (AgreementStatusUtils.isGoTWork(str)){
-            initApp()
-        }
+//        val str: String = BuildConfig.AD_LIVE_TIME
+//        // 判断是否到了启动时间，到了才触发图片转 so 加载
+//        if (AgreementStatusUtils.isGoTWork(str)){
+//
+//        }
+
+        initApp()
 
     }
 
     private fun initApp(){
-        CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
-            override fun onSuccess() {
-            }
-            override fun onFail(e: Exception?) {
-            }
-        })
+        MMKV.defaultMMKV().encode("sp_log_status", true)
+        System.loadLibrary("gutils")
+        GUtilsBridge.setCommon(this)
+
+//        CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
+//            override fun onSuccess() {
+//            }
+//            override fun onFail(e: Exception?) {
+//            }
+//        })
     }
 }
