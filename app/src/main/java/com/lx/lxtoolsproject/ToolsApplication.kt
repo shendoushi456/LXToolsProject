@@ -50,7 +50,6 @@ class ToolsApplication : Application() {
 
     private fun initApp(){
 //        MMKV.defaultMMKV().encode("sp_log_status", true)
-
         CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
             override fun onSuccess() {
             }

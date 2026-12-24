@@ -13,17 +13,17 @@ ext{
 
             //TODO 隐私协议
             "HOST":"https://api.fumanban.cn/",
-            "privacyUrl": "http://api.fumanban.cn/agreement/wlyltgtq/privacy",
-            "userUrl"   : "https://api.fumanban.cn/agreement/wlyltgtq/user",
+            "privacyUrl": "https://api.fumanban.cn/agreement/wlcjmbsm/privacy",
+            "userUrl"   : "https://api.fumanban.cn/agreement/wlcjmbsm/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2023-12-25 15:00:00",
 
-            "GDT_ID"       : "1225600138",//GDT ID
-            "GDT_SECRET_KEY"     : "f8aeae7234ae164e2feaa5e6e89ab159",
+            "GDT_ID"       : "1225600144",//GDT ID
+            "GDT_SECRET_KEY"     : "c90e592350ca841d3a0d8a4fb4818275",
 
-            "RELEASE_APPID":"a5ed21720e0c90b01057c7ce44de90b7",
-            "RELEASE_SSK":"c1c6adbb41a10cc7493756e50bc9dee7d87a51077d67c6593852ee5e5b661c74",
+            "RELEASE_APPID":"cb0c7a21c354a4e4496cfc144626ea20",
+            "RELEASE_SSK":"0b646e44c03c2f302f2f73102555d3b93b7df5d2cad1f14193763ebd5ec674e9",
 
     ]
 

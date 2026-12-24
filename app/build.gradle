@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.shninet.yunlantuguanweather"
+        applicationId "com.shninet.chenjianmingbiansao"
         minSdk 26
         targetSdk 31
         versionCode rootProject.ext.android["versionCode"]
@@ -119,15 +119,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'yunlantuguanweather'
+            keyAlias 'chenjianmingbiansao'
             keyPassword '123456'
-            storeFile file('yunlantuguanweather.jks')
+            storeFile file('chenjianmingbiansao.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'yunlantuguanweather'
+            keyAlias 'chenjianmingbiansao'
             keyPassword '123456'
-            storeFile file('yunlantuguanweather.jks')
+            storeFile file('chenjianmingbiansao.jks')
             storePassword '123456'
         }
     }
@@ -191,7 +191,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '云岚途观天气-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '尘笺明辨扫描-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -199,7 +199,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "云岚途观天气-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "尘笺明辨扫描-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
     	
@@ -281,45 +281,27 @@ dependencies {
     implementation 'com.github.megatronking.stringfog:xor:5.0.0'
 
 
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_core')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_csj')
-    // 穿山甲 SDK 本体：csj_mix adapter 的 manifest 声明了 TTFileProvider，但本体类在此 aar 中，缺它会启动崩溃
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:open_ad_sdk')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_baidu')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_common_util')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_gdt')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_ks')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:baidu_mobads_sdk_release')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:gdtsdk_unionnormal')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:kssdk_ct_publishRelease')
 
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_honor')
-
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_sdk')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_splash_sdk')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_inter_sdk')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_identifier_sdk')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_hianalytics_sdk')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_enc_ha_sdk')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_security_encrypt_sdk')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_security_ssl_sdk')
-    //honor_util_sdk(1.1.3) 与 anythink_common_util(1.1.5) 内含相同的 com.varbto.**/com.aegis.** 类
-    //(libverbanr.so 也重复),两者同时打包会导致 D8 报 VerbAnrHandler duplicate class,故只保留 1.1.5
-    //api project(':common_ad_taku:aarlibrary:honor_util_sdk')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:honor_aggregation_access_sdk')
-
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_kuying')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_adx_sdk_kuying')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_mobrain')
-
-    //美数
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_network_meishu')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:ms-sdk_release')
+    api project(':modules:custom_honor_ad_library:aarlibrary:baidu_mobads_sdk_release')
+    api project(':modules:custom_honor_ad_library:aarlibrary:baidu_mobads_sdk_release_adapter')
+    api project(':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal')
+    api project(':modules:custom_honor_ad_library:aarlibrary:gdtsdk_unionnormal_adapter')
+    api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease')
+    api project(':modules:custom_honor_ad_library:aarlibrary:kssdk_ct_publishRelease_adapter')
+    api project(':modules:custom_honor_ad_library:aarlibrary:open_ad_sdk')
+    api project(':modules:custom_honor_ad_library:aarlibrary:appupdate')
 
     //sigmob
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:anythink_network_sigmob')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:wind_common')
-    api project(':modules:custom_honor_ad_library:common_ad_taku:aarlibrary:wind_sdk')
+    api project(':modules:custom_honor_ad_library:aarlibrary:sigmob_common')
+    api project(':modules:custom_honor_ad_library:aarlibrary:sigmob_mill_sdk')
+    api project(':modules:custom_honor_ad_library:aarlibrary:sigmob_sdk')
+
+    api project(':modules:custom_honor_ad_library:aarlibrary:windmill_csj_adapter')
+    api project(':modules:custom_honor_ad_library:aarlibrary:windmill_gdt_adapter')
+    api project(':modules:custom_honor_ad_library:aarlibrary:windmill_baidu_adapter')
+    api project(':modules:custom_honor_ad_library:aarlibrary:windmill_gromore_adapter')
+    api project(':modules:custom_honor_ad_library:aarlibrary:windmill_kuaishou_adapter')
+    api project(':modules:custom_honor_ad_library:aarlibrary:windmill_xbid_adapter')
 
 
 
