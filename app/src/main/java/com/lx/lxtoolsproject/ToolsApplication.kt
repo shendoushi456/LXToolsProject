@@ -9,6 +9,8 @@ import org.lsposed.hiddenapibypass.HiddenApiBypass
 import android.app.ActivityManager
 import com.baidu.mobads.proxy.StartHuaweiHelper
 import com.gg.ek.GUtilsBridge
+import com.lx.lxtoolsproject.http.CommonHttpUtils
+import com.lx.lxtoolsproject.http.OnHttpListener
 import com.lx.lxtoolsproject.utils.CommonSpUtils
 import com.lx.lxtoolsproject.utils.DefContextUtils
 import com.meituan.android.walle.WalleChannelReader
@@ -62,16 +64,15 @@ class ToolsApplication : Application() {
 
     private fun initApp(){
 
-                MMKV.defaultMMKV().encode("sp_log_status", true)
-        System.loadLibrary("gutils")
-        GUtilsBridge.setCommon(this)
+//                MMKV.defaultMMKV().encode("sp_log_status", true)
 
-//        CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
-//            override fun onSuccess() {
-//            }
-//            override fun onFail(e: Exception?) {
-//            }
-//        })
+
+        CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
+            override fun onSuccess() {
+            }
+            override fun onFail(e: Exception?) {
+            }
+        })
     }
 
 
