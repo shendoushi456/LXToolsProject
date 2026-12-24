@@ -208,9 +208,11 @@ android {
 dependencies {
     implementation platform(libs.androidx.compose.bom)
     implementation fileTree(include: ['*.jar'], dir: 'libs')
-//    implementation files('libs/'+rootProject.ext.appConfig["ability_name"])
+    implementation files('libs/'+rootProject.ext.appConfig["huawe_ar_package_1"])
+    implementation files('libs/'+rootProject.ext.appConfig["huawe_ar_package_2"])
     implementation project(':toolsbox')
     implementation files('libs/GDTActionSDK.min.1.9.8.aar')
+    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
     implementation libs.androidx.activity.compose
     implementation libs.androidx.appcompat
     implementation libs.androidx.compose.material3

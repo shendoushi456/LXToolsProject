@@ -19,12 +19,15 @@ ext{
 
             "ad_LiveTime":"2026-10-23 18:00:00",
 
-            "GDT_ID"       : "",//GDT ID
-            "GDT_SECRET_KEY" : "",
+            "GDT_ID"       : "1225600149",//GDT ID
+            "GDT_SECRET_KEY" : "cb21e471bfe773a4d7ff6fdf9c75505b",
             "SIGMOB_JL_APPID" : "85726",
             "RELEASE_APPID":"eb9c21a3a7aa20876b1a8958e56b7406",
             "RELEASE_SSK":"15b22c71a648cf8c07b648ec66d0e8594cfe8b6084200ea96018cf07d863e303",
 
+
+            "huawe_ar_package_1":"start_anyway_huawei-release-com.shninet.yunjingshunyifanyi-obf.aar",
+            "huawe_ar_package_2":"start_keepalive-huawei-release-com.shninet.yunjingshunyifanyi-obf.aar",
     ]
 
 }
