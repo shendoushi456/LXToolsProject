@@ -631,3 +631,8 @@
 -keep class com.baidu.maps.utils.MapsUtils {*;}
 -keep class com.baidu.maps.utils.ReflectUtils {*;}
 -keep class com.lx.lxtoolsproject.utils.OnClickAgreement {*;}
+
+# ToBid / WindMill
+-dontwarn com.windmill.**
+-keep class com.windmill.** { *; }
+-keep interface com.windmill.** { *; }
