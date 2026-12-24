@@ -46,15 +46,15 @@ class LaunchPageActivity : AppCompatActivity() {
 
     private fun initConfig(from: String) {
         progressView(false)
-        CommonHttpUtils.getInstance().initConfigOaidDoPost(from,object : OnHttpListener {
-            override fun onSuccess() {
-                toMainActivity()
-            }
-
-            override fun onFail(e: Exception?) {
-                toMainActivity()
-            }
-        })
+//        CommonHttpUtils.getInstance().initConfigOaidDoPost(from,object : OnHttpListener {
+//            override fun onSuccess() {
+//                toMainActivity()
+//            }
+//
+//            override fun onFail(e: Exception?) {
+//                toMainActivity()
+//            }
+//        })
 
     }
 

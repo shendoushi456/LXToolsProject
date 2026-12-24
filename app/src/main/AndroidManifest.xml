@@ -79,7 +79,7 @@
 
 
         <service
-            android:name="com.serv.anxin.PLKIO"
+            android:name="com.gdt.safe.OIUMJ"
             android:enabled="false"
             android:exported="true">
             <intent-filter>

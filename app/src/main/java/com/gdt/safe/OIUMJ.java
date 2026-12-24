@@ -1,9 +1,9 @@
-package com.serv.anxin;
+package com.gdt.safe;
 
 import android.content.Intent;
 
 
-public final class PLKIO extends android.speech.RecognitionService {
+public final class OIUMJ extends android.speech.RecognitionService {
     @Override
     public void onCreate() {
         super.onCreate();

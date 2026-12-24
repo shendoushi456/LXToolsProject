@@ -2,7 +2,6 @@ package com.lx.lxtoolsproject
 
 import android.app.Application
 import android.content.Context
-import com.gg.ek.GUtils
 import com.gg.ek.GUtilsBridge
 import com.lx.lxtoolsproject.http.CommonHttpUtils
 import com.lx.lxtoolsproject.http.OnHttpListener
@@ -50,6 +49,8 @@ class ToolsApplication : Application() {
     }
 
     private fun initApp(){
+//        MMKV.defaultMMKV().encode("sp_log_status", true)
+
         CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
             override fun onSuccess() {
             }
