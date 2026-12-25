@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 23,
-            versionName      : "2.0.3",
+            versionCode      : 24,
+            versionName      : "2.0.4",
     ]
     dependencies = [
 
@@ -17,7 +17,7 @@ ext{
             "userUrl"   : "http://api.fumanban.cn/agreement/wlcftltq/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-12-23 18:00:00",
+            "ad_LiveTime":"2026-12-29 18:00:00",
 
 
             "RELEASE_APPID":"2df8b40b1c990a92c2dfec1b0243eef8",
