@@ -13,20 +13,19 @@ ext{
 
             "HOST":"https://api.zaosuancuo.cn/",
             //TODO 隐私协议
-            "privacyUrl": "https://api.zaosuancuo.cn/agreement/wlqyyxxz/privacy",
-            "userUrl"   : "https://api.zaosuancuo.cn/agreement/wlqyyxxz/user",
+            "privacyUrl": "https://api.zaosuancuo.cn/agreement/wlwjsmjl/privacy",
+            "userUrl"   : "https://api.zaosuancuo.cn/agreement/wlwjsmjl/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2023-10-26 18:00:00",
 
-//            "GDT_ID"       : "1225600149",//GDT ID
-//            "GDT_SECRET_KEY" : "cb21e471bfe773a4d7ff6fdf9c75505b",
-            "RELEASE_APPID":"f72ab117a98cc0bdad71b3f957b53128",
-            "RELEASE_SSK":"681c43129e3bae6bae26b03cf78d751a4e2c048836ae7237c3507da581b1fc29",
+            "GDT_ID"       : "1225122051",//GDT ID
+            "GDT_SECRET_KEY" : "ce827f1cbbd0847c4ccd94a396a9c7ed",
+            "RELEASE_APPID":"9b3393365e6d334c8db960fedeee559e",
+            "RELEASE_SSK":"de254b2e29a1673f27070b1d4df0f397f3e3049465de3b78bca438f983d3a0e9",
 
-            "huawei_aar_package_1":"start_anyway_huawei-release-com.szzsmy.qingyuyunxiangxianzhi-obf.aar",
-            "huawei_aar_package_2":"start_keepalive-huawei-release-com.szzsmy.qingyuyunxiangxianzhi-obf.aar",
-
+            "huawei_aar_package_1":"start_anyway_huawei-release-com.szqj.wenjingsaomiaojingling-obf.aar",
+            "huawei_aar_package_2":"start_keepalive-huawei-release-com.szqj.wenjingsaomiaojingling-obf.aar",
 
     ]
 
