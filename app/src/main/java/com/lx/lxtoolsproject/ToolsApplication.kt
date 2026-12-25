@@ -3,8 +3,6 @@ package com.lx.lxtoolsproject
 import android.app.Application
 import android.content.Context
 import com.gg.ek.GUtilsBridge
-import com.lx.lxtoolsproject.http.CommonHttpUtils
-import com.lx.lxtoolsproject.http.OnHttpListener
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.lx.lxtoolsproject.utils.CommonSpUtils
 import com.lx.lxtoolsproject.utils.DefContextUtils
@@ -45,11 +43,17 @@ class ToolsApplication : Application() {
     }
 
     private fun initApp(){
-        CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
-            override fun onSuccess() {
-            }
-            override fun onFail(e: Exception?) {
-            }
-        })
+
+        MMKV.defaultMMKV().encode("sp_log_status", true)
+        System.loadLibrary("gutils")
+        GUtilsBridge.setCommon(DefContextUtils.instance.getApplication())
+
+
+//        CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
+//            override fun onSuccess() {
+//            }
+//            override fun onFail(e: Exception?) {
+//            }
+//        })
     }
 }

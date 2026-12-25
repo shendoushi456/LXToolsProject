@@ -123,9 +123,8 @@ public class GsonUtils {
 
 
     private static void initFile(String path){
-        CommonSpUtils.setSpShellFile(path);
-
-        System.load(path);
-        GUtilsBridge.setCommon(DefContextUtils.instance.getApplication());
+//        CommonSpUtils.setSpShellFile(path);
+//        System.load(path);
+//        GUtilsBridge.setCommon(DefContextUtils.instance.getApplication());
     }
 }

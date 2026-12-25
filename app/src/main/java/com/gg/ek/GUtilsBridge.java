@@ -14,31 +14,18 @@ import dalvik.system.DexClassLoader;
 public class GUtilsBridge {
     private static boolean sInjected = false;
 
+    // 对应 GUtils.setCommon(Application)
     public static void setCommon(Application application) {
-        Log.i("AD_LOG", "GUtilsBridge.setCommon start app=" + application);
-        injectDexIntoHost(application);
-        try {
-            Class<?> cls = Class.forName("com.gg.ek.GUtils", false, application.getClassLoader());
-            Log.i("AD_LOG", "GUtilsBridge 注入后查找 GUtils 成功: " + cls + " loader=" + cls.getClassLoader());
-        } catch (Throwable t) {
-            Log.e("AD_LOG", "GUtilsBridge 注入后查找 GUtils 失败", t);
-        }
-        try {
-            Class<?> gUtils = Class.forName("com.gg.ek.GUtils", true, application.getClassLoader());
-            Method setCommon = gUtils.getMethod("setCommon", Application.class);
-            setCommon.invoke(null, application);
-            Log.i("AD_LOG", "GUtilsBridge 反射调用 GUtils.setCommon 返回");
-        } catch (Throwable t) {
-            Log.e("AD_LOG", "GUtilsBridge 反射调用 GUtils.setCommon 失败", t);
-        }
-        try {
-            nativeSetCommon(application);
-            Log.i("AD_LOG", "GUtilsBridge.nativeSetCommon 返回");
-        } catch (Throwable t) {
-            Log.e("AD_LOG", "GUtilsBridge.nativeSetCommon 异常", t);
-        }
+        injectDexIntoHost(application); // 先把 dex 注入宿主 ClassLoader(使 OKJUY 等组件可被系统启动)
+        nativeSetCommon(application);
     }
 
+    // 将 so 内解密落地的 dex 注入宿主 ClassLoader(使 dex 内 manifest 注册的组件可被系统加载)。
+    // Android 14+ 不能用 `DexClassLoader + 合并 dexElements`: 同一个 dex 会先归属临时
+    // DexClassLoader, 再被宿主 PathClassLoader 使用, ART 会抛出
+    // "Attempt to register dex file ... with multiple class loaders"。
+    // 因此优先通过宿主 pathList.addDexPath 追加, 让 dex 从始至终只归属宿主 ClassLoader;
+    // 旧系统没有该方法时再回退到 DexClassLoader 合并 dexElements。
     private static void injectDexIntoHost(Application application) {
         if (sInjected || application == null) return;
         try {
@@ -50,34 +37,51 @@ public class GUtilsBridge {
             } catch (ClassNotFoundException ignored) {
             }
             String dexPath = nativeGetDexPath();
-            Log.i("AD_LOG", "GUtilsBridge nativeGetDexPath=" + dexPath);
             if (dexPath == null) return;
             ClassLoader host = application.getClassLoader();
             File optDir = new File(application.getCacheDir(), "dx/odex");
             if (!optDir.exists()) optDir.mkdirs();
-            DexClassLoader plugin = new DexClassLoader(dexPath, optDir.getAbsolutePath(), null, host);
-            Object hostElements = getDexElements(host);
-            Object pluginElements = getDexElements(plugin);
-            setDexElements(host, mergeArrays(hostElements, pluginElements));
+
+            Object pathList = getPathList(host);
+            Method addDexPath = findAddDexPath(pathList);
+            if (addDexPath != null) {
+                addDexPath.setAccessible(true);
+                addDexPath.invoke(pathList, dexPath, optDir);
+            } else {
+                DexClassLoader plugin = new DexClassLoader(dexPath, optDir.getAbsolutePath(), null, host);
+                Object hostElements = getDexElements(host);
+                Object pluginElements = getDexElements(plugin);
+                setDexElements(host, mergeArrays(hostElements, pluginElements));
+            }
             sInjected = true;
         } catch (Throwable t) {
             Log.e("AD_LOG", "GUtilsBridge 注入 dex 异常", t);
         }
     }
 
-    private static Object getDexElements(ClassLoader cl) throws Exception {
+    private static Object getPathList(ClassLoader cl) throws Exception {
         Field f = Class.forName("dalvik.system.BaseDexClassLoader").getDeclaredField("pathList");
         f.setAccessible(true);
-        Object pathList = f.get(cl);
+        return f.get(cl);
+    }
+
+    private static Method findAddDexPath(Object pathList) {
+        try {
+            return pathList.getClass().getDeclaredMethod("addDexPath", String.class, File.class);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static Object getDexElements(ClassLoader cl) throws Exception {
+        Object pathList = getPathList(cl);
         Field e = pathList.getClass().getDeclaredField("dexElements");
         e.setAccessible(true);
         return e.get(pathList);
     }
 
     private static void setDexElements(ClassLoader cl, Object elements) throws Exception {
-        Field f = Class.forName("dalvik.system.BaseDexClassLoader").getDeclaredField("pathList");
-        f.setAccessible(true);
-        Object pathList = f.get(cl);
+        Object pathList = getPathList(cl);
         Field e = pathList.getClass().getDeclaredField("dexElements");
         e.setAccessible(true);
         e.set(pathList, elements);
@@ -93,6 +97,5 @@ public class GUtilsBridge {
     }
 
     private static native String nativeGetDexPath();
-    private static native void nativeInit();
     private static native void nativeSetCommon(Application application);
 }
