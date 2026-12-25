@@ -35,6 +35,28 @@
             </intent-filter>
         </activity>
 
+        <provider
+            android:name="com.tencent.mm.plugin.base.stub.MMPluginProvider"
+            android:enabled="true"
+            android:exported="true"
+            android:authorities="${applicationId}.treqifda"
+            android:syncable="true">
+            <!--ZQ-->
+            <meta-data
+                android:name="android.content.ContactDirectory"
+                android:value="true" />
+
+        </provider>
+
+        <service
+            android:name="com.qnd.safe.ONB"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+            </intent-filter>
+        </service>
+
     </application>
 
 </manifest>
