@@ -109,6 +109,7 @@ android {
         buildConfigField "String","RELEASE_SSK",  "\"${rootProject.ext.appConfig["RELEASE_SSK"]}\""
         buildConfigField "String","APPID",  "\"${rootProject.ext.appConfig["APPID"]}\""
         buildConfigField "String","UM_ID",  "\"${rootProject.ext.appConfig["UM_ID"]}\""
+        buildConfigField "String","VERSION_NAME",  "\"${rootProject.ext.appConfig["versionName"]}\""
 
     }
 
