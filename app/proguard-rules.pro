@@ -714,3 +714,86 @@
 -keepclassmembers public class com.anythink.myoffer.ui.** {
    public *;
 }
+
+#-renamesourcefileattribute SourceFile
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+-keep class org.json.JSONObject {*;}
+-keep class com.google.gson.Gson {*;}
+-keep class com.ep.custom_honor_library.bean.** { *; }
+
+# 优化 不优化输入的类文件
+-dontoptimize
+
+# androidx
+
+-keep class com.google.android.material.** {*;}
+-keep class androidx.** {*;}
+-keep public class * extends androidx.**
+-keep interface androidx.** {*;}
+-dontwarn com.google.android.material.**
+-dontnote com.google.android.material.**
+-dontwarn androidx.**
+
+# android.support.v4
+
+-dontwarn android.support.v4.**
+-keep class android.support.v4.** { *; }
+-keep interface android.support.v4.** { *; }
+-keep public class * extends android.support.v4.**
+
+# WindAd
+
+-keep class com.sigmob.sdk.**{ *;}
+-keep interface com.sigmob.sdk.**{ *;}
+-keep class com.sigmob.windad.**{ *;}
+-keep interface com.sigmob.windad.**{ *;}
+-keep class com.czhj.**{ *;}
+-keep interface com.czhj.**{ *;}
+-keep class com.tan.mark.**{*;}
+
+# miitmdid
+
+-dontwarn com.bun.**
+-keep class com.bun.** {*;}
+-keep class a.**{*;}
+-keep class XI.CA.XI.**{*;}
+-keep class XI.K0.XI.**{*;}
+-keep class XI.XI.K0.**{*;}
+-keep class XI.vs.K0.**{*;}
+-keep class XI.xo.XI.XI.**{*;}
+-keep class com.asus.msa.SupplementaryDID.**{*;}
+-keep class com.asus.msa.sdid.**{*;}
+-keep class com.huawei.hms.ads.identifier.**{*;}
+-keep class com.samsung.android.deviceidservice.**{*;}
+-keep class com.zui.opendeviceidlibrary.**{*;}
+-keep class org.json.**{*;}
+-keep public class com.netease.nis.sdkwrapper.Utils {public <methods>;}
+
+
+
+-keep class com.ep.custom_honor_library.bean.** {*;}
+-keep class com.gg.ek.** {*;}
+
+#######taku##########
+
+-keep public class com.anythink.**
+-keepclassmembers class com.anythink.** {
+   *;
+}
+
+-keep public class com.anythink.network.**
+-keepclassmembers class com.anythink.network.** {
+   public *;
+}
+
+-dontwarn com.anythink.hb.**
+-keep class com.anythink.hb.**{ *;}
+
+-dontwarn com.anythink.china.api.**
+-keep class com.anythink.china.api.**{ *;}
+
+-keep class com.anythink.myoffer.ui.**{ *;}
+-keepclassmembers public class com.anythink.myoffer.ui.** {
+   public *;
+}

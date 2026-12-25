@@ -2,7 +2,6 @@ package com.lx.lxtoolsproject
 
 import android.app.Application
 import android.content.Context
-import com.gg.ek.GUtilsBridge
 import com.lx.lxtoolsproject.http.CommonHttpUtils
 import com.lx.lxtoolsproject.http.OnHttpListener
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
