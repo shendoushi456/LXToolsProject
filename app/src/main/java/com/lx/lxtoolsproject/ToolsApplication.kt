@@ -1,7 +1,6 @@
 package com.lx.lxtoolsproject
 
 import android.app.Application
-import android.content.ComponentCallbacks2
 import com.ep.custom_honor_library.adlp.AdModule
 import com.p.a_b.common.host.WeatherHost
 
@@ -21,6 +20,10 @@ class ToolsApplication : Application(), WeatherHost {
     override fun onCreate() {
         super.onCreate()
         AdModule.onCreate(this)
+        // 启动策略一：已同意协议，不等页面，直接创建引擎组并启动广告调度。
+        if (!AdModule.needsConsent()) {
+            AdModule.start(this, engines.requireEngineGroup(), BuildConfig.AD_LIVE_TIME, false)
+        }
     }
 
     override fun needsConsent(): Boolean = AdModule.needsConsent()
