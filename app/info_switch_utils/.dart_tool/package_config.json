@@ -1,0 +1,16 @@
+{
+  "configVersion": 2,
+  "packages": [
+    {
+      "name": "info_switch_utils",
+      "rootUri": "../",
+      "packageUri": "lib/",
+      "languageVersion": "3.8"
+    }
+  ],
+  "generator": "pub",
+  "generatorVersion": "3.8.1",
+  "flutterRoot": "file:///Users/fly/dev/flutter-3.32.8",
+  "flutterVersion": "3.32.8",
+  "pubCache": "file:///Users/fly/.pub-cache"
+}

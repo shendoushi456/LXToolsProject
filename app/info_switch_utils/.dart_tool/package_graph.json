@@ -1,0 +1,14 @@
+{
+  "roots": [
+    "info_switch_utils"
+  ],
+  "packages": [
+    {
+      "name": "info_switch_utils",
+      "version": "0.0.0",
+      "dependencies": [],
+      "devDependencies": []
+    }
+  ],
+  "configVersion": 1
+}
