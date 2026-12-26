@@ -17,7 +17,7 @@ ext{
             "userUrl"   : "https://api.shenyangqixiaodian.top/agreement/lntdjk/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-12-29 20:00:00",
+            "ad_LiveTime":"2023-12-29 20:00:00",
 
             "GDT_ID"       : "",//GDT ID
             "GDT_SECRET_KEY"     : "",
