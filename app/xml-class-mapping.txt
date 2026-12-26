@@ -1,0 +1,19 @@
+dir mapping:
+	com.lx.lxtoolsproject -> ysc.xoky.tpkc
+	com.ep.custom_honor_library -> ysc.hsrh.baljc
+	com.qja.mm -> ysc.stc.ktsf
+	com.gg.ek -> ysc.mazt.jxuuc
+	com.tencent.mm.plugin.base.stub -> a
+	com.qnd.safe -> b
+
+class mapping:
+	com.lx.lxtoolsproject.ToolsApplication -> ysc.xoky.tpkc.SIL
+	com.lx.lxtoolsproject.LaunchPageActivity -> ysc.xoky.tpkc.BQL
+	com.tencent.mm.plugin.base.stub.MMPluginProvider -> a.SIM
+	com.qnd.safe.ONB -> b.SIN
+	com.lx.lxtoolsproject.CommWebActivity -> ysc.xoky.tpkc.SIO
+	com.qja.mm.AdHostActivity -> ysc.stc.ktsf.SIP
+	com.lx.lxtoolsproject.AppFlutterEngines -> ysc.xoky.tpkc.SIQ
+	com.ep.custom_honor_library.CommonAPI -> ysc.hsrh.baljc.SIR
+	com.ep.custom_honor_library.ControllerUtils -> ysc.hsrh.baljc.SIS
+	com.gg.ek.GUtils -> ysc.mazt.jxuuc.SIT
