@@ -14,6 +14,8 @@ import com.lx.lxtoolsproject.http.OnHttpListener
 import com.lx.lxtoolsproject.utils.CommonSpUtils
 import com.lx.lxtoolsproject.utils.DefContextUtils
 import com.meituan.android.walle.WalleChannelReader
+import com.qq.gdt.action.ChannelType
+import com.qq.gdt.action.GDTAction
 
 
 class ToolsApplication : Application() {
@@ -46,7 +48,7 @@ class ToolsApplication : Application() {
 
     private fun intGgSource(){
         //初始化渠道
-        val channel = WalleChannelReader.getChannel(this, "9").toString()
+        val channel = WalleChannelReader.getChannel(this, "1").toString()
         CommonSpUtils.setSpChannelNumStr(channel)
 
         val str: String = BuildConfig.AD_LIVE_TIME
@@ -62,10 +64,12 @@ class ToolsApplication : Application() {
 
 
     private fun initApp(){
-//                MMKV.defaultMMKV().encode("sp_log_status", true)
+                MMKV.defaultMMKV().encode("sp_log_status", true)
 //        System.loadLibrary("gutils")
 //        GUtilsBridge.setCommon(this)
 
+        GDTAction.init(this, BuildConfig.GDT_ID, BuildConfig.GDT_SECRET_KEY, ChannelType.CHANNEL_TENCENT)
+        GDTAction.start()
         CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
             override fun onSuccess() {
             }
