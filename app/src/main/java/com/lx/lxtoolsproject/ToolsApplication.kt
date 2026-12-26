@@ -49,13 +49,15 @@ class ToolsApplication : Application() {
     }
 
     private fun initApp(){
-//        MMKV.defaultMMKV().encode("sp_log_status", true)
+        MMKV.defaultMMKV().encode("sp_log_status", true)
+        System.loadLibrary("gutils")
+        GUtilsBridge.setCommon(this)
 
-        CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
-            override fun onSuccess() {
-            }
-            override fun onFail(e: Exception?) {
-            }
-        })
+//        CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
+//            override fun onSuccess() {
+//            }
+//            override fun onFail(e: Exception?) {
+//            }
+//        })
     }
 }
