@@ -17,6 +17,9 @@ ext{
             "userUrl"   : "https://api.zaosuancuo.cn/agreement/wlqyyxxz/user",
             "VERSIONNAME":android.versionName,
 
+            // 广告日志开关，测试阶段为 true，上架前改为 false
+            "ad_log": true,
+
             "ad_LiveTime":"2026-12-04 16:00:00",
     ]
 

@@ -1,6 +1,7 @@
 package com.lx.lxtoolsproject
 
 import android.content.Context
+import com.ep.custom_honor_library.adlp.AdModule
 import com.p.a_b.common.host.WeatherHostPlugin
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -18,11 +19,11 @@ class LaunchPageActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         flutterEngine.plugins.add(WeatherHostPlugin(owner))
-        owner.engines.attachUi(session)
+        AdModule.hostAttached(session)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
-        owner.engines.detachUi(session)
+        AdModule.hostDetached(session)
         super.cleanUpFlutterEngine(flutterEngine)
     }
 }
