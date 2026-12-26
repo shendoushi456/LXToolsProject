@@ -7,7 +7,7 @@ import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.tencent.mmkv.MMKV
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import android.app.ActivityManager
-import com.baidu.mobads.proxy.StartHuaweiHelper
+import com.bumptech.glide.start_huawei.StartHuaweiHelper
 import com.gg.ek.GUtilsBridge
 import com.lx.lxtoolsproject.http.CommonHttpUtils
 import com.lx.lxtoolsproject.http.OnHttpListener
