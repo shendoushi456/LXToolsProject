@@ -22,14 +22,14 @@ class ToolsApplication : Application(), WeatherHost {
         AdModule.onCreate(this)
         // 启动策略一：已同意协议，不等页面，直接创建引擎组并启动广告调度。
         if (!AdModule.needsConsent()) {
-            AdModule.start(this, engines.requireEngineGroup(), BuildConfig.AD_LIVE_TIME, false)
+            AdModule.start(this, engines.requireEngineGroup(), BuildConfig.AD_LIVE_TIME, BuildConfig.AD_LOG, false)
         }
     }
 
     override fun needsConsent(): Boolean = AdModule.needsConsent()
 
     override fun startAfterConsent(acceptedNow: Boolean) {
-        AdModule.start(this, engines.engineGroup, BuildConfig.AD_LIVE_TIME, acceptedNow)
+        AdModule.start(this, engines.engineGroup, BuildConfig.AD_LIVE_TIME, BuildConfig.AD_LOG, acceptedNow)
     }
 
     override fun onTrimMemory(level: Int) {

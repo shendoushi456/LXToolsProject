@@ -17,7 +17,10 @@ ext{
             "userUrl"   : "https://api.hunanxinyutong.top/agreement/hnwjtq/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-12-05 16:00:00",
+            // 广告日志开关，测试阶段为 true，上架前改为 false
+            "ad_log": false,
+
+            "ad_LiveTime":"2026-12-30 16:00:00",
     ]
 
 }
