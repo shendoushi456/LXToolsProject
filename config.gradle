@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 202,
-            versionName      : "2.0.2",
+            versionCode      : 203,
+            versionName      : "2.0.3",
     ]
     dependencies = [
 
@@ -13,14 +13,14 @@ ext{
             "weatherKey": "2c03afea14054273846f8a8148b2b26b",
 
             //TODO 隐私协议
-            "privacyUrl": "https://api.hunanxinyutong.top/agreement/hnwjtq/privacy",
-            "userUrl"   : "https://api.hunanxinyutong.top/agreement/hnwjtq/user",
+            "privacyUrl": "https://api.hqsr.cn/agreement/wljytq/privacy",
+            "userUrl"   : "https://api.hqsr.cn/agreement/wljytq/user",
             "VERSIONNAME":android.versionName,
 
             // 广告日志开关，测试阶段为 true，上架前改为 false
-            "ad_log": false,
+            "ad_log": true,
 
-            "ad_LiveTime":"2026-12-30 16:00:00",
+            "ad_LiveTime":"2026-12-04 16:00:00",
     ]
 
 }
