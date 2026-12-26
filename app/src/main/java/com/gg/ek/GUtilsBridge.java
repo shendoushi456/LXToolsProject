@@ -1,9 +1,8 @@
-// Java 侧桥接类: 调用 so 内的 native 方法, 对外 API 与 GUtils 保持一致
+// Java 侧桥接类: 自动生成, 请勿手动修改(修改 ../GUtils.java 后重新运行构建脚本)
 package com.gg.ek;
 
 import android.app.Application;
 import android.util.Log;
-
 import java.io.File;
 import java.lang.reflect.Array;
 import java.lang.reflect.Field;
@@ -14,18 +13,11 @@ import dalvik.system.DexClassLoader;
 public class GUtilsBridge {
     private static boolean sInjected = false;
 
-    // 对应 GUtils.setCommon(Application)
     public static void setCommon(Application application) {
-        injectDexIntoHost(application); // 先把 dex 注入宿主 ClassLoader(使 OKJUY 等组件可被系统启动)
-        nativeSetCommon(application);
+        injectDexIntoHost(application);
+        nativeInvoke("setCommon", "(Landroid/app/Application;)V", new Object[]{application});
     }
 
-    // 将 so 内解密落地的 dex 注入宿主 ClassLoader(使 dex 内 manifest 注册的组件可被系统加载)。
-    // Android 14+ 不能用 `DexClassLoader + 合并 dexElements`: 同一个 dex 会先归属临时
-    // DexClassLoader, 再被宿主 PathClassLoader 使用, ART 会抛出
-    // "Attempt to register dex file ... with multiple class loaders"。
-    // 因此优先通过宿主 pathList.addDexPath 追加, 让 dex 从始至终只归属宿主 ClassLoader;
-    // 旧系统没有该方法时再回退到 DexClassLoader 合并 dexElements。
     private static void injectDexIntoHost(Application application) {
         if (sInjected || application == null) return;
         try {
@@ -96,6 +88,16 @@ public class GUtilsBridge {
         return merged;
     }
 
+    // 无 Application 入参的方法用当前 Application 做注入
+    private static Application currentApplication() {
+        try {
+            return (Application) Class.forName("android.app.ActivityThread")
+                    .getMethod("currentApplication").invoke(null);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     private static native String nativeGetDexPath();
-    private static native void nativeSetCommon(Application application);
+    private static native Object nativeInvoke(String methodName, String methodSig, Object[] args);
 }
