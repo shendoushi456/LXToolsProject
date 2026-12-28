@@ -19,8 +19,8 @@ ext{
 
             "ad_LiveTime":"2023-12-29 20:00:00",
 
-            "GDT_ID"       : "",//GDT ID
-            "GDT_SECRET_KEY"     : "",
+            "GDT_ID"       : "1227944512",//GDT ID
+            "GDT_SECRET_KEY"     : "61a913f4e301e8207abf9eb2451f92ab",
 
             "RELEASE_APPID":"38d4cf1301f59e80cf772d029ecd3ee3",
             "RELEASE_SSK":"505b943bd4e18be8f74370c7170cd61a8b6def34d15e6b4f1a963e1e34917935",
