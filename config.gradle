@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 21,
-            versionName      : "2.0.1",
+            versionCode      : 25,
+            versionName      : "2.0.5",
     ]
     dependencies = [
 
@@ -19,7 +19,7 @@ ext{
             "APP_RELEASE_APPID"      : "13f855429f1bd9bb9a10aa025255a496",
             "RELEASE_SSK"      : "f6c87f28d6e0eb6cf33a310058e56af09f4a0c412c0de01e2c450fe6e95e0cfb",
 
-            "ad_LiveTime":"2021-12-30 18:00:00",
+            "ad_LiveTime":"2026-12-30 18:00:00",
 
 
             "strImg":"298f3013a30bf7466c8f0822ad48fe28",
