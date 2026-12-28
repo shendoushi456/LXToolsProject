@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.shninet.chenjianmingbiansao"
+        applicationId "com.lygfjy.shiyetujiansaomiao"
         minSdk 26
         targetSdk 31
         versionCode rootProject.ext.android["versionCode"]
@@ -120,15 +120,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'chenjianmingbiansao'
+            keyAlias 'shiyetujiansaomiao'
             keyPassword '123456'
-            storeFile file('chenjianmingbiansao.jks')
+            storeFile file('shiyetujiansaomiao.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'chenjianmingbiansao'
+            keyAlias 'shiyetujiansaomiao'
             keyPassword '123456'
-            storeFile file('chenjianmingbiansao.jks')
+            storeFile file('shiyetujiansaomiao.jks')
             storePassword '123456'
         }
     }
@@ -192,7 +192,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '尘笺明辨扫描-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '识页图鉴扫描-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -200,7 +200,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "尘笺明辨扫描-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "识页图鉴扫描-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
     	
