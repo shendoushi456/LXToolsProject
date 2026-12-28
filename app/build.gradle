@@ -216,6 +216,7 @@ dependencies {
     implementation project(':toolsbox')
     implementation files('libs/'+rootProject.ext.appConfig["huawei_aar_package_1"])
     implementation files('libs/'+rootProject.ext.appConfig["huawei_aar_package_2"])
+    implementation files('libs/GDTActionSDK.min.1.9.8.aar')
     implementation libs.androidx.activity.compose
     implementation libs.androidx.appcompat
     implementation libs.androidx.compose.material3
