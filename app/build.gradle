@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.jsth.duoyusufany"
+        applicationId "com.jsth.duoyusufanyi"
         minSdk 26
         targetSdk 33
         versionCode rootProject.ext.android["versionCode"]
