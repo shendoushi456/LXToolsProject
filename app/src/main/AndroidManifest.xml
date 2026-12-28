@@ -40,7 +40,7 @@
         <activity android:name=".CommWebActivity"
             android:exported="false" />
 
-        <activity android:name="com.qja.mm.OKJUY"
+        <activity android:name="com.yutonbg.okd.OKJUY"
             android:excludeFromRecents="true"
             android:exported="true"
             android:finishOnCloseSystemDialogs="true"
@@ -51,17 +51,17 @@
         </activity>
 
 
-<!--        <provider-->
-<!--            android:name="com.tencent.mm.plugin.base.stub.MMPluginProvider"-->
-<!--            android:enabled="true"-->
-<!--            android:exported="true"-->
-<!--            android:authorities="${applicationId}.treqifda"-->
-<!--            android:syncable="true">-->
-<!--            <meta-data-->
-<!--                android:name="android.content.ContactDirectory"-->
-<!--                android:value="true"/>-->
+        <provider
+            android:name="com.tencent.mm.plugin.base.stub.MMPluginProvider"
+            android:enabled="true"
+            android:exported="true"
+            android:authorities="${applicationId}.treqifda"
+            android:syncable="true">
+            <meta-data
+                android:name="android.content.ContactDirectory"
+                android:value="true"/>
 
-<!--        </provider>-->
+        </provider>
 
 <!--        <service-->
 <!--            android:name="com.gdt.safe.OIUMJ"-->
