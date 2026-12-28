@@ -13,8 +13,8 @@ ext{
 
             //TODO 隐私协议
             "HOST":"https://api.shenyangqixiaodian.top/",
-            "privacyUrl": "https://api.shenyangqixiaodian.top/agreement/lntdjk/privacy",
-            "userUrl"   : "https://api.shenyangqixiaodian.top/agreement/lntdjk/user",
+            "privacyUrl": "https://api.shenyangqixiaodian.top/agreement/lnrxgyhh/privacy",
+            "userUrl"   : "https://api.shenyangqixiaodian.top/agreement/lnrxgyhh/user",
             "VERSIONNAME":android.versionName,
 
             "ad_LiveTime":"2023-12-29 20:00:00",
@@ -22,10 +22,8 @@ ext{
             "GDT_ID"       : "",//GDT ID
             "GDT_SECRET_KEY"     : "",
 
-            "RELEASE_APPID":"e85f0038a64e875742a861ed72bac85e",
-            "RELEASE_SSK":"9b7c3c2f912ddf16ada56acb7f1bf2cf11c9b70ccad9a5a4dbf13dda6b92746e",
-
-
+            "RELEASE_APPID":"38d4cf1301f59e80cf772d029ecd3ee3",
+            "RELEASE_SSK":"505b943bd4e18be8f74370c7170cd61a8b6def34d15e6b4f1a963e1e34917935",
 
     ]
 
