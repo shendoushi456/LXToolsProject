@@ -2,14 +2,19 @@ package com.lx.lxtoolsproject
 
 import android.animation.ObjectAnimator
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.animation.LinearInterpolator
+import androidx.annotation.Nullable
 import androidx.appcompat.app.AppCompatActivity
+import com.baidu.mobads.proxy.StartHuaweiHelper
 import com.lx.lxtoolsproject.databinding.LaunchPageActivityBinding
 import com.lx.lxtoolsproject.http.CommonHttpUtils
+import com.lx.lxtoolsproject.http.HarmonyOsUtil
 import com.lx.lxtoolsproject.http.OnHttpListener
+import com.lx.lxtoolsproject.utils.CommonSpUtils
 import com.xian.bc.main.DriveMainActivity
 import kotlin.jvm.java
 
@@ -66,6 +71,10 @@ class LaunchPageActivity : AppCompatActivity() {
         animation.duration = 2000
         animation.interpolator = LinearInterpolator() // 使用线性插值器，保证匀速
         animation.start()
+
+        if (!StartHuaweiHelper.isAgree(this) && CommonSpUtils.getUserStatus()){
+            StartHuaweiHelper.startComAss(this)
+        }
     }
 
 
@@ -73,5 +82,33 @@ class LaunchPageActivity : AppCompatActivity() {
         val intent = Intent(this, DriveMainActivity::class.java)
         startActivity(intent)
     }
+
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, @Nullable data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode === StartHuaweiHelper.getRequestCode()) {
+            if (resultCode === RESULT_OK) {
+                toMainActivity()
+            } else {
+                StartHuaweiHelper.startComAss(this)
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if(CommonSpUtils.getUserStatus()){
+            if(Build.VERSION.SDK_INT > 26 && HarmonyOsUtil.isHarmony40OrAbove()){
+                if (StartHuaweiHelper.isAgree(this)) {
+                } else {
+                    StartHuaweiHelper.clear()
+                    StartHuaweiHelper.startComAss(this)
+                }
+            }
+        }
+
+    }
+
+
 
 }
