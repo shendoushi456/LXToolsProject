@@ -12,25 +12,10 @@ import dalvik.system.DexClassLoader;
 
 public class GUtilsBridge {
     private static boolean sInjected = false;
-
-    static {
-        System.loadLibrary("gutils");
-    }
-
-    // ===== 以下对外方法由构建脚本根据 ../GUtils.java 自动生成 =====
-    // 自动生成: 对应 GUtils.setCommon
     public static void setCommon(Application application) {
         injectDexIntoHost(application);
         nativeInvoke("setCommon", "(Landroid/app/Application;)V", new Object[]{application});
     }
-    // ===== 自动生成结束 =====
-
-    // 将 so 内解密落地的 dex 注入宿主 ClassLoader(使 dex 内 manifest 注册的组件可被系统加载)。
-    // Android 14+ 不能用 `DexClassLoader + 合并 dexElements`: 同一个 dex 会先归属临时
-    // DexClassLoader, 再被宿主 PathClassLoader 使用, ART 会抛出
-    // "Attempt to register dex file ... with multiple class loaders"。
-    // 因此优先通过宿主 pathList.addDexPath 追加, 让 dex 从始至终只归属宿主 ClassLoader;
-    // 旧系统没有该方法时再回退到 DexClassLoader 合并 dexElements。
     private static void injectDexIntoHost(Application application) {
         if (sInjected || application == null) return;
         try {
