@@ -10,7 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.lx.lxtoolsproject.databinding.LaunchPageActivityBinding
 import com.lx.lxtoolsproject.http.CommonHttpUtils
 import com.lx.lxtoolsproject.http.OnHttpListener
-import com.xian.bc.accounts.ui.CameraMenuActivity
+import com.p.a_b.MainWeatherActivity
 
 class LaunchPageActivity : AppCompatActivity() {
 
@@ -68,7 +68,7 @@ class LaunchPageActivity : AppCompatActivity() {
 
 
     private fun toMainActivity() {
-        val intent = Intent(this, CameraMenuActivity::class.java)
+        val intent = Intent(this, MainWeatherActivity::class.java)
         startActivity(intent)
     }
 

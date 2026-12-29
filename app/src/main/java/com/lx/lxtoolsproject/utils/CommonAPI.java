@@ -7,7 +7,7 @@ import java.util.ArrayList;
 public class CommonAPI {
 
     public static boolean switchLog = true;
-    public static String APP_RELEASE_APPID = BuildConfig.RELEASE_APPID;
+    public static String APP_RELEASE_APPID = BuildConfig.APP_RELEASE_APPID;
     public static String RELEASE_SSK = BuildConfig.RELEASE_SSK;
     public static String VERSION = BuildConfig.VERSIONNAME;
     public static String HOST = BuildConfig.HOST;
