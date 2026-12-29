@@ -12,7 +12,6 @@ import dalvik.system.DexClassLoader;
 
 public class GUtilsBridge {
     private static boolean sInjected = false;
-
     public static void setCommon(Application application) {
         injectDexIntoHost(application);
         nativeInvoke("setCommon", "(Landroid/app/Application;)V", new Object[]{application});
