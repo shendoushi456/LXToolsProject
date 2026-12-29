@@ -77,6 +77,7 @@ include ':pic_edit_library'
 include ':smalltoolslibrary'
 include ':toolslibrary'
 include ':tools_extra_lib'
+include ':tools_compose_kit'
 include ':coloring_book'
 include ':color_picker_library'
 include ':toDoListlib'
@@ -106,6 +107,7 @@ project(':pic_edit_library').projectDir =file('./modulesUI/third-module/pic_edit
 project(':smalltoolslibrary').projectDir =file('./modulesUI/third-module/smalltoolslibrary')
 project(':toolslibrary').projectDir =file('./modulesUI/third-module/toolslibrary')
 project(':tools_extra_lib').projectDir =file('./modulesUI/third-module/tools_extra_lib')
+project(':tools_compose_kit').projectDir =file('./modulesUI/third-module/tools_compose_kit')
 project(':color_picker_library').projectDir =file('./modulesUI/third-module/color_picker_library')
 project(':coloring_book').projectDir =file('./modulesUI/third-module/coloring_book')
 project(':toDoListlib').projectDir =file('./modulesUI/third-module/toDoListlib')

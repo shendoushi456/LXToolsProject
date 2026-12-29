@@ -82,9 +82,9 @@ android {
             jniLibs.srcDirs = ['src/main/jniLibs'] // 确保指向正确的目录
         }
     }
-    	
+
     defaultConfig {
-        applicationId "com.syxcs.zhiyinzhaoxiangji"
+        applicationId "com.shnineo.chenguangshiyibeiwang"
         minSdk 26
         targetSdk 33
         versionCode rootProject.ext.android["versionCode"]
@@ -105,20 +105,26 @@ android {
         buildConfigField "String","RELEASE_SSK",  "\"${rootProject.ext.appConfig["RELEASE_SSK"]}\""
         buildConfigField "String","STR_PIC",  "\"${rootProject.ext.appConfig["strImg"]}\""
         buildConfigField "String","STR_NATM",  "\"${rootProject.ext.appConfig["strNat"]}\""
+
+        buildConfigField "String","APP_RELEASE_APPID",  "\"${rootProject.ext.appConfig["RELEASE_APPID"]}\""
+        buildConfigField "String","VERSIONNAME",  "\"${rootProject.ext.appConfig["VERSION"]}\""
+        buildConfigField "String","HOST",  "\"${rootProject.ext.appConfig["HOST"]}\""
+        buildConfigField "String","APPID",  "\"${rootProject.ext.appConfig["APPID"]}\""
+        buildConfigField "String","UM_ID",  "\"${rootProject.ext.appConfig["umID"]}\""
     }
 
 
     signingConfigs {
         release {
-            keyAlias 'zhiyinzhaoxiangji'
+            keyAlias 'chenguangshiyibeiwang'
             keyPassword '123456'
-            storeFile file('zhiyinzhaoxiangji.jks')
+            storeFile file('chenguangshiyibeiwang.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'zhiyinzhaoxiangji'
+            keyAlias 'chenguangshiyibeiwang'
             keyPassword '123456'
-            storeFile file('zhiyinzhaoxiangji.jks')
+            storeFile file('chenguangshiyibeiwang.jks')
             storePassword '123456'
         }
     }
@@ -190,7 +196,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "知映照相机-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "辰光拾忆备忘-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
 

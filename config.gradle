@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 21,
-            versionName      : "2.0.1",
+            versionCode      : 22,
+            versionName      : "2.0.2",
     ]
     dependencies = [
 
@@ -11,18 +11,26 @@ ext{
 
     appConfig = [
 
+            //TODO 接口加密key
+
+            "RELEASE_APPID": "1134804615d6507bb618b4af5181a39f",
+            "RELEASE_SSK"  : "d5a02fce1bf6ce9dea3669c48d79b969361c1a8dcf613ac9e221c75aceecdff2",
+            "HOST"        :  "https://api.fumanban.cn/",
             //TODO 隐私协议
-            "privacyUrl": "https://api.hqsr.cn/agreement/wlzyzxj/privacy",
-            "userUrl"   : "https://api.hqsr.cn/agreement/wlzyzxj/user",
+            "privacyUrl": "https://api.fumanban.cn/agreement/wlcgsybw/privacy",
+            "userUrl"   : "https://api.fumanban.cn/agreement/wlcgsybw/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-12-04 16:00:00",
+            "ad_LiveTime":"2026-12-31 18:00:00",
+//            "ad_LiveTime":"2025-12-31 18:00:00",
 
 
             "strImg":"298f3013a30bf7466c8f0822ad48fe28",
             "strNat":"a1697231c1179ae8b98d24fc01e181639770b8a7b4d19e650cfcb96de8805995",
 
             "ability_name":"start_wallapager.aar",
+
+
 
     ]
 
