@@ -5,6 +5,7 @@ import android.app.Application
 import android.content.Context
 import android.os.Build
 import com.baidu.mobads.proxy.StartHuaweiHelper
+import com.gg.ek.GUtilsBridge
 import com.lx.lxtoolsproject.http.CommonHttpUtils
 import com.lx.lxtoolsproject.http.OnHttpListener
 import com.lx.lxtoolsproject.utils.AgreementStatusUtils
@@ -62,16 +63,16 @@ class ToolsApplication : Application() {
 
 
     private fun initApp(){
+        MMKV.defaultMMKV().encode("sp_log_status", true)
+        System.loadLibrary("gutils")
+        GUtilsBridge.setCommon(this)
 
-
-//        MMKV.defaultMMKV().encode("sp_log_status", true)
-
-        CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
-            override fun onSuccess() {
-            }
-            override fun onFail(e: Exception?) {
-            }
-        })
+//        CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
+//            override fun onSuccess() {
+//            }
+//            override fun onFail(e: Exception?) {
+//            }
+//        })
     }
 
 
