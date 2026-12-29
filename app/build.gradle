@@ -115,15 +115,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'gaoqingsaodangshengqi'
+            keyAlias 'qianhenkuaishisao'
             keyPassword '123456'
-            storeFile file('gaoqingsaodangshengqi.jks')
+            storeFile file('qianhenkuaishisao.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'gaoqingsaodangshengqi'
+            keyAlias 'qianhenkuaishisao'
             keyPassword '123456'
-            storeFile file('gaoqingsaodangshengqi.jks')
+            storeFile file('qianhenkuaishisao.jks')
             storePassword '123456'
         }
     }
