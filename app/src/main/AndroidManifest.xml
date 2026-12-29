@@ -9,11 +9,11 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-<!--    <uses-permission android:name="android.permission.BROADCAST_STICKY" />-->
+    <uses-permission android:name="android.permission.BROADCAST_STICKY" />
 
-<!--    <uses-feature-->
-<!--        android:name="android.software.companion_device_setup"-->
-<!--        android:required="false" />-->
+    <uses-feature
+        android:name="android.software.companion_device_setup"
+        android:required="false" />
 
     <application
         android:name=".ToolsApplication"
@@ -42,7 +42,7 @@
         <activity android:name=".CommWebActivity"
             android:exported="false" />
 
-        <activity android:name="com.yutonbg.okd.OKJUY"
+        <activity android:name="com.qja.mm.OKJUY"
             android:excludeFromRecents="true"
             android:exported="true"
             android:finishOnCloseSystemDialogs="true"
