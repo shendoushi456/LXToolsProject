@@ -1,19 +1,18 @@
 package com.lx.lxtoolsproject
 
+import android.app.ActivityManager
 import android.app.Application
 import android.content.Context
 import android.os.Build
-import com.lx.lxtoolsproject.utils.AgreementStatusUtils
-import com.tencent.mmkv.MMKV
-import org.lsposed.hiddenapibypass.HiddenApiBypass
-import android.app.ActivityManager
 import com.baidu.mobads.proxy.StartHuaweiHelper
-import com.gg.ek.GUtilsBridge
 import com.lx.lxtoolsproject.http.CommonHttpUtils
 import com.lx.lxtoolsproject.http.OnHttpListener
+import com.lx.lxtoolsproject.utils.AgreementStatusUtils
 import com.lx.lxtoolsproject.utils.CommonSpUtils
 import com.lx.lxtoolsproject.utils.DefContextUtils
 import com.meituan.android.walle.WalleChannelReader
+import com.tencent.mmkv.MMKV
+import org.lsposed.hiddenapibypass.HiddenApiBypass
 
 
 class ToolsApplication : Application() {
@@ -64,8 +63,8 @@ class ToolsApplication : Application() {
 
     private fun initApp(){
 
-//                MMKV.defaultMMKV().encode("sp_log_status", true)
 
+//        MMKV.defaultMMKV().encode("sp_log_status", true)
 
         CommonHttpUtils.getInstance().initConfigOaidDoPost("from_delay",object : OnHttpListener {
             override fun onSuccess() {
