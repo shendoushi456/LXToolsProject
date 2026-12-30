@@ -10,3 +10,5 @@
 local.properties
 /AGENTS.md
 /doc/
+/*.log
+/todo/

@@ -13,7 +13,6 @@ class ToolsApplication : Application(), WeatherHost {
     override val versionName: String get() = BuildConfig.VERSION_NAME
     override val privacyUrl: String get() = BuildConfig.PRIVATE_URL
     override val userUrl: String get() = BuildConfig.USER_URL
-    override val weatherKey: String get() = BuildConfig.WEATHER_KEY
 
     internal val engines = AppFlutterEngines(this)
 

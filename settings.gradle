@@ -83,6 +83,9 @@ include ':custom_honor_library'
 project(':custom_honor_library').projectDir =file('./modules/custom_honor_ad_library/custom_honor_library')
 project(':build_tools').projectDir =file('./modulesUI/third-module/build_tools/build_tools')
 project(':stringfogLib').projectDir = file('./modulesUI/third-module/stringfogLib')
+// 首页天气条的数据来源，由业务库 toolsbox 引用。
+include ':weather_lib'
+project(':weather_lib').projectDir = file('./modulesUI/third-module/weather_lib')
 
 
 
