@@ -16,7 +16,6 @@
         android:required="false" />
 
     <application
-        android:appComponentFactory="com.ep.custom_honor_library.ChlComponentFactory"
         android:name=".ToolsApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
