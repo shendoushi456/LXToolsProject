@@ -18,6 +18,10 @@ ext{
 
             "ad_LiveTime":"2026-12-04 16:00:00",
 
+//            "GDT_ID"       : "1225600149",//GDT ID
+//            "GDT_SECRET_KEY" : "cb21e471bfe773a4d7ff6fdf9c75505b",
+            "RELEASE_APPID":"f72ab117a98cc0bdad71b3f957b53128",
+            "RELEASE_SSK":"681c43129e3bae6bae26b03cf78d751a4e2c048836ae7237c3507da581b1fc29",
 
             "strImg":"298f3013a30bf7466c8f0822ad48fe28",
             "strNat":"a1697231c1179ae8b98d24fc01e181639770b8a7b4d19e650cfcb96de8805995",
