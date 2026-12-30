@@ -30,7 +30,7 @@ class ManifestContractTest {
 
     @Test
     fun applicationIdentityAndSdk() {
-        assertEquals("com.szzsmy.qingyuyunxiangxianzhi", manifest.getAttribute("package"))
+        assertEquals("com.shninet.qingtuanshunjiakao", manifest.getAttribute("package"))
         assertEquals("com.lx.lxtoolsproject.ToolsApplication", app.android("name"))
         val sdk = manifest.children("uses-sdk").single()
         assertEquals("26", sdk.android("minSdkVersion"))

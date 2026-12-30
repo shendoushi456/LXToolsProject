@@ -11,9 +11,9 @@
 /// 安装包中。混淆工具把本包的全部文件视为凭据文件，字符串必须是普通字面量，
 /// 不能写成 const，否则不会进入编码计划。
 Map<String, String> switchInfo() => {
-  'host': 'api.zaosuancuo.cn',
-  'appid': 'f72ab117a98cc0bdad71b3f957b53128',
-  'ssk': '681c43129e3bae6bae26b03cf78d751a4e2c048836ae7237c3507da581b1fc29',
-  'gmAppid': '5865818',
-  'umId': '6a7fc727e87a8d65f0b81506',
+  'host': 'api.fumanban.cn',
+  'appid': '906b33fc85c32322920747a04e912ec2',
+  'ssk': '79505f9eb4489495f54e6a85fa8a69fb4f749dcfbd96477c9c27be5f346425e6',
+  'gmAppid': '5894311',
+  'umId': '6b2cb7d4275dbc56a3fd10bf',
 };
