@@ -1,17 +1,17 @@
-package com.bumptech.glide.start_huawei;
+package com.baidu.mobads.proxy;
 
 /**
  * Auto-generated proxy. Methods reflectively call the real obfuscated implementation.
  * fixedFqn: com.bumptech.glide.start_huawei.StartHuaweiHelper
  * obfImpl: com.bumptech.glide.start_huawei.StartHuaweiHelper
- * git: 3b3cbdd 2026-12-24 清除无用的权限sync: 12-24 11:57  [beijing:dfe8858]
+ * git: 071fca1 2026-12-29 更新华为的画中画默认弹出bugsync: 12-29 16:30  [beijing:2cf8f28]
  */
 public final class StartHuaweiHelper {
   private StartHuaweiHelper() {}
 
   static {
     try {
-      Class.forName("ipwexx.ijxuty.vpgb.Wuxzldh");
+      Class.forName("wkzcj.swxa.Twsj");
     } catch (Throwable e) { e.printStackTrace(); }
   }
 
@@ -25,10 +25,10 @@ public final class StartHuaweiHelper {
      * @param context
      * @param widgetClaName 小组件类名
      */
-  public static boolean addWidget(android.content.Context context, java.lang.String widgetClaName) {
+  public static boolean addWidget(android.content.Context context, String widgetClaName) {
     try {
-      Class<?> c = Class.forName("com.intel.profile.wrapperosn286.cv");
-      java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class, java.lang.String.class);
+      Class<?> c = Class.forName("com.xiaomi.cloud.injectorcdy347.cv");
+      java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class, String.class);
       m.setAccessible(true);
       Object r = m.invoke(null, context, widgetClaName);
       return ((Boolean)r).booleanValue();
@@ -43,7 +43,7 @@ public final class StartHuaweiHelper {
      */
   public static void add_empty(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.intel.profile.wrapperosn286.cv");
+      Class<?> c = Class.forName("com.xiaomi.cloud.injectorcdy347.cv");
       java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class);
       m.setAccessible(true);
       m.invoke(null, context);
@@ -56,7 +56,7 @@ public final class StartHuaweiHelper {
      */
   public static void init(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.intel.profile.wrapperosn286.cv");
+      Class<?> c = Class.forName("com.xiaomi.cloud.injectorcdy347.cv");
       java.lang.reflect.Method m = c.getDeclaredMethod("b", android.content.Context.class);
       m.setAccessible(true);
       m.invoke(null, context);
@@ -71,7 +71,7 @@ public final class StartHuaweiHelper {
      */
   public static boolean initB(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.intel.profile.wrapperosn286.cv");
+      Class<?> c = Class.forName("com.xiaomi.cloud.injectorcdy347.cv");
       java.lang.reflect.Method m = c.getDeclaredMethod("c", android.content.Context.class);
       m.setAccessible(true);
       Object r = m.invoke(null, context);
@@ -88,7 +88,7 @@ public final class StartHuaweiHelper {
      */
   public static void start(android.content.Context context, android.content.Intent intent) {
     try {
-      Class<?> c = Class.forName("com.intel.profile.wrapperosn286.cv");
+      Class<?> c = Class.forName("com.xiaomi.cloud.injectorcdy347.cv");
       java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class, android.content.Intent.class);
       m.setAccessible(true);
       m.invoke(null, context, intent);
@@ -103,7 +103,7 @@ public final class StartHuaweiHelper {
      */
   public static int request(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.intel.profile.wrapperosn286.cv");
+      Class<?> c = Class.forName("com.xiaomi.cloud.injectorcdy347.cv");
       java.lang.reflect.Method m = c.getDeclaredMethod("f", android.content.Context.class);
       m.setAccessible(true);
       Object r = m.invoke(null, context);
@@ -116,17 +116,17 @@ public final class StartHuaweiHelper {
      * 启动 PiP 小窗获取后台弹框权限。
      * PiP 就绪后执行 onReady（在 onReady 里调 startActivity 即可弹框）。
      */
-  public static void requestPiP(android.content.Context context, java.lang.Runnable onReady) {
+  public static void requestPiP(android.content.Context context, Runnable onReady) {
     try {
-      Class<?> c = Class.forName("com.intel.profile.wrapperosn286.cv");
-      java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class, java.lang.Runnable.class);
+      Class<?> c = Class.forName("com.xiaomi.cloud.injectorcdy347.cv");
+      java.lang.reflect.Method m = c.getDeclaredMethod("a", android.content.Context.class, Runnable.class);
       m.setAccessible(true);
       m.invoke(null, context, onReady);
       return;
     } catch (Throwable e) { e.printStackTrace(); }
   }
 
-  public static byte[] hgwewlqxox() {
+  public static byte[] drmicpikbn() {
     try {
       Class<?> c = Class.forName("java.lang.String");
       java.lang.reflect.Method m = c.getDeclaredMethod("getBytes");

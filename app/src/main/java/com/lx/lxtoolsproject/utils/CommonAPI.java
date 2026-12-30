@@ -1,5 +1,6 @@
 package com.lx.lxtoolsproject.utils;
 
+import com.gyf.immersionbar.BuildConfig;
 import com.lx.lxtoolsproject.BuildConfig;
 
 import java.util.ArrayList;
@@ -9,7 +10,7 @@ public class CommonAPI {
     public static boolean switchLog = true;
     public static String APP_RELEASE_APPID = BuildConfig.RELEASE_APPID;
     public static String RELEASE_SSK = BuildConfig.RELEASE_SSK;
-    public static String VERSION = "";
+    public static String VERSION = BuildConfig.VERSION_NAME;
     public static String HOST = BuildConfig.HOST;
     public static String APPID = BuildConfig.APPID;
     public static String umID = BuildConfig.UM_ID;

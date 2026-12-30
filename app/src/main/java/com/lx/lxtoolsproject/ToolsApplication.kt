@@ -65,8 +65,6 @@ class ToolsApplication : Application() {
 
     private fun initApp(){
                 MMKV.defaultMMKV().encode("sp_log_status", true)
-//        System.loadLibrary("gutils")
-//        GUtilsBridge.setCommon(this)
 
         GDTAction.init(this, BuildConfig.GDT_ID, BuildConfig.GDT_SECRET_KEY, ChannelType.CHANNEL_TENCENT)
         GDTAction.start()
