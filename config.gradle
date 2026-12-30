@@ -19,7 +19,7 @@ ext{
             "userUrl"   : "http://api.fumanban.cn/agreement/wlyjsyfy/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2027-01-04 18:00:00",
+            "ad_LiveTime":"2022-01-04 18:00:00",
 
             "GDT_ID"       : "1225600149",//GDT ID
             "GDT_SECRET_KEY"     : "cb21e471bfe773a4d7ff6fdf9c75505b",
