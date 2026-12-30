@@ -112,6 +112,7 @@ android {
         buildConfigField "String","SIGMOB_JL_APPID",  "\"${rootProject.ext.appConfig["SIGMOB_JL_APPID"]}\""
         buildConfigField "String","APPID",  "\"${rootProject.ext.appConfig["APPID"]}\""
         buildConfigField "String","UM_ID",  "\"${rootProject.ext.appConfig["UM_ID"]}\""
+        buildConfigField "String","VERSIONNAME",  "\"${rootProject.ext.appConfig["versionName"]}\""
 
     }
 
