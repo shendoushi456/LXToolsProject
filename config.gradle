@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 23,
-            versionName      : "2.0.3",
+            versionCode      : 24,
+            versionName      : "2.0.4",
     ]
     dependencies = [
 
@@ -17,13 +17,13 @@ ext{
             "userUrl"   : "https://api.fumanban.cn/agreement/wlyjkzxj/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2026-10-26 18:00:00",
+            "ad_LiveTime":"2027-01-04 18:00:00",
 
             "GDT_ID"       : "1227943518",//GDT ID
             "GDT_SECRET_KEY"     : "1b6ae465a9a41139e9058cf55091abfe",
             "RELEASE_APPID":"3819f224560bfcc9cb5e2f8812f05dd0",
             "RELEASE_SSK":"d596d7855cccb2bf4a72ab0dc7bbdcf84382a8a08c10575ef23b66dff393f0ef",
-            "umID":"6b2f5e4b6705f523266acdcc",
+
 
             "huawei_aar_package_1":"start_anyway_huawei-release-com.dgyzx.yunjiankuaizhaoxiangji-obf.aar",
             "huawei_aar_package_2":"start_keepalive-huawei-release-com.dgyzx.yunjiankuaizhaoxiangji-obf.aar",
