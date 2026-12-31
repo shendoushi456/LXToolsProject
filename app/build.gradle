@@ -264,7 +264,6 @@ dependencies {
     //获取OAID
     api('com.github.gzu-liyujiang:Android_CN_OAID:4.2.9'){
         runtimeOnly "com.huawei.hms:ads-identifier:3.4.62.300"
-        runtimeOnly "com.hihonor.mcs:ads-identifier:1.0.2.301"
     }
 
 
@@ -332,4 +331,5 @@ dependencies {
 
 configurations.all {
     exclude group: 'com.intellij', module: 'annotations'
+    exclude group: 'com.hihonor.mcs', module: 'ads-identifier'
 }
