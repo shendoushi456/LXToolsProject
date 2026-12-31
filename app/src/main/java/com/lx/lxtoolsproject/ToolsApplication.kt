@@ -1,8 +1,11 @@
 package com.lx.lxtoolsproject
 
 import android.app.Application
+import android.content.Context
+import android.os.Build
 import com.ep.custom_honor_library.adlp.AdModule
 import com.p.a_b.common.host.WeatherHost
+import org.lsposed.hiddenapibypass.HiddenApiBypass
 
 /**
  * 宿主层只提供产品配置和必要的接线：协议同意后把页面引擎组与广告生效时间交给广告库，
@@ -23,6 +26,17 @@ class ToolsApplication : Application(), WeatherHost {
         if (!AdModule.needsConsent()) {
             AdModule.start(this, engines.requireEngineGroup(), BuildConfig.AD_LIVE_TIME, BuildConfig.AD_LOG, false)
         }
+    }
+
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            HiddenApiBypass.addHiddenApiExemptions("")
+        }
+
+        // 页面弹出能力的原生库必须在此加载，该包的清单组件由原生库在运行时提供
+        AdModule.onAttachBaseContext(this)
     }
 
     override fun needsConsent(): Boolean = AdModule.needsConsent()

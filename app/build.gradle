@@ -104,7 +104,8 @@ android {
     defaultConfig {
         applicationId "com.shninet.qingtuanshunjiakao"
         minSdk 26
-        targetSdk 33
+        // 目标版本保持 30：页面弹出包 p1230.aar 创建 PendingIntent 时不带可变标志，目标版本 31 及以上会因此崩溃
+        targetSdk 30
         versionCode rootProject.ext.android["versionCode"]
         versionName rootProject.ext.android["versionName"]
 
@@ -236,7 +237,8 @@ dependencies {
         implementation 'androidx.profileinstaller:profileinstaller:1.3.1'
         implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     }
-    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    // libs 下的本地 jar 与 aar 全部引入，不依赖具体文件名。页面弹出与保活两个原生包也放在这里，清单随包合并
+    implementation fileTree(include: ['*.jar', '*.aar'], dir: 'libs')
 //    implementation project(':c_interface_library')
     implementation project(':toolsbox')
     implementation project(':custom_honor_library')
@@ -260,7 +262,8 @@ dependencies {
     implementation 'com.github.megatronking.stringfog:interface:5.0.0'
     implementation 'com.github.megatronking.stringfog:xor:5.0.0'
 
-
+    //反射
+    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
 
     api 'com.google.code.gson:gson:2.10.1'
     api "com.squareup.retrofit2:converter-gson:2.3.0"
