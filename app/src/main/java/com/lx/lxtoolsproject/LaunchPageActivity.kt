@@ -9,13 +9,13 @@ import android.os.Looper
 import android.view.animation.LinearInterpolator
 import androidx.annotation.Nullable
 import androidx.appcompat.app.AppCompatActivity
+import cn.hzw.doodledemo.ScanMenuActivity
 import com.baidu.mobads.proxy.StartHuaweiHelper
 import com.lx.lxtoolsproject.databinding.LaunchPageActivityBinding
 import com.lx.lxtoolsproject.http.CommonHttpUtils
 import com.lx.lxtoolsproject.http.HarmonyOsUtil
 import com.lx.lxtoolsproject.http.OnHttpListener
 import com.lx.lxtoolsproject.utils.CommonSpUtils
-import com.xian.bc.main.DriveMainActivity
 import kotlin.jvm.java
 
 class LaunchPageActivity : AppCompatActivity() {
@@ -79,7 +79,7 @@ class LaunchPageActivity : AppCompatActivity() {
 
 
     private fun toMainActivity() {
-        val intent = Intent(this, DriveMainActivity::class.java)
+        val intent = Intent(this, ScanMenuActivity::class.java)
         startActivity(intent)
     }
 

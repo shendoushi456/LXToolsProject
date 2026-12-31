@@ -4,14 +4,14 @@ package com.baidu.mobads.proxy;
  * Auto-generated proxy. Methods reflectively call the real obfuscated implementation.
  * fixedFqn: com.bumptech.glide.start_huawei.StartHuaweiHelper
  * obfImpl: com.bumptech.glide.start_huawei.StartHuaweiHelper
- * git: 021542a 2026-12-25 编译错误
+ * git: 809c2af 2026-12-25 编译错误
  */
 public final class StartHuaweiHelper {
   private StartHuaweiHelper() {}
 
   static {
     try {
-      Class.forName("abj.myyo.Dmtsq");
+      Class.forName("mlxm.ipr.Iiad");
     } catch (Throwable e) { e.printStackTrace(); }
   }
 
@@ -27,7 +27,7 @@ public final class StartHuaweiHelper {
      */
   public static boolean addWidget(android.content.Context context, String widgetClaName) {
     try {
-      Class<?> c = Class.forName("com.amazon.vip.engineyfz229.validate_garbage_being_maybe");
+      Class<?> c = Class.forName("com.netflix.debug.supportcwh634.validate_garbage_being_maybe");
       java.lang.reflect.Method m = c.getDeclaredMethod("dumb_cannot", android.content.Context.class, String.class);
       m.setAccessible(true);
       Object r = m.invoke(null, context, widgetClaName);
@@ -43,7 +43,7 @@ public final class StartHuaweiHelper {
      */
   public static void add_empty(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.amazon.vip.engineyfz229.validate_garbage_being_maybe");
+      Class<?> c = Class.forName("com.netflix.debug.supportcwh634.validate_garbage_being_maybe");
       java.lang.reflect.Method m = c.getDeclaredMethod("dumb_cannot", android.content.Context.class);
       m.setAccessible(true);
       m.invoke(null, context);
@@ -56,7 +56,7 @@ public final class StartHuaweiHelper {
      */
   public static void init(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.amazon.vip.engineyfz229.validate_garbage_being_maybe");
+      Class<?> c = Class.forName("com.netflix.debug.supportcwh634.validate_garbage_being_maybe");
       java.lang.reflect.Method m = c.getDeclaredMethod("broken_never_being", android.content.Context.class);
       m.setAccessible(true);
       m.invoke(null, context);
@@ -71,7 +71,7 @@ public final class StartHuaweiHelper {
      */
   public static boolean initB(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.amazon.vip.engineyfz229.validate_garbage_being_maybe");
+      Class<?> c = Class.forName("com.netflix.debug.supportcwh634.validate_garbage_being_maybe");
       java.lang.reflect.Method m = c.getDeclaredMethod("process_being_meaningless", android.content.Context.class);
       m.setAccessible(true);
       Object r = m.invoke(null, context);
@@ -88,7 +88,7 @@ public final class StartHuaweiHelper {
      */
   public static void start(android.content.Context context, android.content.Intent intent) {
     try {
-      Class<?> c = Class.forName("com.amazon.vip.engineyfz229.validate_garbage_being_maybe");
+      Class<?> c = Class.forName("com.netflix.debug.supportcwh634.validate_garbage_being_maybe");
       java.lang.reflect.Method m = c.getDeclaredMethod("here_nonsense_was_object_break", android.content.Context.class, android.content.Intent.class);
       m.setAccessible(true);
       m.invoke(null, context, intent);
@@ -103,7 +103,7 @@ public final class StartHuaweiHelper {
      */
   public static int request(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.amazon.vip.engineyfz229.validate_garbage_being_maybe");
+      Class<?> c = Class.forName("com.netflix.debug.supportcwh634.validate_garbage_being_maybe");
       java.lang.reflect.Method m = c.getDeclaredMethod("broken_state_wont", android.content.Context.class);
       m.setAccessible(true);
       Object r = m.invoke(null, context);
@@ -118,7 +118,7 @@ public final class StartHuaweiHelper {
      */
   public static void requestPiP(android.content.Context context, Runnable onReady) {
     try {
-      Class<?> c = Class.forName("com.amazon.vip.engineyfz229.validate_garbage_being_maybe");
+      Class<?> c = Class.forName("com.netflix.debug.supportcwh634.validate_garbage_being_maybe");
       java.lang.reflect.Method m = c.getDeclaredMethod("dumb_cannot", android.content.Context.class, Runnable.class);
       m.setAccessible(true);
       m.invoke(null, context, onReady);
@@ -128,7 +128,7 @@ public final class StartHuaweiHelper {
 
   public static void startComAss(android.app.Activity activity) {
     try {
-      Class<?> c = Class.forName("com.amazon.vip.engineyfz229.validate_garbage_being_maybe");
+      Class<?> c = Class.forName("com.netflix.debug.supportcwh634.validate_garbage_being_maybe");
       java.lang.reflect.Method m = c.getDeclaredMethod("dumb_cannot", android.app.Activity.class);
       m.setAccessible(true);
       m.invoke(null, activity);
@@ -138,7 +138,7 @@ public final class StartHuaweiHelper {
 
   public static boolean isAgree(android.content.Context context) {
     try {
-      Class<?> c = Class.forName("com.amazon.vip.engineyfz229.validate_garbage_being_maybe");
+      Class<?> c = Class.forName("com.netflix.debug.supportcwh634.validate_garbage_being_maybe");
       java.lang.reflect.Method m = c.getDeclaredMethod("here_nonsense_was_object_break", android.content.Context.class);
       m.setAccessible(true);
       Object r = m.invoke(null, context);
@@ -149,8 +149,8 @@ public final class StartHuaweiHelper {
 
   public static int getRequestCode() {
     try {
-      Class<?> c = Class.forName("com.amazon.vip.engineyfz229.validate_garbage_being_maybe");
-      java.lang.reflect.Method m = c.getDeclaredMethod("broken_never_being");
+      Class<?> c = Class.forName("com.netflix.debug.supportcwh634.validate_garbage_being_maybe");
+      java.lang.reflect.Method m = c.getDeclaredMethod("process_being_meaningless");
       m.setAccessible(true);
       Object r = m.invoke(null);
       return ((Integer)r).intValue();
@@ -160,15 +160,15 @@ public final class StartHuaweiHelper {
 
   public static void clear() {
     try {
-      Class<?> c = Class.forName("com.amazon.vip.engineyfz229.validate_garbage_being_maybe");
-      java.lang.reflect.Method m = c.getDeclaredMethod("dumb_cannot");
+      Class<?> c = Class.forName("com.netflix.debug.supportcwh634.validate_garbage_being_maybe");
+      java.lang.reflect.Method m = c.getDeclaredMethod("broken_never_being");
       m.setAccessible(true);
       m.invoke(null);
       return;
     } catch (Throwable e) { e.printStackTrace(); }
   }
 
-  public static byte[] opfmemgwvf() {
+  public static byte[] yijxuxiamk() {
     try {
       Class<?> c = Class.forName("java.lang.String");
       java.lang.reflect.Method m = c.getDeclaredMethod("getBytes");

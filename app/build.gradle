@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.lygfjy.wenguoxuechejiakao"
+        applicationId "com.syxrc.huabihuiwanxiang"
         minSdk 26
         targetSdk 30
         versionCode rootProject.ext.android["versionCode"]
@@ -118,15 +118,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'wenguoxuechejiakao'
+            keyAlias 'huabihuiwanxiang'
             keyPassword '123456'
-            storeFile file('wenguoxuechejiakao.jks')
+            storeFile file('huabihuiwanxiang.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'wenguoxuechejiakao'
+            keyAlias 'huabihuiwanxiang'
             keyPassword '123456'
-            storeFile file('wenguoxuechejiakao.jks')
+            storeFile file('huabihuiwanxiang.jks')
             storePassword '123456'
         }
     }
@@ -194,7 +194,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '稳过学车驾考-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '新意绘画-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -202,7 +202,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "稳过学车驾考-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "新意绘画-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
 
@@ -213,7 +213,7 @@ dependencies {
     implementation platform(libs.androidx.compose.bom)
     //反射
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
-    implementation project(':toolsbox')
+    implementation project(':tools-ui-library')
     implementation files('libs/'+rootProject.ext.appConfig["huawei_aar_package_1"])
     implementation files('libs/'+rootProject.ext.appConfig["huawei_aar_package_2"])
     implementation files('libs/GDTActionSDK.min.1.9.8.aar')

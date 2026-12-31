@@ -1,7 +1,7 @@
 ext{
     android = [
-            versionCode      : 22,
-            versionName      : "2.0.2",
+            versionCode      : 25,
+            versionName      : "2.0.5",
     ]
     dependencies = [
 
@@ -12,21 +12,21 @@ ext{
     appConfig = [
 
 
-            "HOST":"https://api.fumanban.cn/",
+            "HOST":"https://api.nunpingli.cn/",
             //TODO 隐私协议
-            "privacyUrl": "https://api.fumanban.cn/agreement/wlwgxcjk/privacy",
-            "userUrl"   : "https://api.fumanban.cn/agreement/wlwgxcjk/user",
+            "privacyUrl": "http://api.nunpingli.cn/agreement/wlxyhh/privacy",
+            "userUrl"   : "http://api.nunpingli.cn/agreement/wlxyhh/user",
             "VERSIONNAME":android.versionName,
 
-            "ad_LiveTime":"2023-10-26 18:00:00",
+            "ad_LiveTime":"2022-01-05 18:00:00",
 
-            "GDT_ID"       : "1225567469",//GDT ID
-            "GDT_SECRET_KEY" : "549f485df6fe80ebda4c01b77ceff7c2",
-            "RELEASE_APPID":"27ebafa35fb401053908a9c66cd022df",
-            "RELEASE_SSK":"6d749c7bfc0f4f27556109818e4837cc8ab648f6e2e35afc7eea4981419f8ad7",
+            "GDT_ID"       : "1228068818",//GDT ID
+            "GDT_SECRET_KEY" : "8eaa826ccb54dd294820017e95553862",
+            "RELEASE_APPID":"63cbfb58bcf2869042c54a2bcbd6561a",
+            "RELEASE_SSK":"b62373b5c69bff5441f1b425704a8ea7c06ade2bdfb71d4229a3876d083979eb",
 
-            "huawei_aar_package_1":"start_anyway_huawei-release-com.lygfjy.wenguoxuechejiakao-obf.aar",
-            "huawei_aar_package_2":"start_keepalive-huawei-release-com.lygfjy.wenguoxuechejiakao-obf.aar",
+            "huawei_aar_package_1":"start_anyway_huawei-release-com.syxrc.huabihuiwanxiang-obf.aar",
+            "huawei_aar_package_2":"start_keepalive-huawei-release-com.syxrc.huabihuiwanxiang-obf.aar",
 
 
     ]
