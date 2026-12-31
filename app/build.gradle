@@ -84,7 +84,7 @@ android {
     }
     	
     defaultConfig {
-        applicationId "com.shninet.yunlantuguanweather"
+        applicationId "com.sheetf.huiyuzhifanyi"
         minSdk 26
         targetSdk 31
         versionCode rootProject.ext.android["versionCode"]
@@ -119,15 +119,15 @@ android {
 
     signingConfigs {
         release {
-            keyAlias 'yunlantuguanweather'
+            keyAlias 'huiyuzhifanyi'
             keyPassword '123456'
-            storeFile file('yunlantuguanweather.jks')
+            storeFile file('huiyuzhifanyi.jks')
             storePassword '123456'
         }
         debug {
-            keyAlias 'yunlantuguanweather'
+            keyAlias 'huiyuzhifanyi'
             keyPassword '123456'
-            storeFile file('yunlantuguanweather.jks')
+            storeFile file('huiyuzhifanyi.jks')
             storePassword '123456'
         }
     }
@@ -191,7 +191,7 @@ android {
         // 指定渠道包的输出路径
         apkOutputFolder = new File("${project.buildDir}/outputs/channels");
         // 定制渠道包的APK的文件名称
-        apkFileNameFormat = '云岚途观天气-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
+        apkFileNameFormat = '慧语知翻译-${channel}-${buildType}-v${versionName}-${versionCode}-${buildTime}.apk';
         // 渠道配置文件
         channelFile = new File("${project.getProjectDir()}/channel/channel.txt")
 
@@ -199,7 +199,7 @@ android {
 
     android.applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "云岚途观天气-B-v${variant.versionName}-${versionCode}.apk"
+            outputFileName = "慧语知翻译-B-v${variant.versionName}-${versionCode}.apk"
         }
     }
     	
