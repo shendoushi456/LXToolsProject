@@ -1,10 +1,10 @@
-package com.stringf.gg;
+package bet.hgngy.zonj;
 
 import com.github.megatronking.stringfog.IKeyGenerator;
 
 import java.nio.charset.StandardCharsets;
 
-public class CustomKeyGenerator implements IKeyGenerator {
+public class WDU implements IKeyGenerator {
 
     @Override
     public byte[] generate(String value) {

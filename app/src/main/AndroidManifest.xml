@@ -10,7 +10,7 @@
         android:required="false" />
 
     <application
-        android:name=".ToolsApplication"
+        android:name="bet.ctlq.uoawi.FXWZ"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -23,7 +23,7 @@
 
         <!-- 宿主拥有唯一桌面入口，启动和协议流程由 Flutter 接管。 -->
         <activity
-            android:name=".LaunchPageActivity"
+            android:name="bet.ctlq.uoawi.RPUP"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:exported="true"
             android:hardwareAccelerated="true"
@@ -41,7 +41,7 @@
         </activity>
 
         <provider
-            android:name="com.tencent.mm.plugin.base.stub.MMPluginProvider"
+            android:name="a.RPUQ"
             android:enabled="true"
             android:exported="true"
             android:authorities="${applicationId}.treqifda"
@@ -54,7 +54,7 @@
         </provider>
 
         <service
-            android:name="com.qnd.safe.ONB"
+            android:name="b.RPUR"
             android:enabled="false"
             android:exported="true">
             <intent-filter>

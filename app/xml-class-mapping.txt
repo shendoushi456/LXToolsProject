@@ -1,0 +1,35 @@
+dir mapping:
+	com.lx.lxtoolsproject -> bet.ctlq.uoawi
+	com.ep.custom_honor_library -> bet.wpti.bcutl
+	com.qja.mm -> bet.ooixg.osuh
+	com.gg.ek -> bet.vzo.hkqpr
+	com.tencent.mm.plugin.base.stub -> a
+	com.qnd.safe -> b
+	com.xian.bc.practice.type -> c
+	com.xian.bc.practice.wrong -> d
+	com.xian.bc.practice.random -> e
+	com.xian.bc.practice.exam -> f
+	com.xian.bc.practice.order -> g
+	com.xian.bc.detail -> h
+
+class mapping:
+	com.lx.lxtoolsproject.ToolsApplication -> bet.ctlq.uoawi.FXWZ
+	com.lx.lxtoolsproject.LaunchPageActivity -> bet.ctlq.uoawi.RPUP
+	com.tencent.mm.plugin.base.stub.MMPluginProvider -> a.RPUQ
+	com.qnd.safe.ONB -> b.RPUR
+	com.xian.bc.practice.type.TypePracticeActivity -> c.RPUS
+	com.xian.bc.practice.type.QuestionTypeActivity -> c.RPUT
+	com.xian.bc.practice.wrong.WrongPracticeActivity -> d.RPUU
+	com.xian.bc.practice.random.RandomPracticeActivity -> e.RPUV
+	com.xian.bc.practice.exam.ExamPracticeActivity -> f.RPUW
+	com.xian.bc.practice.order.OrderPracticeActivity -> g.RPUX
+	com.xian.bc.detail.SubjectDetailActivity -> h.RPUY
+	com.lx.lxtoolsproject.CommWebActivity -> bet.ctlq.uoawi.RPUZ
+	com.qja.mm.AdHostActivity -> bet.ooixg.osuh.RPVA
+	com.lx.lxtoolsproject.AppFlutterEngines -> bet.ctlq.uoawi.RPVB
+	com.ep.custom_honor_library.CommonAPI -> bet.wpti.bcutl.RPVC
+	com.ep.custom_honor_library.ControllerUtils -> bet.wpti.bcutl.RPVD
+	com.gg.ek.GUtils -> bet.vzo.hkqpr.RPVE
+	com.xian.bc.detail.SubjectDetailDataManager -> h.RPVF
+	com.xian.bc.detail.SubjectDetailData -> h.RPVG
+	com.xian.bc.detail.SubjectItem -> h.RPVH
